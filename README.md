@@ -1,7 +1,7 @@
 <!-- markdownlint-capture -->
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 <p style="text-align: left;">
-    <img src="logo.svg" alt="version_utils logo" title="logo" align="left" height="60" />
+    <img src="logo.svg" alt="Monogres logo" title="logo" align="left" height="60" />
 </p>
 <!-- markdownlint-restore -->
 
@@ -92,9 +92,8 @@ adapt the project to their specific needs.
 - Always building from upstream source
 - Always version-pinning and checksumming **everything**: source code, tools,
   binary dependencies, etc.
-- Maintaining [monogres/postgres], a mirror of the official PostgreSQL repo
-  with [PG-version branches] containing only the minimal patches needed to make
-  builds reproducible.
+- Building each PostgreSQL release from its upstream tag, with only the
+  minimal patches needed to make builds reproducible, kept in this repo.
 
 These practices align with the principles of [Reproducible Builds] and make it
 easy to verify the integrity of published artifacts, strengthening the build
@@ -115,19 +114,18 @@ pipeline against [supply chain attacks]:
 > environment, perform the build process, and **validate** that the output
 > matches the original build.
 
-### 🪞 Postgres reproducible patches
+### 🩹 Postgres reproducible patches
 
 We aim to never modify Postgres' functional source code. However, its build
 process is not yet fully reproducible.
 
-To address this, we maintain a minimal set of reproducibility-focused patches
-for each release in the [monogres/postgres] mirror. These patches are usually
-one-liners that affect **only the build system and Postgres metadata**. Nothing
-else is changed.
+To address this, this repo keeps a minimal set of reproducibility-focused
+patches for each release, and the build applies them to the upstream release
+tag. These patches are usually one-liners that affect **only the build system
+and Postgres metadata**.
 
 The long-term goal is for these patches to be upstreamed. Once that happens,
-this mirror will no longer be needed for future Postgres versions but it will
-remain available to support reproducible builds of older releases.
+newer releases will need no patches, and older ones will keep theirs.
 
 ## 💡 Contributing
 
@@ -139,8 +137,6 @@ this repo.
 [build/README.md]: build/README.md
 [CONTRIBUTING.md]: CONTRIBUTING.md
 [issues]: ../../issues
-[monogres/postgres]: https://github.com/monogres/postgres
-[PG-version branches]: https://github.com/monogres/postgres/branches/all?query=monogres
 [PostgreSQL]: https://postgresql.org
 [PRs]: ../../pulls
 [Reproducible Builds]: https://reproducible-builds.org
