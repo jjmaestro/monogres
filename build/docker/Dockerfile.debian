@@ -132,19 +132,10 @@ EOF
 
 USER $USERNAME
 
-RUN /bin/bash <<EOF
-set -euxo pipefail
-
-if [[ "$(whoami)" == "root" ]]; then
-    cat <<EOT >> ~/.bashrc
-
-if [ -f /etc/bash_completion ]; then
-    . /etc/bash_completion
-fi
-
-EOT
-fi
-EOF
+# An ARG is scoped to its stage, so the Bazel version is declared again:
+# the completion scripts come from its tag, and bazelisk must run it.
+ARG BAZEL_VERSION
+ARG USE_BAZEL_VERSION=$BAZEL_VERSION
 
 WORKDIR $HOMEDIR/.local/share/bazel-completion
 
@@ -164,13 +155,4 @@ echo "source ~/.local/share/bazel-completion/bazel-complete-template.bash" >> ~/
 
 /usr/bin/bazel help completion > ~/.local/share/bazel-completion/bazel-help-completion.bash
 echo "source ~/.local/share/bazel-completion/bazel-help-completion.bash" >> ~/.bashrc
-EOF
-
-# misc
-RUN /bin/bash <<EOF
-set -euxo pipefail
-
-if [[ "$(whoami)" == "root" ]]; then
-    echo -e '\nalias ls="ls --color=auto"' >> ~/.bashrc
-fi
 EOF
