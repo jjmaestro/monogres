@@ -81,10 +81,10 @@ make -C docker gen-image BUILD_PLATFORMS=linux/amd64
 > }
 > ```
 
-Finally, the `gen-image` target depends on the `Dockerfile`, `Makefile` and
-`.bazelversion` files, so the image is rebuilt only when one of these changes.
-To force a rebuild at any time, run `make -C docker clean` to remove the
-`.*.lock` files.
+Finally, the `gen-image` target depends on `Dockerfile.debian`, the
+`Makefile` and `.bazelversion`, so the image is rebuilt only when one of these
+changes. To force a rebuild at any time, run `make -C docker clean` to remove
+the `.*.lock` files.
 
 ## 📄 docs
 
