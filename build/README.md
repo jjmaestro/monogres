@@ -5,7 +5,7 @@ extensions.
 
 ## 🧱 Building
 
-First, run a local RBE container with:
+First, start the dev container (see [`docker/README.md`]):
 
 ```sh
 make -C docker run-image
@@ -58,37 +58,10 @@ To avoid this behavior and **only run the tests** in the repo, do:
 bazel test --build_tests_only //...
 ```
 
-### Build image to run bazel builds
-
-Run `make -C docker gen-image` to generate rbe-pgdeps image and
-`make -C docker gen-image TARGET=debug` to make the debug image
-(it will build all the rest since debug depends on all of the previous images).
-
-To build image for a specific platform use `BUILD_PLATFORMS` variable like below:
-
-```sh
-make -C docker gen-image BUILD_PLATFORMS=linux/amd64
-```
-
-> **NOTE**: in Linux, to build multi-platform images make sure the following configuration
-> in `/etc/docker/daemon.json`:
->
-> ```json
-> {
->   "features": {
->     "containerd-snapshotter": true
->   }
-> }
-> ```
-
-Finally, the `gen-image` target depends on `Dockerfile.debian`, the
-`Makefile` and `.bazelversion`, so the image is rebuilt only when one of these
-changes. To force a rebuild at any time, run `make -C docker clean` to remove
-the `.*.lock` files.
-
 ## 📄 docs
 
 See [`docs/README.md`].
 
+[`docker/README.md`]: docker/README.md
 [`docs/README.md`]: docs/README.md
 [target patterns]: https://bazel.build/run/build#specifying-build-targets
