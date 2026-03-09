@@ -32,6 +32,9 @@ repos:
             build/docs/.*/.*\.md
           )$
       - id: mixed-line-ending
+      - id: pretty-format-json
+        name: format JSON, key order kept
+        args: [--autofix, --indent, "2", --no-sort-keys, --no-ensure-ascii]
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
   - repo: https://github.com/google/yamlfmt
