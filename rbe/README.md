@@ -69,9 +69,15 @@ aws iam create-policy \
 }
 EOF
 
+export ROUTE53_POLICY_ARN="$(
+aws iam list-policies \
+    --query "Policies[?PolicyName=='Route53HostedZoneManagement'].Arn" \
+    --output text
+)"
+
 aws iam attach-user-policy \
-    --user-name "$USERNAME" \
-    --policy-arn arn:aws:iam::857517990941:policy/Route53HostedZoneManagement
+    --user-name "$(aws iam get-user --query User.UserName --output text)" \
+    --policy-arn "$ROUTE53_POLICY_ARN"
 ```
 
 Finally, add the `NS` records for the subdomain to the main DNS zone:
@@ -326,7 +332,7 @@ helm install \
     --set "serviceAccount.create=false"
 ```
 
-## [Install `cert-secret-syncer`](https://)
+## [Install `cert-secret-syncer`](https://github.com/jayex-io/cert-secret-syncer)
 
 ```sh
 
