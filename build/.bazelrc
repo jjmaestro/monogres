@@ -86,4 +86,4 @@ build:remote-buildbarn --remote_executor=grpcs://rbe.monogres.dev
 # custom bazelrc where each user can add their customizations and/or
 # e.g. authentication parts that shouldn't be committed to the repo.
 # see .bazelrc.user.tmpl for a sample template you can use
-try-import .bazelrc.user
+try-import %workspace%/.bazelrc.user
