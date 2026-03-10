@@ -87,3 +87,21 @@ cache.
   `TMPFS_OUTPUT_BASE_SIZE` (12g by default) at `/bzl-tmp`. The repository
   cache stays in the cache volume, so nothing is downloaded again.
 - `ARCH`: the platform to run, `uname -m` by default.
+
+## 🗄️ Download proxy
+
+A caching HTTP proxy on the host can serve Bazel's downloads. It's opt-in,
+and it works only in the container: it reaches the host as
+`host.docker.internal`, which `run-image` maps to the host's gateway.
+
+1. Copy `build/.bazel_downloader.cfg.user.tmpl` to
+   `build/.bazel_downloader.cfg.user`. It sends every download to the proxy
+   at `host.docker.internal:8080` first, then to the original URL.
+2. Add the `--downloader_config` line from `build/.bazelrc.user.tmpl` to
+   `build/.bazelrc.user`.
+
+The `.user` file replaces `build/.bazel_downloader.cfg`, so it keeps that
+file's rewrites too. Every workspace that opts in needs its own copy.
+
+When the proxy is down, repository downloads fall back to the original URL,
+but module registry fetches fail.

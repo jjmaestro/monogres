@@ -199,6 +199,7 @@ run-image:
 		--group-add "$(shell id -g)" \
 		--env HOST_UID="$(shell id -u)" \
 		--env HOST_GID="$(shell id -g)" \
+		--add-host=host.docker.internal:host-gateway \
 		--volume "$(REPO)":/src/repo:rw \
 		--volume "$(REPO)/build":/src/workspace:rw \
 		$(CACHE_MOUNTS) \
