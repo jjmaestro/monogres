@@ -4,33 +4,37 @@ Please feel free to open [issues] and [PRs], contributions are always welcome!
 
 ## 🛠️ Development Setup
 
-Ready to contribute? Here’s how to set up your fork and get started with
-development.
+The dev shell, a Nix flake in `nix/`, has every tool the hooks and the build
+need. [direnv] loads it when the user enters the repo: `.envrc` runs
+`use flake path:./nix`. Without direnv, run `nix develop path:./nix`.
 
-### ✅ `pre-commit` hooks
+### ✅ Hooks
 
-This project uses [`pre-commit`] to enforce automatic checks on commits.
+[prek] runs the hooks in `.pre-commit-config.yaml`, and entering the dev
+shell installs them.
 
-You can see the config and all of the checks in the `.pre-commit-config.yaml`
-file.
+These checks run, from the cheapest:
 
-To install the pre-commit hook, please run `pre-commit install` from the root
-of the repo. Once installed, `pre-commit` will do automatic checks on every
-commit.
+1. On every commit, the formatters and linters check the staged files. To run
+   them on every file: `prek run --all-files`.
+2. Each commit message must follow [Conventional Commits] (commitizen).
 
-Note that there's also a GH Actions that will run the checks when submitting
-PRs and when pushing to any branch except the `wip/*` branches.
+CI runs the same hooks in the same dev shell, on pull requests and on pushes
+to any branch except `wip/**`.
 
 ### 🧱 Building
 
-This project is built with [Bazel]. You can build everything and run all the
-tests in the repo with:
+This project is built with [Bazel], from `build/` (see
+[`build/README.md`](build/README.md)).
+Build everything and run all the tests in the repo with:
 
 ```sh
 cd build && bazel test //...
 ```
 
 [Bazel]: https://bazel.build
+[Conventional Commits]: https://www.conventionalcommits.org
+[direnv]: https://direnv.net
 [issues]: ../../issues
-[`pre-commit`]: https://pre-commit.com
+[prek]: https://github.com/j178/prek
 [PRs]: ../../pulls
