@@ -66,13 +66,16 @@ The container is named `bzlsndbx-monogres_<arch>`, after the host's arch.
 The container runs `--privileged`. Bazel's hermetic Linux sandbox needs it,
 and without it Bazel silently runs without that sandbox.
 
-With `USE_CACHE=true`, the `bazel-cache` volume keeps Bazel's cache, the
-shell history and `~/.bazelrc` across containers. The first run seeds it with
-the image's cache.
+With `USE_CACHE=true`, a volume keeps Bazel's cache, the shell history and
+`~/.bazelrc` across containers. The first run seeds it with the image's
+cache.
 
 `run-image` takes these options:
 
 - `CONTAINER_NAME`, or `CONTAINER_NAME_SUFFIX` to append to the default
   name. Several containers can then run side by side.
 - `USE_CACHE`: `true` mounts the cache volume. Off by default.
+- `CACHE_VOLUME_NAME`, or `CACHE_VOLUME_NAME_SUFFIX` to append to the
+  default, `bzlcache-<container name>`. A suffix also turns `USE_CACHE` on,
+  unless `USE_CACHE=false` is set.
 - `ARCH`: the platform to run, `uname -m` by default.
