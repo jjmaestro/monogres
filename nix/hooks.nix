@@ -33,6 +33,30 @@ let
     commitizen.enable = true;
     gitlint.enable = true;
 
+    # The messages of the commits a push sends, which commit-msg never saw
+    # when a rebase or `git commit-tree` wrote them. prek passes the range in
+    # PRE_COMMIT_FROM_REF and PRE_COMMIT_TO_REF.
+    gitlint-pushed = {
+      enable = true;
+      name = "gitlint, pushed commits";
+      entry = toString (pkgs.writeShellScript "gitlint-pushed" ''
+        exec ${pkgs.gitlint}/bin/gitlint --commits "$PRE_COMMIT_FROM_REF..$PRE_COMMIT_TO_REF"
+      '');
+      always_run = true;
+      pass_filenames = false;
+      stages = [ "pre-push" ];
+    };
+    commitizen-pushed = {
+      enable = true;
+      name = "commitizen check, pushed commits";
+      entry = toString (pkgs.writeShellScript "commitizen-pushed" ''
+        exec ${pkgs.commitizen}/bin/cz check --rev-range "$PRE_COMMIT_FROM_REF..$PRE_COMMIT_TO_REF"
+      '');
+      always_run = true;
+      pass_filenames = false;
+      stages = [ "pre-push" ];
+    };
+
     markdownlint = {
       enable = true;
       # The repo's .markdownlint.yaml, rather than settings from here.

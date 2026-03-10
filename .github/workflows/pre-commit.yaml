@@ -30,7 +30,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
       - uses: cachix/install-nix-action@19effe9fe722874e6d46dd7182e4b8b7a43c4a99 # v31.10.0
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - run: nix develop path:./nix --command prek run --all-files --show-diff-on-failure
+      # A pushed message can't change, so CI lints the messages of a pull
+      # request's commits only. The checkout is GitHub's merge commit, which
+      # the message linters skip, so the range comes from the event.
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          nix develop path:./nix --command prek run --hook-stage pre-push
+          --from-ref "$BASE_SHA" --to-ref "$HEAD_SHA"

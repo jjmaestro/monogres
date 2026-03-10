@@ -26,9 +26,12 @@ These checks run, from the cheapest:
 2. Each commit message must follow [Conventional Commits] (commitizen). gitlint
    caps the title at 100 characters and body lines at 72; a URL in a
    `References:` trailer may run longer.
+3. Before a push, the same linters check the message of every commit the push
+   sends. A rebase writes messages that no commit hook saw.
 
 CI runs the same hooks in the same dev shell, on pull requests and on pushes
-to any branch except `wip/**`.
+to any branch except `wip/**`. On a pull request it also checks the messages
+of the request's commits.
 
 ### 🧱 Building
 
