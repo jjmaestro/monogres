@@ -83,4 +83,7 @@ cache.
 - `BIND_MOUNTS`: space-separated `NAME=PATH` pairs. Each `PATH` is mounted
   read-only at `/src/NAME`, for a local clone that a `local_path_override`
   points at.
+- `TMPFS_OUTPUT_BASE`: `true` puts Bazel's output bases in RAM, a tmpfs of
+  `TMPFS_OUTPUT_BASE_SIZE` (12g by default) at `/bzl-tmp`. The repository
+  cache stays in the cache volume, so nothing is downloaded again.
 - `ARCH`: the platform to run, `uname -m` by default.
