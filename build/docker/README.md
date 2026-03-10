@@ -61,7 +61,7 @@ directory. It is also mounted read-only at `/src/repo`.
 The container starts as root to set up its volumes, then runs as `postgres`
 with the host user's UID and group. Files it writes in the mounts belong to
 that user.
-The container is named `sandbox_monogres_<arch>`, after the host's arch.
+The container is named `bzlsndbx-monogres_<arch>`, after the host's arch.
 
 The container runs `--privileged`. Bazel's hermetic Linux sandbox needs it,
 and without it Bazel silently runs without that sandbox.
@@ -69,3 +69,10 @@ and without it Bazel silently runs without that sandbox.
 With `USE_CACHE=true`, the `bazel-cache` volume keeps Bazel's cache, the
 shell history and `~/.bazelrc` across containers. The first run seeds it with
 the image's cache.
+
+`run-image` takes these options:
+
+- `CONTAINER_NAME`, or `CONTAINER_NAME_SUFFIX` to append to the default
+  name. Several containers can then run side by side.
+- `USE_CACHE`: `true` mounts the cache volume. Off by default.
+- `ARCH`: the platform to run, `uname -m` by default.
