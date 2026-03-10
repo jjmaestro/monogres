@@ -57,8 +57,8 @@ make -C build/docker run-image
 make -C build/docker run-image USE_CACHE=true DETACHED=true
 ```
 
-`build/` is mounted at `/src/workspace`, read-write, which is the working
-directory. It is also mounted read-only at `/src/repo`.
+The repo is mounted at `/src/repo` and `build/` at `/src/workspace`, the
+working directory. Both are read-write.
 The container starts as root to set up its volumes, then runs as `postgres`
 with the host user's UID and group. Files it writes in the mounts belong to
 that user.
