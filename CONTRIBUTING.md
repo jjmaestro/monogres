@@ -23,7 +23,9 @@ These checks run, from the cheapest:
 
 1. On every commit, the formatters and linters check the staged files. To run
    them on every file: `prek run --all-files`.
-2. Each commit message must follow [Conventional Commits] (commitizen).
+2. Each commit message must follow [Conventional Commits] (commitizen). gitlint
+   caps the title at 100 characters and body lines at 72; a URL in a
+   `References:` trailer may run longer.
 
 CI runs the same hooks in the same dev shell, on pull requests and on pushes
 to any branch except `wip/**`.

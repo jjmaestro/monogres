@@ -31,6 +31,7 @@ let
     };
 
     commitizen.enable = true;
+    gitlint.enable = true;
 
     markdownlint = {
       enable = true;
