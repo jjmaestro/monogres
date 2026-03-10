@@ -10,8 +10,14 @@ need. [direnv] loads it when the user enters the repo: `.envrc` runs
 
 ### ✅ Hooks
 
-[prek] runs the hooks in `.pre-commit-config.yaml`, and entering the dev
-shell installs them.
+`nix/hooks.nix` defines the hooks, and [prek] runs them. Entering the dev
+shell installs them and links `.pre-commit-config.yaml` to the config they
+generate. Each hook calls its tool from the Nix store, so `nix/flake.lock`
+pins every version.
+
+The first hook checks that the dev shell matches the checkout. A checkout that
+changes `nix/` leaves the linked config behind, so the hook stops the run:
+reload the shell (`direnv reload`) and try again.
 
 These checks run, from the cheapest:
 

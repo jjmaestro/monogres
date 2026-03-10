@@ -3,9 +3,13 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, ... }:
+  outputs = { nixpkgs, git-hooks, ... }:
     let
       supportedSystems = [
         "x86_64-linux"
@@ -20,6 +24,7 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           build = import ./bazel.nix { inherit pkgs; };
+          hooks = import ./hooks.nix { inherit pkgs git-hooks; src = ./.; };
         in
         {
           default = pkgs.mkShell {
@@ -34,7 +39,7 @@
 
             shellHook = ''
               export SSL_CERT_FILE="${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
-              prek install --prepare-hooks --quiet
+              ${hooks.shellHook}
             '';
           };
         }

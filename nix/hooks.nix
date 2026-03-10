@@ -1,0 +1,163 @@
+# The pre-commit hooks, defined in Nix and run by prek.
+#
+# Entering the dev shell links .pre-commit-config.yaml to the config this file
+# generates in the Nix store. Every hook calls its tool by store path, so
+# flake.lock pins each version, and a commit made outside the shell still runs
+# the same tools.
+{ pkgs, git-hooks, src }:
+let
+  lib = pkgs.lib;
+
+  # The dev shell is built from these files. A checkout that changes them
+  # leaves the linked config behind, so the first hook compares their hash.
+  shellInputs = [ "flake.nix" "flake.lock" "bazel.nix" "hooks.nix" ];
+  shellPaths = map (f: "nix/${f}") shellInputs;
+  shellHash = builtins.hashString "sha256"
+    (lib.concatMapStrings (f: builtins.readFile (src + "/${f}")) shellInputs);
+
+  # Stardoc writes these pages; their diff tests check them.
+  generatedDocs = "^build/docs/.*/.*\\.md$";
+
+  buildifier = "${pkgs.bazel-buildtools}/bin/buildifier";
+  buildifierFiles = "^(.*/)?(.*\\.bzl|.*\\.bazel|BUILD|WORKSPACE)$";
+
+  checks = {
+    yamlfmt.enable = true;
+
+    typos = {
+      enable = true;
+      settings.configPath = ".typos.toml";
+      excludes = [ "^\\.typos\\.toml$" ];
+    };
+
+    commitizen.enable = true;
+
+    markdownlint = {
+      enable = true;
+      # The repo's .markdownlint.yaml, rather than settings from here.
+      entry = lib.mkForce "${pkgs.markdownlint-cli}/bin/markdownlint --fix";
+      excludes = [ generatedDocs ];
+    };
+
+    action-validator.enable = true;
+    actionlint.enable = true;
+
+    ruff = {
+      enable = true;
+      entry = lib.mkForce "${pkgs.ruff}/bin/ruff check --force-exclude --config .ruff.toml --fix";
+    };
+    ruff-format = {
+      enable = true;
+      entry = lib.mkForce "${pkgs.ruff}/bin/ruff format --force-exclude --config .ruff.toml";
+    };
+
+    shellcheck = {
+      enable = true;
+      args = [ "--enable=all" ];
+    };
+
+    checkmake.enable = true;
+
+    hadolint = {
+      enable = true;
+      files = lib.mkForce "(^|/)Dockerfile(\\.[^/]*)?$";
+    };
+
+    buildifier = {
+      enable = true;
+      name = "buildifier";
+      entry = "${buildifier} -mode=fix -lint=fix --warnings=all";
+      files = buildifierFiles;
+      before = [ "buildifier-lint" ];
+    };
+    buildifier-lint = {
+      enable = true;
+      name = "buildifier-lint";
+      entry = "${buildifier} -mode=diff -lint=warn --warnings=all";
+      files = buildifierFiles;
+    };
+
+    jsonnetfmt = {
+      enable = true;
+      name = "jsonnetfmt";
+      entry = "${pkgs.jsonnet}/bin/jsonnetfmt -i";
+      files = "\\.(jsonnet|libsonnet)$";
+    };
+
+    bazel-test = {
+      enable = true;
+      name = "bazel-test";
+      entry = "cd build && bazel test //...";
+      language = "system";
+      pass_filenames = false;
+      stages = [ "manual" ];
+    };
+  };
+in
+git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
+  inherit src;
+  package = pkgs.prek;
+  default_stages = [ "pre-commit" ];
+
+  excludes = [
+    ".*\\.(patch|diff)$"
+    ".*/postgres/introspect/.*\\.json$"
+    "rbe/auth/.*\\.json$"
+  ];
+
+  # prek runs the pre-commit-hooks checks natively (in Rust), but only for
+  # the `builtin` repo. git-hooks.nix writes only a local repo, so the
+  # builtin one goes in through rawConfig, after it.
+  rawConfig.repos = [
+    {
+      repo = "builtin";
+      hooks = [
+        { id = "check-case-conflict"; }
+        { id = "check-executables-have-shebangs"; }
+        { id = "check-json"; }
+        { id = "check-merge-conflict"; }
+        { id = "check-shebang-scripts-are-executable"; }
+        { id = "check-symlinks"; }
+        { id = "check-toml"; }
+        {
+          id = "check-yaml";
+          args = [ "--allow-multiple-documents" ];
+        }
+        { id = "detect-private-key"; }
+        {
+          id = "end-of-file-fixer";
+          exclude = generatedDocs;
+        }
+        { id = "mixed-line-ending"; }
+        {
+          id = "pretty-format-json";
+          name = "format JSON, key order kept";
+          args = [ "--autofix" "--indent" "2" "--no-sort-keys" "--no-ensure-ascii" ];
+        }
+        {
+          id = "trailing-whitespace";
+          args = [ "--markdown-linebreak-ext=md" ];
+        }
+      ];
+    }
+  ];
+
+  hooks = checks // {
+    # First at every stage, and the run stops here when it fails.
+    shell-fresh = {
+      enable = true;
+      name = "the dev shell matches the checkout";
+      entry = toString (pkgs.writeShellScript "shell-fresh" ''
+        hash=$(${pkgs.coreutils}/bin/cat ${toString shellPaths} | ${pkgs.coreutils}/bin/sha256sum)
+        [[ "''${hash%% *}" == ${shellHash} ]] && exit 0
+        echo "${toString shellPaths} changed since the dev shell started: reload it." >&2
+        exit 1
+      '');
+      always_run = true;
+      pass_filenames = false;
+      fail_fast = true;
+      stages = [ "pre-commit" "commit-msg" "pre-push" ];
+      before = lib.attrNames checks;
+    };
+  };
+}
