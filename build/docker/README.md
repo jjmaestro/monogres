@@ -58,12 +58,14 @@ make -C build/docker run-image
 
 `build/` is mounted at `/src/workspace`, read-write, which is the working
 directory. It is also mounted read-only at `/src/repo`.
-The shell runs as `postgres`, with the host user's group.
+The container starts as root to set up its volumes, then runs as `postgres`
+with the host user's UID and group. Files it writes in the mounts belong to
+that user.
 The container is named `sandbox_monogres_<arch>`, after the host's arch.
 
 The container runs `--privileged`. Bazel's hermetic Linux sandbox needs it,
 and without it Bazel silently runs without that sandbox.
 
 With `USE_CACHE=true`, the `bazel-cache` volume keeps Bazel's cache, the
-shell history and `~/.bazelrc` across containers. Each `run-image` first
-copies the image's cache into it, in a separate container.
+shell history and `~/.bazelrc` across containers. The first run seeds it with
+the image's cache.
