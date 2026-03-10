@@ -50,10 +50,11 @@ log in first, with a GitHub token.
 ## 🏃 Running
 
 `run-image` starts the container from `debian-rbe` and opens a shell in
-it:
+it. With `DETACHED=true` it runs in the background instead, until stopped:
 
 ```sh
 make -C build/docker run-image
+make -C build/docker run-image USE_CACHE=true DETACHED=true
 ```
 
 `build/` is mounted at `/src/workspace`, read-write, which is the working
@@ -78,4 +79,5 @@ cache.
 - `CACHE_VOLUME_NAME`, or `CACHE_VOLUME_NAME_SUFFIX` to append to the
   default, `bzlcache-<container name>`. A suffix also turns `USE_CACHE` on,
   unless `USE_CACHE=false` is set.
+- `DETACHED`: `true` runs the container in the background.
 - `ARCH`: the platform to run, `uname -m` by default.
