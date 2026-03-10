@@ -80,4 +80,7 @@ cache.
   default, `bzlcache-<container name>`. A suffix also turns `USE_CACHE` on,
   unless `USE_CACHE=false` is set.
 - `DETACHED`: `true` runs the container in the background.
+- `BIND_MOUNTS`: space-separated `NAME=PATH` pairs. Each `PATH` is mounted
+  read-only at `/src/NAME`, for a local clone that a `local_path_override`
+  points at.
 - `ARCH`: the platform to run, `uname -m` by default.
