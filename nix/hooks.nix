@@ -16,7 +16,7 @@ let
     (lib.concatMapStrings (f: builtins.readFile (src + "/${f}")) shellInputs);
 
   # Stardoc writes these pages; their diff tests check them.
-  generatedDocs = "^build/docs/.*/.*\\.md$";
+  generatedDocs = "^build/(.*/)?docs/.*/.*\\.md$";
 
   buildifier = "${pkgs.bazel-buildtools}/bin/buildifier";
   buildifierFiles = "^(.*/)?(.*\\.bzl|.*\\.bazel|BUILD|WORKSPACE)$";
@@ -86,6 +86,16 @@ let
     hadolint = {
       enable = true;
       files = lib.mkForce "(^|/)Dockerfile(\\.[^/]*)?$";
+    };
+
+    bzl-docstring-lint = {
+      enable = true;
+      name = "bzl-docstring-lint";
+      entry = ".pre-commit-hooks/bzl-docstring-lint.py";
+      args = [ "--fix" ];
+      language = "system";
+      files = "\\.(bzl|bazel)$";
+      before = [ "buildifier" ];
     };
 
     buildifier = {
