@@ -37,6 +37,7 @@ compile-time options) tailored for different use cases:
 |                 | `barebones` | `minimal` | `regular` | `full` |
 |----------------:|:-----------:|:---------:|:---------:|:------:|
 | `bonjour`       |             |           |           | X      |
+| `contrib`       |             |           | X         | X      |
 | `gssapi`        |             |           |           | X      |
 | `icu`           |             |           | X         | X      |
 | `ldap`          |             |           |           | X      |
