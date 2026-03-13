@@ -41,6 +41,7 @@ Cheapest first. Run `prek` in the dev shell and `bazel` in the container.
 - Root `MODULE.bazel` overrides don't propagate: mirror them in
   `build/examples/MODULE.bazel`.
 - A genrule `cmd` expands `$(...)` inside shell comments too.
+- Build PATH-like env vars (`PATH`, `LD_LIBRARY_PATH`, ...) from arrays.
 - Commits: Conventional Commits; `chore` is for generated data, patches and
   config only. Prose: Google developer style, present state only, no Unicode
   dashes.
