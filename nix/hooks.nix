@@ -18,6 +18,16 @@ let
   # Stardoc writes these pages; their diff tests check them.
   generatedDocs = "^build/(.*/)?docs/.*/.*\\.md$";
 
+  # The Bazel hooks run inside the dev container (see build/docker).
+  bazelAllModules = command: {
+    enable = true;
+    entry = "make -C build/docker exec-image RUN_MODE=-i EXEC_CMD=/src/repo/.pre-commit-hooks/bazel-all-modules.sh";
+    args = [ "EXEC_ARGS=${command}" ];
+    language = "system";
+    files = "^build/";
+    pass_filenames = false;
+  };
+
   buildifier = "${pkgs.bazel-buildtools}/bin/buildifier";
   buildifierFiles = "^(.*/)?(.*\\.bzl|.*\\.bazel|BUILD|WORKSPACE)$";
 
@@ -119,12 +129,13 @@ let
       files = "\\.(jsonnet|libsonnet)$";
     };
 
-    bazel-test = {
-      enable = true;
-      name = "bazel-test";
-      entry = "cd build && bazel test //...";
-      language = "system";
-      pass_filenames = false;
+    bazel-query = bazelAllModules "query //..." // { name = "bazel-query"; };
+    bazel-analyze = bazelAllModules "build --nobuild //..." // {
+      name = "bazel-analyze";
+      stages = [ "manual" ];
+    };
+    bazel-test-all = bazelAllModules "test //..." // {
+      name = "bazel-test-all";
       stages = [ "manual" ];
     };
   };

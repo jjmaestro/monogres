@@ -11,52 +11,41 @@ First, start the dev container (see [`docker/README.md`]):
 make -C docker run-image
 ```
 
-Then, you can build everything in the repo with:
-
-```sh
-bazel build //...
-```
-
-### Build all targets
-
-Bazel has a few useful [target patterns] to build multiple targets. Here's a
-quick summary:
-
-- `:all`: is a wildcard over *targets*, matching all rules within a `package`.
-- `...`: is a wildcard over *packages*, indicating all packages recursively
-    beneath the given directory. E.g. `//...` or `//foo/...`. Note that these
-    patterns implicitly use `:all`, that is, `//foo/...` is equivalent to
-    `//foo/...:all`.
-- `:*` or `:all-targets`: is a wildcard that matches *every target* in the
-    matched packages, including files that aren't normally built by any rule.
-    This implies that `:*` denotes a superset of `:all` and, while potentially
-    confusing, this syntax does allow the familiar `:all` wildcard to be used
-    for typical builds avoiding files that are usually not wanted.
-
-You may list all the targets using the following command:
-
-```sh
-bazel query ...
-```
-
-### Build all targets *and run all tests*
+Then, in the container, run the tests:
 
 ```sh
 bazel test //...
 ```
 
-Note that when running `bazel test`, Bazel will build all targets in the repo
-(see [🧵](https://bazelbuild.slack.com/archives/CA31HN1T3/p1742490210321409)).
-
-While this is convenient in a CI environment where we want to validate that the
-whole repo builds, in development we sometimes want to iterate and just run the
-tests.
-
-To avoid this behavior and **only run the tests** in the repo, do:
+`bazel test` builds only the tests and what they depend on
+(`--build_tests_only` in `.bazelrc`). Every target together is the whole
+Postgres version, option set and extension matrix, which takes hours. To build
+all of it alongside the tests, add `--config=build-all`:
 
 ```sh
-bazel test --build_tests_only //...
+bazel test --config=build-all //...
 ```
+
+[Target patterns] pick what to build or test: `//...` is every package below
+the current one, and `//foo:all` every rule in package `//foo`.
+
+## ⚙️ Configs
+
+`.bazelrc` names these configs, for `--config=<name>`:
+
+- `build-all`: with `bazel test`, also builds every target the pattern
+  matches.
+- `debug`: verbose failures, subcommands, sandbox debugging, and build events
+  on BuildBuddy.
+- `remote-buildbarn` with `linux-<arch>-buildbarn`: remote execution on the
+  Buildbarn cluster in `rbe/`.
+- `remote-buildbuddy` with `linux-<arch>-buildbuddy`: remote execution on
+  BuildBuddy.
+- `linux-<arch>`: the LLVM C/C++ toolchain for `<arch>`.
+- `bes-buildbuddy`: uploads build events to BuildBuddy.
+
+`.bazelrc.user` holds local flags, such as RBE tokens. Git ignores it;
+`.bazelrc.user.tmpl` shows what goes in it.
 
 ## 📄 docs
 

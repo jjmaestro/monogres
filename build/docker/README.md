@@ -88,6 +88,16 @@ cache.
   cache stays in the cache volume, so nothing is downloaded again.
 - `ARCH`: the platform to run, `uname -m` by default.
 
+`exec-image` runs a command in the running container, as `postgres` in
+`/src/workspace`. `EXEC_CMD` and `EXEC_ARGS` set the command; it's a shell by
+default. The Bazel pre-commit hooks run this way.
+
+```sh
+make -C build/docker exec-image EXEC_CMD=bazel EXEC_ARGS="test //..."
+```
+
+`make -s -C build/docker container-name` prints the container's name.
+
 ## 🗄️ Download proxy
 
 A caching HTTP proxy on the host can serve Bazel's downloads. It's opt-in,

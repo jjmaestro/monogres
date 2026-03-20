@@ -28,6 +28,11 @@ These checks run, from the cheapest:
    `References:` trailer may run longer.
 3. Before a push, the same linters check the message of every commit the push
    sends. A rebase writes messages that no commit hook saw.
+4. The Bazel hooks run in the dev container, so keep one running
+   (`make -C build/docker run-image USE_CACHE=true DETACHED=true`).
+   `bazel-query` loads every module on each commit that touches `build/`.
+   `prek run bazel-analyze --all-files` also analyzes them, and
+   `prek run bazel-test-all --all-files` runs every test.
 
 CI runs the same hooks in the same dev shell, on pull requests and on pushes
 to any branch except `wip/**`. On a pull request it also checks the messages
@@ -37,11 +42,15 @@ of the request's commits.
 
 This project is built with [Bazel], from `build/` (see
 [`build/README.md`](build/README.md)).
-Build everything and run all the tests in the repo with:
+Run the tests with:
 
 ```sh
 cd build && bazel test //...
 ```
+
+`bazel test` builds only the tests and what they depend on.
+`--config=build-all` builds every target as well: the whole Postgres version,
+option set and extension matrix, which takes hours.
 
 [Bazel]: https://bazel.build
 [Conventional Commits]: https://www.conventionalcommits.org

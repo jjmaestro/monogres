@@ -25,12 +25,16 @@ Cheapest first. Run `prek` in the dev shell and `bazel` in the container.
 
 <!-- markdownlint-capture -->
 <!-- markdownlint-disable MD013 -->
-1. Lint (seconds, on the host): `prek run --all-files`.
+1. Lint: `prek run --all-files`. Its `bazel-query` hook needs the container.
    One hook: `prek run <hook> --all-files`.
-2. Integration: `bazel test //...` with `-w /src/workspace/examples` (minutes).
-3. Full matrix (1h+): never run it; remind the user. `bazel build //...` and
-   `bazel test //...` in `build/` both build every target.
+2. Analysis, all modules: `prek run bazel-analyze --all-files`.
+3. Integration: `bazel test //...` with `-w /src/workspace/examples` (minutes).
+4. Tests, all modules: `prek run bazel-test-all --all-files`.
+5. Full matrix (1h+): never run it; remind the user. `bazel build //...` builds
+   the matrix; `bazel test //...` builds tests only.
 <!-- markdownlint-restore -->
+
+Manual-stage hooks run only when named and given `--all-files`.
 
 ## Rules
 
