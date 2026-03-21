@@ -129,7 +129,9 @@ let
       files = "\\.(jsonnet|libsonnet)$";
     };
 
-    bazel-query = bazelAllModules "query //..." // { name = "bazel-query"; };
+    # `--strict` fails a module on a stale apt lock, live resolution or
+    # use_repo drift.
+    bazel-query = bazelAllModules "--strict query //..." // { name = "bazel-query"; };
     bazel-analyze = bazelAllModules "build --nobuild //..." // {
       name = "bazel-analyze";
       stages = [ "manual" ];
