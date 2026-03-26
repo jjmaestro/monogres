@@ -46,6 +46,8 @@ Manual-stage hooks run only when named and given `--all-files`.
   `build/examples/MODULE.bazel`.
 - A genrule `cmd` expands `$(...)` inside shell comments too.
 - Build PATH-like env vars (`PATH`, `LD_LIBRARY_PATH`, ...) from arrays.
+- Starlark codegen uses `starlark_utils`, not string templates. Read
+  `build/starlark_utils/docs/CODEGEN_GUIDE.md` first.
 - Commits: Conventional Commits; `chore` is for generated data, patches and
   config only. Prose: Google developer style, present state only, no Unicode
   dashes.
