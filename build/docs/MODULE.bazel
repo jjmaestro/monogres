@@ -22,3 +22,8 @@ local_path_override(
     module_name = "starlark_utils",
     path = "../starlark_utils",
 )
+
+local_path_override(
+    module_name = "sysroots",
+    path = "../sysroots",
+)

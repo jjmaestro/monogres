@@ -29,6 +29,22 @@ bazel test --config=build-all //...
 [Target patterns] pick what to build or test: `//...` is every package below
 the current one, and `//foo:all` every rule in package `//foo`.
 
+## 🧩 Modules
+
+`build/` is the root Bazel module. These directories are modules of their
+own, each with its own `MODULE.bazel` and `.bazelversion`:
+
+- `docs/`: the Stardoc API pages (see [`docs/README.md`]).
+- `examples/`: a downstream module that depends on this one, as an
+  end-to-end test.
+- `starlark_utils/`: Starlark helpers for code generation, with its own
+  `examples/` and `docs/` modules.
+- `sysroots/`: sysroot repos built from Linux distribution packages, with an
+  `examples/` module.
+
+`.pre-commit-hooks/bazel-all-modules.sh` runs one Bazel command in every
+module.
+
 ## ⚙️ Configs
 
 `.bazelrc` names these configs, for `--config=<name>`:

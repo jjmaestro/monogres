@@ -149,6 +149,7 @@ git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
 
   excludes = [
     ".*\\.(patch|diff)$"
+    ".*\\.lock$"
     ".*/postgres/introspect/.*\\.json$"
     "rbe/auth/.*\\.json$"
   ];
