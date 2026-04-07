@@ -63,6 +63,13 @@ module.
 `.bazelrc.user` holds local flags, such as RBE tokens. Git ignores it;
 `.bazelrc.user.tmpl` shows what goes in it.
 
+## 🐧 Debian release
+
+`RELEASES` in `MODULE.bazel` holds the facts of each Debian release this
+repo builds against: its apt snapshot, its codename and its toolchain
+versions. `RELEASE` picks the active one, Debian 12 (bookworm). `.bzl` and
+`BUILD` files read the same table from `@platform_debian//:versions.bzl`.
+
 ## 📄 docs
 
 See [`docs/README.md`].
