@@ -108,7 +108,7 @@ to live resolution against `snapshot`.
 
 ### 3. Consume the sysroot
 
-Each per-arch subpackage in the hub repo exposes two parallel targets:
+Each per-arch subpackage in the hub repo exposes these targets:
 
 - `:sysroot`: a `filegroup(glob(["**"]))` over the extracted, normalized
   tree. Used by `--sysroot=`-style consumers that need every file plumbed
@@ -129,9 +129,22 @@ llvm.sysroot(
   target labels (e.g. `Dpkg::Arch.3perl.gz` from `dpkg-dev`). Used by
   consumers that extract at action time and need the tree to be writable
   (e.g. for in-place patches at action time).
+- One label per path in the tag's `exports` list, such as
+  `@<hub>//<distro>/<version>/<arch>:usr/bin/perl`.
 
 To list all the targets in the hub, run `bazel query
 @sysroot_debian_12//...`.
+
+### 4. Wrap a tool as a toolchain
+
+`@sysroots//toolchains` makes a binary in a hub a Bazel toolchain, in the shape
+`rules_m4` and `rules_bison` use:
+
+- `sysroot_tool.bzl`: `sysroot_tool` wraps the binary with its runtime tree.
+  `make_current_sysroot_tool(toolchain_type)` returns the resolver rule, which
+  sets the tool's make variable through `TemplateVariableInfo`.
+- `sysroot_dir.bzl`: `sysroot_dir` sets a make variable to a hub directory's
+  execroot path, so action commands never spell the canonical repo name.
 
 ## How it works
 
@@ -188,7 +201,7 @@ The hub repo layout:
     +-- <version>/
         +-- BUILD.bazel
         +-- <amd64>/
-        |   +-- BUILD.bazel       (:sysroot + :sysroot.tar)
+        |   +-- BUILD.bazel       (:sysroot, :sysroot.tar and the exports)
         |   +-- sysroot.tar
         |   +-- (extracted, normalized sysroot tree)
         +-- <arm64>/
