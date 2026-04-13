@@ -1,3 +1,5 @@
+load("@bazel_lib//lib:diff_test.bzl", "diff_test")
+
 # NOTE:
 # load introspect data from @pg; the hub repo is always resolved during module
 # extension evaluation, so this load has zero fetch cost.
@@ -35,4 +37,11 @@ update_index(
     name = "update_index",
     src = ":gen_index",
     dest = "catalog/extensions/index.json",
+)
+
+diff_test(
+    name = "index_test",
+    failure_message = "index.json is stale: bazel run //catalog/extensions:update_index",
+    file1 = ":gen_index",
+    file2 = "index.json",
 )

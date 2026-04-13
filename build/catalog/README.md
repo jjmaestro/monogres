@@ -65,6 +65,8 @@ Regenerate them from `build/`, in the dev container, in this order:
 The introspect generators build every version and option set, so they are
 slow.
 
+`bazel test //catalog/extensions/...` fails when `index.json` is stale.
+
 prek formats the JSON, except the introspects. Hand-written files keep
 their key order; `index.json` and `contrib/` get sorted keys.
 
