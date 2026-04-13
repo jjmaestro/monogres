@@ -129,6 +129,18 @@ let
       files = "\\.(jsonnet|libsonnet)$";
     };
 
+    # Each flavor's introspect JSONs against its repo.json. It runs on every
+    # commit: the excludes below keep the JSONs out of every file list.
+    introspect-coverage = {
+      enable = true;
+      name = "introspect-coverage";
+      entry = ".pre-commit-hooks/introspect-coverage.sh";
+      args = [ "${pkgs.jq}/bin/jq" ];
+      language = "system";
+      always_run = true;
+      pass_filenames = false;
+    };
+
     # `--strict` fails a module on a stale apt lock, live resolution or
     # use_repo drift.
     bazel-query = bazelAllModules "--strict query //..." // { name = "bazel-query"; };
