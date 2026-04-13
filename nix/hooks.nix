@@ -37,7 +37,8 @@ let
     typos = {
       enable = true;
       settings.configPath = ".typos.toml";
-      excludes = [ "^\\.typos\\.toml$" ];
+      # Upstream text as shipped, typos and all.
+      excludes = [ "^\\.typos\\.toml$" "^build/catalog/extensions/[^/]+/metadata/" ];
     };
 
     commitizen.enable = true;
@@ -194,13 +195,13 @@ git-hooks.lib.${pkgs.stdenv.hostPlatform.system}.run {
           id = "pretty-format-json";
           name = "format JSON, key order kept";
           args = [ "--autofix" "--indent" "2" "--no-sort-keys" "--no-ensure-ascii" ];
-          exclude = "^build/catalog/extensions/(index\\.json|contrib/)";
+          exclude = "^build/catalog/extensions/(index\\.json|contrib/|[^/]+/metadata/)";
         }
         {
           id = "pretty-format-json";
           name = "format JSON, keys sorted";
           args = [ "--autofix" "--indent" "2" "--no-ensure-ascii" ];
-          files = "^build/catalog/extensions/(index\\.json|contrib/)";
+          files = "^build/catalog/extensions/(index\\.json|contrib/|[^/]+/metadata/)";
         }
         {
           id = "trailing-whitespace";

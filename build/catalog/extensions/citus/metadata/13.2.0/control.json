@@ -1,0 +1,9 @@
+{
+  "comment": "Citus distributed database",
+  "default_version": "13.2-1",
+  "module_pathname": "$libdir/citus",
+  "relocatable": false,
+  "schema": "pg_catalog",
+  "superuser": true,
+  "trusted": false
+}

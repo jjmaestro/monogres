@@ -16,6 +16,7 @@ generated file: change its input and regenerate it.
 | `postgres/patches/` | Source patches |
 | `postgres/introspect/` | Generated: per version and option set |
 | `extensions/<name>/repo.json` | An extension: versions, how to build |
+| `extensions/<name>/metadata/` | What each version's archive ships |
 | `extensions/<name>/patches/` | Source patches |
 | `extensions/contrib/` | Generated: contrib extensions |
 | `extensions/index.json` | Generated: every extension |
@@ -49,6 +50,14 @@ An extension's `metadata`:
   against.
 - `patches` and `deps`: as for Postgres, matched against its versions.
 
+## Per-version metadata
+
+`extensions/<name>/metadata/<version>/` records what that version's archive
+ships. `control.json` holds the settings of its `.control` file, with
+Postgres's defaults for `superuser`, `trusted` and `relocatable` where the
+file leaves them out. `META.json` is its PGXN metadata, when it has one.
+Both keep upstream's text. Add and remove them with the version.
+
 ## Generated files
 
 Regenerate them from `build/`, in the dev container, in this order:
@@ -70,7 +79,7 @@ The `introspect-coverage` hook checks the introspect JSONs against each
 flavor's `repo.json`.
 
 prek formats the JSON, except the introspects. Hand-written files keep
-their key order; `index.json` and `contrib/` get sorted keys.
+their key order; `index.json`, `contrib/` and `metadata/` get sorted keys.
 
 ## Adding a version
 
@@ -78,13 +87,15 @@ Add it to `versions` with its `sha256`, then check the specs in `patches`
 and `deps`.
 For Postgres, add its option sets to `metadata.introspect`, and
 regenerate the introspects, contrib and the index.
-For an extension, extend `compatible_with`.
+For an extension, record its `metadata/<version>/` files, and extend
+`compatible_with`.
 If the Debian packages change, update the lock.
 
 ## Adding an extension
 
 Create `extensions/<name>/repo.json` with its `sources`, `versions` and
 `metadata`, and a `patches/BUILD.bazel` if it has patches.
+Record each version's `metadata/<version>/` files.
 Then update the lock if it has `deps`, and regenerate the index.
 
 ## Adding a patch

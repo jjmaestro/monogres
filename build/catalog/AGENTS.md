@@ -18,8 +18,11 @@ schema.
 - Introspect JSONs are sanitized (`<BAZEL-BUILD>`, `<PG_VERSION>`, ...). Keep
   them whole: their consumers resolve the placeholders.
 - Every other `repo.json` is hand-written, and its key order carries meaning.
-  prek formats JSON: hand-written files keep their key order; `index.json`
-  and `contrib/` get sorted keys.
+  prek formats JSON: hand-written files keep their key order; `index.json`,
+  `contrib/` and `metadata/` get sorted keys.
+- `extensions/<name>/metadata/<version>/` holds the version's `.control` as
+  `control.json`, and its `META.json` if the archive ships one. Add and remove
+  it with the version.
 - Source patches go in the flavor's or extension's `patches/`, named
   `NNNN-<version>-<description>.patch`, and `metadata.patches` lists them with
   a version spec.
