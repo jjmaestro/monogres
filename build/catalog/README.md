@@ -1,0 +1,92 @@
+# `catalog/`
+
+The data `monoext` builds from. It lists every Postgres version and
+extension version monogres can build, with its source archive, patches and
+Debian packages. `build/MODULE.bazel` passes `postgres/repo.json`,
+`extensions/index.json` and `locks/pg_pkgs.lock` to `monoext.monogres(...)`.
+
+Some files are written by hand and the rest are generated. Never edit a
+generated file: change its input and regenerate it.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `postgres/repo.json` | Versions, and how to build them |
+| `postgres/patches/` | Source patches |
+| `postgres/introspect/` | Generated: per version and option set |
+| `extensions/<name>/repo.json` | An extension: versions, how to build |
+| `extensions/<name>/patches/` | Source patches |
+| `extensions/contrib/` | Generated: contrib extensions |
+| `extensions/index.json` | Generated: every extension |
+| `locks/pg_pkgs.lock` | Generated: Debian packages for `@pg` |
+
+## `repo.json`
+
+Every `repo.json` has four top-level keys, in this order: `version`, the
+schema version (`1`); `sources`; `versions`; and `metadata`. `sources`
+names one archive source, such as `gh`, with a URL template.
+`download_archives` fills the template from the source's fields and each
+version's fields. `versions` maps each version to its `sha256` and the
+fields its URL needs, such as `tag`.
+
+`metadata` says how to build each version. A key that applies to some
+versions takes a spec: a version range with an optional `/<arch>` suffix,
+such as `"*"`, `">=17.0"` or `"16.*/amd64"`.
+
+The `metadata` of `postgres/repo.json`:
+
+- `build_options`: per build option, the versions that support it.
+- `introspect`: per version and option set, the label of its introspect.
+- `patches`: `{label, spec}` entries. A patch applies to the versions its
+  spec matches.
+- `deps`: Debian packages by kind (such as `buildtime` and `runtime`), then
+  by distro, release and spec.
+
+An extension's `metadata`:
+
+- `compatible_with`: per extension version, the Postgres versions it builds
+  against.
+- `patches` and `deps`: as for Postgres, matched against its versions.
+
+## Generated files
+
+Regenerate them from `build/`, in the dev container, in this order:
+
+1. `locks/pg_pkgs.lock`, after a `deps` change or a new apt snapshot:
+   `bazel run @pg_pkgs//deb/lock:update`.
+2. `postgres/introspect/*.json`, after a change to the versions, patches or
+   build: `bazel run //tools:gen_pg_introspect_jsons`.
+3. `extensions/contrib/`, after the introspects change:
+   `bazel run //catalog/extensions:update_contrib`.
+4. `extensions/index.json`, after an extension is added or removed:
+   `bazel run //catalog/extensions:update_index`.
+
+The introspect generators build every version and option set, so they are
+slow.
+
+prek formats the JSON, except the introspects. Hand-written files keep
+their key order; `index.json` and `contrib/` get sorted keys.
+
+## Adding a version
+
+Add it to `versions` with its `sha256`, then check the specs in `patches`
+and `deps`.
+For Postgres, add its option sets to `metadata.introspect`, and
+regenerate the introspects, contrib and the index.
+For an extension, extend `compatible_with`.
+If the Debian packages change, update the lock.
+
+## Adding an extension
+
+Create `extensions/<name>/repo.json` with its `sources`, `versions` and
+`metadata`, and a `patches/BUILD.bazel` if it has patches.
+Then update the lock if it has `deps`, and regenerate the index.
+
+## Adding a patch
+
+Name it `NNNN-<version>-<description>.patch`, where `NNNN` orders the series
+and `<version>` is the version it was written against. Put it in the
+`patches/` directory, whose `BUILD.bazel` exports every `*.patch`, and list
+it in `metadata.patches` with a spec. When later versions need a different
+body, add a copy named for the first such version and split the specs.

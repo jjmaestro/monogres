@@ -27,6 +27,23 @@ same Debian release and apt snapshot as the `libperl` it builds against.
 `PERL_VERSION` in `perl_toolchain.bzl` is the release profile's
 `perl_version`.
 
+## Consumers
+
+monoext's Postgres build (`monoext/private/base/pg_build.bzl`) runs meson with
+this interpreter, and sets three variables for it:
+
+- `PATH` starts with the interpreter's `usr/bin`, so meson's
+  `find_program('perl')` finds it.
+- `PERL5LIB` lists the interpreter's module dirs, because Debian built perl
+  with host paths that the sandbox doesn't have.
+- `PERL5OPT` loads `Config_overrides.pm` when a per-PG sysroot is in scope. It
+  points `%Config` at that sysroot's `libperl-dev`, and at this toolchain's
+  `ExtUtils/typemap`.
+
+plperl links against the per-PG sysroot's `libperl-dev`, not this toolchain's.
+Both come from the same release and `apt_snapshot`, so the interpreter and the
+linked `libperl` have the same version.
+
 ## Packages
 
 Each Debian release has a manifest, `debian<version>.json`. `RELEASE` in

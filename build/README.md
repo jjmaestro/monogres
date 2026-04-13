@@ -31,12 +31,14 @@ the current one, and `//foo:all` every rule in package `//foo`.
 
 ## 🧩 Modules
 
-`build/` is the root Bazel module. These directories are modules of their
-own, each with its own `MODULE.bazel` and `.bazelversion`:
+`build/` is the root Bazel module. `monoext/` holds the module extension that
+builds Postgres and its extensions, and `catalog/` the versions and patches
+it builds from. These directories are modules of their own, each with its
+own `MODULE.bazel` and `.bazelversion`:
 
 - `docs/`: the Stardoc API pages (see [`docs/README.md`]).
-- `examples/`: a downstream module that depends on this one, as an
-  end-to-end test.
+- `examples/`: a downstream module that depends on this one, with a minimal
+  public consumer and private end-to-end tests.
 - `starlark_utils/`: Starlark helpers for code generation, with its own
   `examples/` and `docs/` modules.
 - `sysroots/`: sysroot repos built from Linux distribution packages, with an

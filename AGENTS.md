@@ -1,6 +1,7 @@
 # AGENTS.md
 
 PostgreSQL and its extensions, built with Bazel.
+Catalog data (`build/catalog/`): read `build/catalog/AGENTS.md` first.
 
 ## Environment
 
@@ -27,10 +28,14 @@ Cheapest first. Run `prek` in the dev shell and `bazel` in the container.
 <!-- markdownlint-disable MD013 -->
 1. Lint: `prek run --all-files`. Its `bazel-query` hook needs the container.
    One hook: `prek run <hook> --all-files`.
-2. Analysis, all modules: `prek run bazel-analyze --all-files`.
-3. Integration: `bazel test //...` with `-w /src/workspace/examples` (minutes).
-4. Tests, all modules: `prek run bazel-test-all --all-files`.
-5. Full matrix (1h+): never run it; remind the user. `bazel build //...` builds
+2. Unit: `bazel test //tests/...`, scoped to the change, e.g.
+   `//tests/monoext/private/base/...`. `starlark_utils` is its own module:
+   `bazel test //...` with `-w /src/workspace/starlark_utils`.
+3. Analysis, all modules: `prek run bazel-analyze --all-files`.
+4. Integration: `bazel test //...` with `-w /src/workspace/examples` (minutes).
+   Invariants only (seconds): add `--test_size_filters=small,medium`.
+5. Tests, all modules: `prek run bazel-test-all --all-files`.
+6. Full matrix (1h+): never run it; remind the user. `bazel build //...` builds
    the matrix; `bazel test //...` builds tests only.
 <!-- markdownlint-restore -->
 

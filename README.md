@@ -11,28 +11,59 @@
     ../../actions/workflows/pre-commit.yaml/badge.svg
 )](../../actions/workflows/pre-commit.yaml)
 
-**`Monogres`** is a Postgres distribution that centralizes, builds, and
-packages [PostgreSQL] along with a curated ecosystem of extensions. It’s
-designed to be **reproducible**, **modular**, and **community-driven**.
+**`Monogres`** builds [PostgreSQL] and a curated set of extensions from
+upstream source, with [Bazel]. It pins every input, so that anyone can
+reproduce a build. Other Bazel modules depend on it for those builds.
 
-At its core, `Monogres` provides:
+## 📦 What Monogres provides
 
-- **Upstream, reproducible Postgres builds** with many predefined "option sets"
-  (see below).
-- A centralized place to manage and build **Postgres extensions** in a
-  consistent and reproducible way.
-- A **foundation** for downstream distributions to base their own customized
-  Postgres variants.
+| What                                   | Where             |
+|----------------------------------------|-------------------|
+| Postgres releases, in four option sets | [Option sets]     |
+| Contrib and external extensions        | [Catalog README]  |
+| `monoext`, the API for other modules   | [monoext README]  |
+| Building and testing in this repo      | [build/README.md] |
 
-## 🐘 Postgres, Your Way
+## 🚀 Quick start
 
-`Monogres` builds Postgres with many predefined "option sets" (combinations of
-compile-time options) tailored for different use cases:
+A Bazel module uses Monogres through its `monoext` extension, called in its
+`MODULE.bazel`:
+
+```starlark
+monoext = use_extension("@monogres//monoext:monoext.bzl", "monoext")
+monoext.monogres(
+    name = "pg",
+    base = "@monogres//catalog/postgres:repo.json",
+    deb_lock = "@monogres//catalog/locks:pg_pkgs.lock",
+    extensions = "@monogres//catalog/extensions:index.json",
+)
+use_repo(monoext, "pg", "pg_ext", "pg_pkgs")
+```
+
+That brings in three hubs: `@pg` builds Postgres, `@pg_ext` builds the
+extensions, and `@pg_pkgs` holds their Debian packages. Monogres isn't in a
+Bazel registry, so add it with an override, as [build/examples/MODULE.bazel]
+does. Copy that file's other overrides too: Bazel doesn't pass overrides on
+from a dependency. The [monoext README] covers the hubs and their labels.
+
+To build in this repo, enter the Nix dev shell ([CONTRIBUTING.md]) and start
+the dev container, where Bazel runs:
+
+```sh
+make -C build/docker run-image USE_CACHE=true DETACHED=true
+make -C build/docker exec-image
+```
+
+The second command opens a shell in `build/`. There, `bazel test //...` builds
+and runs every test.
+
+## 🐘 Option sets
+
+Each Postgres release builds in four option sets, from `barebones` to `full`.
+Each set is a combination of compile-time options for a different use.
 
 <details>
-<summary>Option Sets</summary>
-
-### Option Sets
+<summary>What each option set enables</summary>
 
 |                 | `barebones` | `minimal` | `regular` | `full` |
 |----------------:|:-----------:|:---------:|:---------:|:------:|
@@ -63,82 +94,39 @@ compile-time options) tailored for different use cases:
 
 </details>
 
-## 🧩 A Unified Extension Ecosystem
+## 🔒 Reproducible by design
 
-The Postgres extension ecosystem is vast, and every user has different needs,
-only using a handful of different extensions.
+Monogres aims for [Reproducible Builds]: the same source and tools build the
+same bytes, so anyone can check that a published artifact matches its source.
+Every release builds from its upstream source, and every input is pinned and
+checksummed: sources, tools and binary dependencies.
 
-`Monogres` provides a centralized place to manage and build **Postgres
-extensions** in a consistent and reproducible way:
+### 🩹 Patches
 
-- Pulls extensions from their official repositories.
-- Builds them in a **reproducible** way.
-- Delivers a coherent distribution that includes Postgres *plus* a wide range
-  of popular extensions.
+The build applies a few patches to each upstream release tag. They live in
+[build/catalog/postgres/patches], and they touch only the build system: they
+make the build reproducible, fix build failures, or add build options. The goal
+is to upstream them, so that newer releases need none.
 
-## 🌱 Built for the Community
+## 🌱 Community
 
-`Monogres` isn’t an end-user product. It’s an upstream project meant to serve
-as a **foundation** for building downstream Postgres distributions.
+Monogres is an upstream project, not an end-user product: a foundation for
+downstream Postgres distributions. It's licensed under the [Apache 2 License],
+which lets Postgres vendors and contributors extend and adapt it.
 
-It’s developed and licensed under the [Apache 2 License], a permissive license
-that favors the integration and proliferation of downstream projects,
-encouraging Postgres vendors, contributors, and enthusiasts to extend and
-adapt the project to their specific needs.
-
-## 🔒 Reproducible by Design
-
-`Monogres` aims to ensure **bit-for-bit reproducibility** by:
-
-- Always building from upstream source
-- Always version-pinning and checksumming **everything**: source code, tools,
-  binary dependencies, etc.
-- Building each PostgreSQL release from its upstream tag, with only the
-  minimal patches needed to make builds reproducible, kept in this repo.
-
-These practices align with the principles of [Reproducible Builds] and make it
-easy to verify the integrity of published artifacts, strengthening the build
-pipeline against [supply chain attacks]:
-
-> Reproducible Builds elevate deterministic builds by making the build process
-> independently verifiable by anyone. This means others can confirm your
-> binaries match the source code exactly, fostering trust, improving debugging,
-> speeding up builds, and demonstrating your commitment to high standards.
-
-> First, the **build system** needs to be made entirely deterministic:
-> transforming a given source must always create the same result.
-
-> Second, the set of tools used to perform the build and more generally the
-> **build environment** should either be recorded or pre-defined.
-
-> Third, users should be given a way to recreate a close enough build
-> environment, perform the build process, and **validate** that the output
-> matches the original build.
-
-### 🩹 Postgres reproducible patches
-
-We aim to never modify Postgres' functional source code. However, its build
-process is not yet fully reproducible.
-
-To address this, this repo keeps a minimal set of reproducibility-focused
-patches for each release, and the build applies them to the upstream release
-tag. These patches are usually one-liners that affect **only the build system
-and Postgres metadata**.
-
-The long-term goal is for these patches to be upstreamed. Once that happens,
-newer releases will need no patches, and older ones will keep theirs.
-
-## 💡 Contributing
-
-Please feel free to open [issues] and [PRs], contributions are always welcome!
-See [CONTRIBUTING.md] and [build/README.md] for more info on how to work with
-this repo.
+[Issues] and [pull requests] are welcome. [CONTRIBUTING.md] covers the dev
+shell, the checks and the build.
 
 [Apache 2 License]: https://www.apache.org/licenses/LICENSE-2.0
+[Bazel]: https://bazel.build
+[build/catalog/postgres/patches]: build/catalog/postgres/patches
+[build/examples/MODULE.bazel]: build/examples/MODULE.bazel
 [build/README.md]: build/README.md
+[Catalog README]: build/catalog/README.md
 [CONTRIBUTING.md]: CONTRIBUTING.md
-[issues]: ../../issues
+[Issues]: ../../issues
+[monoext README]: build/monoext/README.md
+[Option sets]: #-option-sets
 [PostgreSQL]: https://postgresql.org
-[PRs]: ../../pulls
+[pull requests]: ../../pulls
 [Reproducible Builds]: https://reproducible-builds.org
-[supply chain attacks]: https://en.wikipedia.org/wiki/Supply_chain_attack

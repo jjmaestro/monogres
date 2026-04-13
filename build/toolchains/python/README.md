@@ -22,8 +22,9 @@ plpython against the wrong version: it looks for `python-3.11-embed.pc` while
 the sysroot ships 3.13. `@python_sysroot` comes from the release profile's apt
 snapshot, so the two versions agree.
 
-rules_python's `@python_3_11` interpreter runs rules_foreign_cc's meson
-`py_binary`. `postgres/pg_build.bzl` also runs meson with it.
+monoext's Postgres build (`monoext/private/base/pg_build.bzl`) runs meson with
+this interpreter, through `PYTHON` and `PATH`. rules_python's
+`@python_3_11` interpreter runs only rules_foreign_cc's meson `py_binary`.
 
 ## Layout
 

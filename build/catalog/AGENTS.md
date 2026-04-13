@@ -1,0 +1,27 @@
+# Catalog
+
+The catalog is data, not code. Never hand-edit a generated file: change its
+input, then regenerate it. `README.md` documents the layout and the `repo.json`
+schema.
+
+<!-- markdownlint-capture -->
+<!-- markdownlint-disable MD013 -->
+| Generated | Input | Regenerate with |
+| --- | --- | --- |
+| `locks/pg_pkgs.lock` | `deps`, the apt snapshot | `bazel run @pg_pkgs//deb/lock:update` |
+| `postgres/introspect/*.json` | the build | `bazel run //tools:gen_pg_introspect_jsons` (slow) |
+| `extensions/index.json` | every `repo.json` | `bazel run //catalog/extensions:update_index` |
+<!-- markdownlint-restore -->
+
+- Run `bazel` from `build/`, in the dev container. Regenerate in table order.
+- The introspect generators build every version and option set.
+- Introspect JSONs are sanitized (`<BAZEL-BUILD>`, `<PG_VERSION>`, ...). Keep
+  them whole: their consumers resolve the placeholders.
+- Every other `repo.json` is hand-written, and its key order carries meaning.
+  prek formats JSON: hand-written files keep their key order; `index.json`
+  and `contrib/` get sorted keys.
+- Source patches go in the flavor's or extension's `patches/`, named
+  `NNNN-<version>-<description>.patch`, and `metadata.patches` lists them with
+  a version spec.
+- Commit regenerated data with the change that makes it stale. A regeneration
+  on its own is a `chore(catalog)` commit.
