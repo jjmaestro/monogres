@@ -24,6 +24,7 @@ _CONTRIB_REPO_JSONS = glob(["contrib/*/repo.json"])
 
 gen_contrib(
     name = "gen_contrib",
+    srcs = _CONTRIB_REPO_JSONS,
     introspections = INTROSPECTIONS,
 )
 

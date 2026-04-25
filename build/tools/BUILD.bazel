@@ -11,6 +11,10 @@ bzl_library(
 bzl_library(
     name = "gen_contrib",
     srcs = ["gen_contrib.bzl"],
+    deps = [
+        "@bazel_lib//lib:diff_test",
+        "@bazel_skylib//rules:write_file",
+    ],
 )
 
 bzl_library(

@@ -29,6 +29,7 @@ schema.
   a version spec.
 - Commit regenerated data with the change that makes it stale. A regeneration
   on its own is a `chore(catalog)` commit.
-- `bazel test //catalog/extensions/...` fails when `index.json` is stale.
+- `bazel test //catalog/extensions/...` fails when `index.json` or `contrib/`
+  is stale.
 - The `introspect-coverage` hook checks the introspect JSONs against each
   flavor's `repo.json`.

@@ -74,9 +74,9 @@ Regenerate them from `build/`, in the dev container, in this order:
 The introspect generators build every version and option set, so they are
 slow.
 
-`bazel test //catalog/extensions/...` fails when `index.json` is stale.
-The `introspect-coverage` hook checks the introspect JSONs against each
-flavor's `repo.json`.
+`bazel test //catalog/extensions/...` fails when `index.json` or
+`contrib/` is stale. The `introspect-coverage` hook checks the introspect
+JSONs against each flavor's `repo.json`.
 
 prek formats the JSON, except the introspects. Hand-written files keep
 their key order; `index.json`, `contrib/` and `metadata/` get sorted keys.

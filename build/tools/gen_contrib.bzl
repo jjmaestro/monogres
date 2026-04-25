@@ -1,5 +1,8 @@
 """Rule to generate contrib extension repo.json files."""
 
+load("@bazel_lib//lib:diff_test.bzl", "diff_test")
+load("@bazel_skylib//rules:write_file.bzl", "write_file")
+
 # ---------------------------------------------------------------------------
 # gen_contrib (macro + rule) + update_contrib (run)
 # ---------------------------------------------------------------------------
@@ -59,16 +62,90 @@ _gen_contrib = rule(
     },
 )
 
-def gen_contrib(name, introspections, option_set = "full"):
+def gen_contrib(name, introspections, option_set = "full", srcs = None):
     """Generate contrib extension repo.json files.
 
     Args:
         name: rule target name.
         introspections: INTROSPECTIONS dict from @pg//:introspect.bzl.
         option_set: option set to filter by (default "full").
+        srcs: the committed `contrib/*/repo.json` files. Given, the macro adds
+            `<name>_test`, which fails when they differ from the generated ones.
     """
     contribs = _get_contrib_data(introspections, option_set)
     _gen_contrib(name = name, contribs_json = json.encode(contribs))
+    if srcs != None:
+        _gen_contrib_tests(name, sorted(contribs), srcs)
+
+def _contrib_file_impl(ctx):
+    suffix = "/%s/%s" % (ctx.attr.src.label.name, ctx.attr.path)
+    for f in ctx.files.src:
+        if f.short_path.endswith(suffix):
+            return [DefaultInfo(files = depset([f]))]
+    fail("%s generates no %s" % (ctx.attr.src.label, ctx.attr.path))
+
+_contrib_file = rule(
+    implementation = _contrib_file_impl,
+    doc = "One file of a `gen_contrib` target's output, for its diff test.",
+    attrs = dict(
+        src = attr.label(mandatory = True, doc = "The `gen_contrib` target"),
+        path = attr.string(mandatory = True, doc = "`<name>/repo.json`"),
+    ),
+)
+
+def _gen_contrib_tests(name, names, srcs):
+    """Declares `<name>_test`, the diff tests of the committed contrib files.
+
+    It holds one diff test per contrib, and one of the contrib names, which
+    fails when a generated file is missing from `srcs` or a committed one is no
+    longer generated.
+
+    Args:
+        name: the `gen_contrib` target's name.
+        names: the generated contrib names, sorted.
+        srcs: the committed `contrib/<name>/repo.json` files.
+    """
+    committed = {src.split("/")[-2]: src for src in srcs}
+    message = "contrib/ is stale: bazel run //%s:update_contrib" % (
+        native.package_name()
+    )
+    tests = []
+    for contrib in names:
+        if contrib not in committed:
+            continue
+        _contrib_file(
+            name = "%s_%s" % (name, contrib),
+            src = ":" + name,
+            path = contrib + "/repo.json",
+        )
+        diff_test(
+            name = "%s_%s_test" % (name, contrib),
+            failure_message = message,
+            file1 = ":%s_%s" % (name, contrib),
+            file2 = committed[contrib],
+        )
+        tests.append(":%s_%s_test" % (name, contrib))
+
+    write_file(
+        name = name + "_names",
+        out = name + "_names.txt",
+        content = names + [""],
+    )
+    write_file(
+        name = name + "_srcs",
+        out = name + "_srcs.txt",
+        content = sorted(committed) + [""],
+    )
+    diff_test(
+        name = name + "_names_test",
+        failure_message = message + ", and delete what it no longer writes",
+        file1 = ":%s_names" % name,
+        file2 = ":%s_srcs" % name,
+    )
+    native.test_suite(
+        name = name + "_test",
+        tests = tests + [":%s_names_test" % name],
+    )
 
 def _update_contrib_impl(ctx):
     script = ctx.actions.declare_file(ctx.attr.name + ".sh")
