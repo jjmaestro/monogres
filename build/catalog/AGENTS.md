@@ -10,6 +10,7 @@ schema.
 | --- | --- | --- |
 | `locks/pg_pkgs.lock` | `deps`, the apt snapshot | `bazel run @pg_pkgs//deb/lock:update` |
 | `postgres/introspect/*.json` | the build | `bazel run //tools:gen_pg_introspect_jsons` (slow) |
+| `extensions/contrib/` | the `full` introspects | `bazel run //catalog/extensions:update_contrib` |
 | `extensions/index.json` | every `repo.json` | `bazel run //catalog/extensions:update_index` |
 <!-- markdownlint-restore -->
 
