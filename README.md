@@ -104,9 +104,12 @@ checksummed: sources, tools and binary dependencies.
 ### 🩹 Patches
 
 The build applies a few patches to each upstream release tag. They live in
-[build/catalog/postgres/patches], and they touch only the build system: they
-make the build reproducible, fix build failures, or add build options. The goal
-is to upstream them, so that newer releases need none.
+[build/catalog/postgres/patches]. Most touch only the build system: they make
+the build reproducible, fix build failures, or add build options. The goal is
+to upstream them, so that newer releases need none.
+
+The others backport upstream fixes. Older 16.x and 17.x releases get the JIT
+fixes for LLVM 16 to 19, so their JIT compiles against newer LLVM releases.
 
 ## 🌱 Community
 
