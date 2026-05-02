@@ -16,6 +16,8 @@ Catalog data (`build/catalog/`): read `build/catalog/AGENTS.md` first.
   - Start it with `run-image` only: the Linux sandbox needs the `--privileged`
     it passes.
     `nix develop path:./nix --command bash -c 'make -C build/docker run-image USE_CACHE=true DETACHED=true'`
+  - It runs the image of the active Debian release (`RELEASE` in
+    `build/MODULE.bazel`). After a release change, restart it.
 - Download proxy: optional, Docker only. See `build/.bazel_downloader.cfg.user.tmpl`.
   Each workspace that opts in needs its own copy.
 <!-- markdownlint-restore -->

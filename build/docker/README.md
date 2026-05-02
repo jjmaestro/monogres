@@ -20,7 +20,12 @@ make -C build/docker gen-image
 make -C build/docker gen-image TARGET=debug
 ```
 
-The images are tagged `ghcr.io/monogres/monogres/<image>:latest`.
+Each Debian release has its own image, and `RELEASE` in
+`build/MODULE.bazel` picks which one. The release's version is the image
+tag, as in `ghcr.io/monogres/monogres/debian-rbe:13`. Its codename and apt
+snapshot date pick the Debian base image. The sandbox mounts the image's
+dynamic loader, which must come from the same glibc as the release's
+sysroot.
 
 By default `gen-image` builds both `linux/amd64` and `linux/arm64` images.
 Set `BUILD_PLATFORMS` to build one:
@@ -41,11 +46,11 @@ it on in `/etc/docker/daemon.json`:
 ```
 
 `gen-image` builds again only when `Dockerfile.debian`, the `Makefile` or
-`build/.bazelversion` change. It records each build in a lock file, and
-`make -C build/docker clean` removes them.
+`build/.bazelversion` change. It records each build in a lock file per image
+and release, and `make -C build/docker clean` removes them.
 
-`push-image` and `pull-image` push and pull the image's tag on ghcr.io. Both
-log in first, with a GitHub token.
+`push-image` logs in to ghcr.io and pushes the release's image. The package
+is public, so `pull-image` needs no login.
 
 ## 🏃 Running
 
@@ -56,6 +61,10 @@ it. With `DETACHED=true` it runs in the background instead, until stopped:
 make -C build/docker run-image
 make -C build/docker run-image USE_CACHE=true DETACHED=true
 ```
+
+It runs `check-image` first, which pulls the release's image if it isn't
+local. The check fails unless the image is the release's Debian version and
+has the static binaries the sandbox mounts.
 
 The repo is mounted at `/src/repo` and `build/` at `/src/workspace`, the
 working directory. Both are read-write.
@@ -70,6 +79,10 @@ and without it Bazel silently runs without that sandbox.
 With `USE_CACHE=true`, a volume keeps Bazel's cache, the shell history and
 `~/.bazelrc` across containers. The first run seeds it with the image's
 cache.
+Each release has its own volume: Bazel doesn't track what the sandbox mounts
+from the image, so another release's cached outputs would look valid. The
+volume records its release, and `run-image` refuses a volume seeded for
+another one.
 
 `run-image` takes these options:
 
@@ -77,8 +90,8 @@ cache.
   name. Several containers can then run side by side.
 - `USE_CACHE`: `true` mounts the cache volume. Off by default.
 - `CACHE_VOLUME_NAME`, or `CACHE_VOLUME_NAME_SUFFIX` to append to the
-  default, `bzlcache-<container name>`. A suffix also turns `USE_CACHE` on,
-  unless `USE_CACHE=false` is set.
+  default, `bzlcache-<container name>-debian<version>`. A suffix also turns
+  `USE_CACHE` on, unless `USE_CACHE=false` is set.
 - `DETACHED`: `true` runs the container in the background.
 - `BIND_MOUNTS`: space-separated `NAME=PATH` pairs. Each `PATH` is mounted
   read-only at `/src/NAME`, for a local clone that a `local_path_override`
@@ -95,6 +108,10 @@ default. The Bazel pre-commit hooks run this way.
 ```sh
 make -C build/docker exec-image EXEC_CMD=bazel EXEC_ARGS="test //..."
 ```
+
+`exec-image` runs `check-container` first, which fails when the container
+doesn't run this checkout's release image. Restart it with `run-image` after
+a release change.
 
 `make -s -C build/docker container-name` prints the container's name.
 

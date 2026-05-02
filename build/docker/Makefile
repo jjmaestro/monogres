@@ -7,17 +7,29 @@ ifndef DOCKER
 $(error Can't find docker)
 endif
 
+# The active Debian release, `RELEASE` in build/MODULE.bazel. Each release has
+# its own image: the sandbox mounts the image's dynamic loader, which must come
+# from the same glibc as the release's sysroot.
+DEBIAN_RELEASE := $(shell awk -f $(REPO)/build/docker/release.awk $(REPO)/build/MODULE.bazel)
+DEBIAN_VERSION := $(word 1,$(DEBIAN_RELEASE))
+DEBIAN_CODENAME := $(word 2,$(DEBIAN_RELEASE))
+DEBIAN_SNAPSHOT := $(word 3,$(DEBIAN_RELEASE))
+
+ifeq ($(DEBIAN_SNAPSHOT),)
+$(error Can't read the active Debian release from build/MODULE.bazel)
+endif
+
 DOCKERFILE := debian
 BASE_NAME := debian
 TARGET ?= rbe
 DOCKER_TARGET := $(if $(TARGET),$(BASE_NAME)-$(TARGET),$(BASE_NAME))
-DOCKER_TARGET_LOCK := .$(DOCKER_TARGET).lock
+DOCKER_TARGET_LOCK := .$(DOCKER_TARGET)-$(DEBIAN_VERSION).lock
 IMAGE_NAME := $(PROJECT_NAME)/$(DOCKER_TARGET)
 
 REGISTRY := ghcr.io
 GH_ORG := monogres
 GH_REPO_URL := https://github.com/$(GH_ORG)/$(PROJECT_NAME)
-TAG := $(REGISTRY)/$(GH_ORG)/$(IMAGE_NAME):latest
+TAG := $(REGISTRY)/$(GH_ORG)/$(IMAGE_NAME):$(DEBIAN_VERSION)
 
 ARCH ?= $(shell uname -m)
 USERNAME = postgres
@@ -25,8 +37,9 @@ USERNAME = postgres
 BUILD_PLATFORMS ?= "linux/amd64,linux/arm64"
 
 BASE_IMAGE=debian
-# https://hub.docker.com/_/debian/tags
-BASE_IMAGE_TAG=stable-20250113-slim
+# https://hub.docker.com/_/debian/tags: the release's image from the day of its
+# apt snapshot.
+BASE_IMAGE_TAG=$(DEBIAN_CODENAME)-$(DEBIAN_SNAPSHOT)-slim
 # https://github.com/bazelbuild/bazel
 BAZEL_VERSION := $(shell cat $(REPO)/build/.bazelversion 2>/dev/null || echo 8.4.2)
 # https://github.com/reproducible-containers/repro-sources-list.sh
@@ -55,14 +68,17 @@ DOCKER_BUILD_ARGS = \
 	--build-arg USERNAME="$(USERNAME)" \
 	--build-arg HOMEDIR="/$(USERNAME)" \
 	--label org.opencontainers.image.source="$(GH_REPO_URL)" \
+	--label dev.monogres.debian.version="$(DEBIAN_VERSION)" \
 	--target "$(DOCKER_TARGET)" \
 	--tag "$(IMAGE_NAME)"
 
 CONTAINER_NAME_SUFFIX ?=
 CONTAINER_NAME ?= bzlsndbx-$(PROJECT_NAME)_$(ARCH)$(CONTAINER_NAME_SUFFIX)
 
+# One cache volume per release. Bazel doesn't track what the sandbox mounts
+# from the image, so another release's cached outputs would look valid.
 CACHE_VOLUME_NAME_SUFFIX ?=
-CACHE_VOLUME_NAME ?= bzlcache-$(CONTAINER_NAME)$(CACHE_VOLUME_NAME_SUFFIX)
+CACHE_VOLUME_NAME ?= bzlcache-$(CONTAINER_NAME)-debian$(DEBIAN_VERSION)$(CACHE_VOLUME_NAME_SUFFIX)
 
 # A non-empty CACHE_VOLUME_NAME_SUFFIX makes caching default on, but an
 # explicit USE_CACHE (e.g. USE_CACHE=false) still wins.
@@ -77,13 +93,19 @@ CACHE_MOUNTS := --mount type=volume,src=$(CACHE_VOLUME_NAME),dst=/cache
 
 # Seed the cache volume once, owned by $(USERNAME), and link it into $HOME.
 # The chown runs only then: the volume grows to hold the whole output base.
+# .seeded records the release, and a volume seeded for another one is refused.
 CACHE_SETUP_SCRIPT := \
 	if [ ! -f /cache/.seeded ]; then \
 		mkdir -p /cache/bazel-cache; \
 		cp -a /$(USERNAME)/.cache/. /cache/bazel-cache/.; \
-		touch /cache/bash_history /cache/bazelrc /cache/.seeded; \
+		touch /cache/bash_history /cache/bazelrc; \
+		echo $(DEBIAN_VERSION) > /cache/.seeded; \
 		chown -R $(USERNAME) /cache; \
 	fi; \
+	[ "$$(cat /cache/.seeded)" = $(DEBIAN_VERSION) ] || { \
+		echo "$(CACHE_VOLUME_NAME) is not seeded for Debian $(DEBIAN_VERSION)" >&2; \
+		exit 1; \
+	}; \
 	rm -rf /$(USERNAME)/.cache; \
 	ln -sf /cache/bazel-cache /$(USERNAME)/.cache; \
 	ln -sf /cache/bash_history /$(USERNAME)/.bash_history; \
@@ -179,7 +201,24 @@ all:
 
 .PHONY: all
 
-run-image:
+# The image must be the release's: its Debian version, and the static binaries
+# the sandbox mounts (build/.bazelrc.hermetic).
+CHECK_IMAGE_SCRIPT = \
+	. /etc/os-release; \
+	[ "$$VERSION_ID" = $(DEBIAN_VERSION) ] || { \
+		echo "$(TAG) is Debian $$VERSION_ID, not $(DEBIAN_VERSION)" >&2; \
+		exit 1; \
+	}; \
+	for f in /usr/bin/bash-static /usr/local/lib/sandbox-bin/busybox; do \
+		[ -x "$$f" ] || { echo "$(TAG) has no $$f" >&2; exit 1; }; \
+	done
+
+check-image:
+	$(DOCKER) run --rm --platform "linux/$(ARCH)" --entrypoint /bin/sh $(TAG) -c '$(CHECK_IMAGE_SCRIPT)'
+
+.PHONY: check-image
+
+run-image: check-image
 	# NOTE:
     # MUST RUN --privileged so that Bazel --experimental_use_hermetic_linux_sandbox works!
     # OTHERWISE IT JUST SILENTLY CONTINUES WITHOUT HERMETIC SANDBOX!!?
@@ -208,7 +247,18 @@ run-image:
 
 .PHONY: run-image
 
-exec-image:
+# A container started from another release's image would run this checkout
+# against the wrong loader and libc.
+check-container:
+	@image=$$($(DOCKER) inspect --format '{{.Config.Image}}' "$(CONTAINER_NAME)"); \
+	[ "$$image" = "$(TAG)" ] || { \
+		echo "$(CONTAINER_NAME) runs $$image, not $(TAG): restart it with make run-image" >&2; \
+		exit 1; \
+	}
+
+.PHONY: check-container
+
+exec-image: check-container
 	$(DOCKER) exec $(RUN_MODE) \
 		--user "$(USERNAME)" \
 		--workdir /src/workspace \
@@ -230,15 +280,14 @@ $(DOCKER_TARGET_LOCK): Dockerfile.$(DOCKERFILE) $(MAKEFILE_LIST) $(REPO)/build/.
 # https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry
 # https://docs.github.com/en/packages/learn-github-packages/connecting-a-repository-to-a-package
 push-image: gen-image
-	echo "\n\nEnter a GH Personal Access Token with (at least) write:packages scope:\n\n" && \
-	$(DOCKER) login --username $(USER) $(REGISTRY)  && \
+	@echo "Log in with your GitHub user and a token with the write:packages scope."
+	$(DOCKER) login $(REGISTRY) && \
 	$(DOCKER) push $(TAG)
 
 .PHONY: push-image
 
+# The package is public: pulling needs no login.
 pull-image:
-	@echo "\n\nEnter a GH Personal Access Token with (at least) read:packages scope:\n\n" && \
-	$(DOCKER) login --username $(USER) $(REGISTRY)  && \
 	$(DOCKER) pull $(TAG)
 
 .PHONY: pull-image
