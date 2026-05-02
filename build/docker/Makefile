@@ -14,8 +14,11 @@ DEBIAN_RELEASE := $(shell awk -f $(REPO)/build/docker/release.awk $(REPO)/build/
 DEBIAN_VERSION := $(word 1,$(DEBIAN_RELEASE))
 DEBIAN_CODENAME := $(word 2,$(DEBIAN_RELEASE))
 DEBIAN_SNAPSHOT := $(word 3,$(DEBIAN_RELEASE))
+# Midnight UTC of the snapshot day: the image's timestamps, and the apt
+# snapshot repro-sources-list.sh picks.
+SOURCE_DATE_EPOCH := $(word 4,$(DEBIAN_RELEASE))
 
-ifeq ($(DEBIAN_SNAPSHOT),)
+ifeq ($(SOURCE_DATE_EPOCH),)
 $(error Can't read the active Debian release from build/MODULE.bazel)
 endif
 
@@ -40,12 +43,25 @@ BASE_IMAGE=debian
 # https://hub.docker.com/_/debian/tags: the release's image from the day of its
 # apt snapshot.
 BASE_IMAGE_TAG=$(DEBIAN_CODENAME)-$(DEBIAN_SNAPSHOT)-slim
+# The build appends the digest to the tag: a registry can move a tag.
+BASE_IMAGE_DIGEST_12 := sha256:f70dc8d6a8b6a06824c92471a1a258030836b26b043881358b967bf73de7c5ab
+BASE_IMAGE_DIGEST_13 := sha256:26f98ccd92fd0a44d6928ce8ff8f4921b4d2f535bfa07555ee5d18f61429cf0c
+BASE_IMAGE_DIGEST := $(BASE_IMAGE_DIGEST_$(DEBIAN_VERSION))
 # https://github.com/bazelbuild/bazel
 BAZEL_VERSION := $(shell cat $(REPO)/build/.bazelversion 2>/dev/null || echo 8.4.2)
 # https://github.com/reproducible-containers/repro-sources-list.sh
 REPRODUCIBLE_CONTAINERS_VERSION ?= 0.1.4
 # https://github.com/bazelbuild/bazelisk
 BAZELISK_VERSION ?= 1.27.0
+
+# The checksums of what the image downloads. A version bump needs new ones,
+# or the build fails.
+REPRODUCIBLE_CONTAINERS_SHA256 := c125df9762b0c7233459087bb840c0e5dbfc4d9690ee227f1ed8994f4d51d2e0
+BAZELISK_SHA256_AMD64 := e1508323f347ad1465a887bc5d2bfb91cffc232d11e8e997b623227c6b32fb76
+BAZELISK_SHA256_ARM64 := bb608519a440d45d10304eb684a73a2b6bb7699c5b0e5434361661b25f113a5d
+# https://releases.bazel.build/$(BAZEL_VERSION)/release/
+BAZEL_SHA256_AMD64 := 4dc8e99dfa802e252dac176d08201fd15c542ae78c448c8a89974b6f387c282c
+BAZEL_SHA256_ARM64 := 58e6042fc54f3bf5704452b579f575ae935817d4b842a76123f05fae6b1f9a83
 
 # What the hermetic sandbox mounts from the image (build/.bazelrc.hermetic):
 #
@@ -57,18 +73,30 @@ DEPS_HERMETIC_SANDBOX = \
 	bash-static \
 	busybox-static
 
+# The same inputs build the same bytes: SOURCE_DATE_EPOCH dates the image,
+# rewrite-timestamp clamps the files' times to it, and no provenance record
+# carries the build's own times. rewrite-timestamp rules out unpacking at
+# export; Docker unpacks the image when a container first runs it.
 DOCKER_BUILD_ARGS = \
 	--platform "$(BUILD_PLATFORMS)" \
+	--build-arg SOURCE_DATE_EPOCH="$(SOURCE_DATE_EPOCH)" \
 	--build-arg BASE_IMAGE="$(BASE_IMAGE)" \
-	--build-arg BASE_IMAGE_TAG="$(BASE_IMAGE_TAG)" \
+	--build-arg BASE_IMAGE_TAG="$(BASE_IMAGE_TAG)@$(BASE_IMAGE_DIGEST)" \
 	--build-arg REPRODUCIBLE_CONTAINERS_VERSION="$(REPRODUCIBLE_CONTAINERS_VERSION)" \
+	--build-arg REPRODUCIBLE_CONTAINERS_SHA256="$(REPRODUCIBLE_CONTAINERS_SHA256)" \
 	--build-arg BAZELISK_VERSION="$(BAZELISK_VERSION)" \
+	--build-arg BAZELISK_SHA256_AMD64="$(BAZELISK_SHA256_AMD64)" \
+	--build-arg BAZELISK_SHA256_ARM64="$(BAZELISK_SHA256_ARM64)" \
 	--build-arg BAZEL_VERSION="$(BAZEL_VERSION)" \
+	--build-arg BAZEL_SHA256_AMD64="$(BAZEL_SHA256_AMD64)" \
+	--build-arg BAZEL_SHA256_ARM64="$(BAZEL_SHA256_ARM64)" \
 	--build-arg DEPS_HERMETIC_SANDBOX="$(DEPS_HERMETIC_SANDBOX)" \
 	--build-arg USERNAME="$(USERNAME)" \
 	--build-arg HOMEDIR="/$(USERNAME)" \
 	--label org.opencontainers.image.source="$(GH_REPO_URL)" \
 	--label dev.monogres.debian.version="$(DEBIAN_VERSION)" \
+	--output type=image,rewrite-timestamp=true,unpack=false \
+	--provenance=false \
 	--target "$(DOCKER_TARGET)" \
 	--tag "$(IMAGE_NAME)"
 
@@ -275,6 +303,25 @@ $(DOCKER_TARGET_LOCK): Dockerfile.$(DOCKERFILE) $(MAKEFILE_LIST) $(REPO)/build/.
 	$(DOCKER) build --file "$<" $(DOCKER_BUILD_ARGS) . && \
 	$(DOCKER) image tag $(IMAGE_NAME) $(TAG) && \
 	touch "$@"
+
+# Builds the image twice from scratch: equal digests show the build is
+# reproducible.
+CHECK_REPRODUCIBLE_SCRIPT = \
+	dir=$$(mktemp -d) && \
+	for i in 1 2; do \
+		$(DOCKER) build --no-cache --iidfile "$$dir/$$i" --file Dockerfile.$(DOCKERFILE) $(DOCKER_BUILD_ARGS) . || exit 1; \
+	done && \
+	if [ "$$(cat "$$dir/1")" = "$$(cat "$$dir/2")" ]; then \
+		echo "$(TAG) is reproducible: $$(cat "$$dir/1")"; \
+	else \
+		echo "$(TAG) is not reproducible: $$(cat "$$dir/1") != $$(cat "$$dir/2")" >&2; \
+		exit 1; \
+	fi
+
+check-reproducible:
+	@$(CHECK_REPRODUCIBLE_SCRIPT)
+
+.PHONY: check-reproducible
 
 # https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
 # https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry

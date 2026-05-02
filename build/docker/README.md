@@ -52,6 +52,16 @@ and release, and `make -C build/docker clean` removes them.
 `push-image` logs in to ghcr.io and pushes the release's image. The package
 is public, so `pull-image` needs no login.
 
+The build is reproducible: the same inputs give the same image digest.
+`SOURCE_DATE_EPOCH` is midnight UTC of the release's apt snapshot day, the
+base image is pinned by digest, and each download is checked against its
+checksum. `check-reproducible` builds the image twice from scratch and
+compares the digests:
+
+```sh
+make -C build/docker check-reproducible
+```
+
 ## 🏃 Running
 
 `run-image` starts the container from `debian-rbe` and opens a shell in
