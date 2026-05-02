@@ -86,6 +86,9 @@ The container is named `bzlsndbx-monogres_<arch>`, after the host's arch.
 The container runs `--privileged`. Bazel's hermetic Linux sandbox needs it,
 and without it Bazel silently runs without that sandbox.
 
+The image's `/etc/bazel.bazelrc` stops each Bazel server after 30 idle
+minutes, or when memory runs low. Each module runs its own server.
+
 With `USE_CACHE=true`, a volume keeps Bazel's cache, the shell history and
 `~/.bazelrc` across containers. The first run seeds it with the image's
 cache.
@@ -109,6 +112,9 @@ another one.
 - `TMPFS_OUTPUT_BASE`: `true` puts Bazel's output bases in RAM, a tmpfs of
   `TMPFS_OUTPUT_BASE_SIZE` (12g by default) at `/bzl-tmp`. The repository
   cache stays in the cache volume, so nothing is downloaded again.
+- `MEMORY` and `CPUS`: the container's limits, three quarters of the host's
+  memory and all but one of its CPUs by default. Bazel sizes its jobs to
+  them. Empty means no limit.
 - `ARCH`: the platform to run, `uname -m` by default.
 
 `exec-image` runs a command in the running container, as `postgres` in

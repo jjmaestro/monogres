@@ -103,6 +103,12 @@ DOCKER_BUILD_ARGS = \
 CONTAINER_NAME_SUFFIX ?=
 CONTAINER_NAME ?= bzlsndbx-$(PROJECT_NAME)_$(ARCH)$(CONTAINER_NAME_SUFFIX)
 
+# The container's share of the host: three quarters of its memory and all
+# but one of its CPUs. Bazel sizes its local jobs to these limits, and an
+# out-of-memory kill stays inside the container. Empty means no limit.
+MEMORY ?= $(shell awk '/^MemTotal:/ { printf "%dm", $$2 * 3 / 4 / 1024 }' /proc/meminfo 2>/dev/null)
+CPUS ?= $(shell n=$$(nproc 2>/dev/null || getconf _NPROCESSORS_ONLN); echo $$((n > 1 ? n - 1 : 1)))
+
 # One cache volume per release. Bazel doesn't track what the sandbox mounts
 # from the image, so another release's cached outputs would look valid.
 CACHE_VOLUME_NAME_SUFFIX ?=
@@ -256,6 +262,8 @@ run-image: check-image
 		--privileged \
 		--init \
 		--rm \
+		$(if $(MEMORY),--memory "$(MEMORY)") \
+		$(if $(CPUS),--cpus "$(CPUS)") \
 		$(RUN_MODE) \
 		--user "root" \
 		--group-add root \

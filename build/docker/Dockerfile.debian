@@ -152,6 +152,13 @@ for applet in \
 done
 EOF
 
+# Every Bazel server in the container exits after 30 idle minutes, or when
+# the system runs low on memory, so an idle server releases its heap. Each
+# module runs its own server.
+RUN printf '%s\n' \
+  'startup --max_idle_secs=1800' \
+  'startup --shutdown_on_low_sys_mem' > /etc/bazel.bazelrc
+
 USER $USERNAME
 
 FROM debian-rbe AS debian-debug
