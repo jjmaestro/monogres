@@ -30,5 +30,29 @@ common --tool_java_runtime_version=remotejdk_21
 common --incompatible_enable_proto_toolchain_resolution
 common --@protobuf//bazel/toolchains:prefer_prebuilt_protoc
 
+# --- Hermetic Linux sandbox ---
+# The empty chroot shared with every module under build/: `.bazelrc.hermetic`
+# links to the one in build/.
+import %workspace%/.bazelrc.hermetic
+
+# Bazel's downloaded JDK and the prebuilt rules_java tools (ijar, singlejar)
+# are dynamic programs, so the chroot needs the libraries they link.
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libc.so.6
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libdl.so.2
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libm.so.6
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libpthread.so.0
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/librt.so.1
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libz.so.1
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libstdc++.so.6
+build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libgcc_s.so.1
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libc.so.6
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libdl.so.2
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libm.so.6
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libpthread.so.0
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/librt.so.1
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libz.so.1
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libstdc++.so.6
+build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libgcc_s.so.1
+
 # User-specific .bazelrc
 try-import %workspace%/.bazelrc.user

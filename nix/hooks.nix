@@ -109,6 +109,15 @@ let
       before = [ "buildifier" ];
     };
 
+    bazel-hermetic-import = {
+      enable = true;
+      name = "every Bazel module imports the hermetic sandbox";
+      entry = ".pre-commit-hooks/bazel-hermetic-import.sh";
+      language = "system";
+      pass_filenames = false;
+      files = "^build/(.*/)?(MODULE\\.bazel|\\.bazelrc[^/]*)$";
+    };
+
     buildifier = {
       enable = true;
       name = "buildifier";

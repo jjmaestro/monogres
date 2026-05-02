@@ -61,6 +61,14 @@ build:debug --explain=/tmp/verbose_explanations
 build:debug --sandbox_debug
 build:debug --subcommands
 
+# --- Hermetic Linux sandbox ---
+# The empty chroot, with no network and `linux-sandbox` by name, shared with
+# every module under build/.
+import %workspace%/.bazelrc.hermetic
+# Bazel 8 still takes this flag; Bazel 9 removed it, so it stays out of
+# the shared file.
+build:hermetic-linux --incompatible_sandbox_hermetic_tmp
+
 common:linux-amd64 --extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux
 common:linux-arm64 --extra_toolchains=@llvm_toolchain//:cc-toolchain-aarch64-linux
 

@@ -17,5 +17,13 @@ common --attempt_to_print_relative_paths
 
 common --check_direct_dependencies=error
 
+# --- Hermetic Linux sandbox ---
+# The empty chroot shared with every module under build/: `.bazelrc.hermetic`
+# links to the one in build/.
+import %workspace%/.bazelrc.hermetic
+# Bazel 7 still takes this flag; Bazel 9 removed it, so it stays out of
+# the shared file.
+build:hermetic-linux --incompatible_sandbox_hermetic_tmp
+
 # User-specific .bazelrc
 try-import %workspace%/.bazelrc.user

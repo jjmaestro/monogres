@@ -51,6 +51,9 @@ module.
 
 `.bazelrc` names these configs, for `--config=<name>`:
 
+- `hermetic-linux`: the hermetic sandbox (see below).
+- `host-<arch>`: mounts the dynamic loader of the arch that actions run on.
+- `hermetic-linux-<arch>`: both, for a build on `<arch>`.
 - `build-all`: with `bazel test`, also builds every target the pattern
   matches.
 - `debug`: verbose failures, subcommands, sandbox debugging, and build events
@@ -71,6 +74,17 @@ module.
 repo builds against: its apt snapshot, its codename and its toolchain
 versions. `RELEASE` picks the active one, Debian 12 (bookworm). `.bzl` and
 `BUILD` files read the same table from `@platform_debian//:versions.bzl`.
+
+## 🔒 Hermetic sandbox
+
+`--config=hermetic-linux-<arch>`, with the host's arch, runs each action in an
+empty chroot. The chroot holds the action's inputs and the few host paths that
+`.bazelrc.hermetic` mounts from the dev container. Network is off, and a
+`requires-network` tag turns it on for one target. Every module shares that
+file through a symlink.
+
+The sandbox needs the dev container: it runs privileged, and its image has
+the static `bash` and `busybox` that the chroot mounts.
 
 ## 📄 docs
 

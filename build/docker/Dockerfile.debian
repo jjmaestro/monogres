@@ -92,15 +92,43 @@ FROM debian AS debian-rbe
 
 USER root
 
-ARG DEPS_NON_HERMETIC_BAZEL_RULES
-ENV DEPS_NON_HERMETIC_BAZEL_RULES="$DEPS_NON_HERMETIC_BAZEL_RULES"
+ARG DEPS_HERMETIC_SANDBOX
+ENV DEPS_HERMETIC_SANDBOX="$DEPS_HERMETIC_SANDBOX"
 
-# install dependencies for non-hermetic bazel rules
+# install what the hermetic sandbox mounts (see build/.bazelrc.hermetic)
 RUN /bin/bash <<EOF
-if [[ ! -z "$DEPS_NON_HERMETIC_BAZEL_RULES" ]]; then
+if [[ ! -z "$DEPS_HERMETIC_SANDBOX" ]]; then
     $APT_INSTALL
-    apt_install $DEPS_NON_HERMETIC_BAZEL_RULES
+    apt_install $DEPS_HERMETIC_SANDBOX
 fi
+EOF
+
+# Busybox stands in for xz, gzip, bzip2 and awk on the image's PATH.
+# rules_distroless decompresses the Debian snapshot Package indexes with
+# them while it loads (with short flags, see build/patches/rules_distroless),
+# and autoconf's AC_PROG_AWK probe in rules_foreign_cc's pkgconfig bootstrap
+# needs an awk. `-f`, because some base images already ship some of them.
+RUN \
+  ln -sf /usr/bin/busybox /usr/bin/xz && \
+  ln -sf /usr/bin/busybox /usr/bin/awk && \
+  ln -sf /usr/bin/busybox /usr/bin/gzip && \
+  ln -sf /usr/bin/busybox /usr/bin/bzip2
+
+# The sandbox's /usr/bin: busybox, and a relative symlink to it for each
+# applet a build runs. build/.bazelrc.hermetic mounts the directory as
+# /usr/bin, and its busybox as /bin/sh.
+RUN /bin/bash <<'EOF'
+set -euxo pipefail
+mkdir -p /usr/local/lib/sandbox-bin
+cp /usr/bin/busybox /usr/local/lib/sandbox-bin/busybox
+cd /usr/local/lib/sandbox-bin
+for applet in \
+    awk basename cat chmod cp cut date diff dirname echo env expr false \
+    find getopt grep gzip head hostname id ln ls mkdir mktemp mv od printf \
+    pwd readlink realpath rm rmdir sed sleep sort stat tail tee test touch \
+    tr true uname uniq wc whoami xargs xz; do
+    ln -s busybox "$applet"
+done
 EOF
 
 USER $USERNAME

@@ -1,0 +1,53 @@
+# vim: set filetype=sh :
+#
+# The hermetic Linux sandbox, shared by every Bazel module under build/.
+# Each module imports this file through a symlink to it.
+#
+# `--experimental_use_hermetic_linux_sandbox` starts every action in an empty
+# chroot: its inputs, and no /bin, /lib, /usr, /proc or /etc. Each system path
+# an action runs or loads is mounted below from the dev container, so the
+# list is the whole of what a build can see of the host.
+#
+# The strategy is `linux-sandbox` by name. With `sandboxed`, Bazel falls back
+# to `processwrapper-sandbox` where the Linux sandbox is unavailable, such as
+# an unprivileged container, and the build passes with the whole filesystem
+# in view. Named, it fails before the first action.
+build:hermetic-linux --announce_rc
+test:hermetic-linux --announce_rc
+build:hermetic-linux --spawn_strategy=linux-sandbox
+build:hermetic-linux --worker_sandboxing
+build:hermetic-linux --experimental_use_hermetic_linux_sandbox
+build:hermetic-linux --incompatible_strict_action_env
+build:hermetic-linux --sandbox_default_allow_network=false
+test:hermetic-linux --sandbox_default_allow_network=false
+common:hermetic-linux --incompatible_allow_tags_propagation
+
+# linux-sandbox writes /proc/self/uid_map while it sets up the user
+# namespace, so /proc must be mounted before the chroot starts.
+build:hermetic-linux --sandbox_add_mount_pair=/proc
+
+# User lookups: whoami, id, getpwuid (test-setup.sh, rules_distroless,
+# msgfmt).
+build:hermetic-linux --sandbox_add_mount_pair=/etc/passwd
+
+# A static bash for every `#!/bin/bash`, and busybox for the POSIX tools.
+# The image keeps busybox and one relative symlink per applet the build runs
+# in /usr/local/lib/sandbox-bin, mounted as /usr/bin. Bazel requires each
+# mount target to exist on the host, and Bazel 9 keeps only the last
+# `--sandbox_add_mount_pair` for a repeated source path, so the applets share
+# one mount instead of one each.
+build:hermetic-linux --sandbox_add_mount_pair=/usr/bin/bash-static:/bin/bash
+build:hermetic-linux --sandbox_add_mount_pair=/usr/local/lib/sandbox-bin:/usr/bin
+build:hermetic-linux --sandbox_add_mount_pair=/usr/local/lib/sandbox-bin/busybox:/bin/sh
+
+# host-<arch>: the dynamic loader of the arch that actions run on. The
+# kernel opens the PT_INTERP path of a dynamic ELF before the program
+# starts, so no environment variable can move it: the loader must sit at
+# that exact path in the chroot. Every other library reaches its consumer
+# through the toolchain's own wrappers and sysroots.
+build:host-amd64 --sandbox_add_mount_pair=/lib64/ld-linux-x86-64.so.2
+build:host-arm64 --sandbox_add_mount_pair=/lib/ld-linux-aarch64.so.1
+
+# A build on its own arch: the sandbox and that arch's loader.
+common:hermetic-linux-amd64 --config=hermetic-linux --config=host-amd64
+common:hermetic-linux-arm64 --config=hermetic-linux --config=host-arm64

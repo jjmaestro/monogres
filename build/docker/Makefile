@@ -34,9 +34,15 @@ REPRODUCIBLE_CONTAINERS_VERSION ?= 0.1.4
 # https://github.com/bazelbuild/bazelisk
 BAZELISK_VERSION ?= 1.27.0
 
-# rules_distroless: xz-utils
-DEPS_NON_HERMETIC_BAZEL_RULES = \
-	xz-utils
+# What the hermetic sandbox mounts from the image (build/.bazelrc.hermetic):
+#
+#   * bash-static: a static /bin/bash for `#!/bin/bash` scripts.
+#   * busybox-static: one static binary for the POSIX tools. The image links
+#     its applets into the sandbox's /usr/bin, and puts it on the image's
+#     PATH as xz, gzip, bzip2 and awk (see Dockerfile.debian).
+DEPS_HERMETIC_SANDBOX = \
+	bash-static \
+	busybox-static
 
 DOCKER_BUILD_ARGS = \
 	--platform "$(BUILD_PLATFORMS)" \
@@ -45,7 +51,7 @@ DOCKER_BUILD_ARGS = \
 	--build-arg REPRODUCIBLE_CONTAINERS_VERSION="$(REPRODUCIBLE_CONTAINERS_VERSION)" \
 	--build-arg BAZELISK_VERSION="$(BAZELISK_VERSION)" \
 	--build-arg BAZEL_VERSION="$(BAZEL_VERSION)" \
-	--build-arg DEPS_NON_HERMETIC_BAZEL_RULES="$(DEPS_NON_HERMETIC_BAZEL_RULES)" \
+	--build-arg DEPS_HERMETIC_SANDBOX="$(DEPS_HERMETIC_SANDBOX)" \
 	--build-arg USERNAME="$(USERNAME)" \
 	--build-arg HOMEDIR="/$(USERNAME)" \
 	--label org.opencontainers.image.source="$(GH_REPO_URL)" \
