@@ -34,14 +34,16 @@ local_path_override(
 )
 
 # Root-module overrides do not propagate through dependencies, so the examples
-# workspace must mirror the monogres rules_distroless override to exercise the
-# same load-phase short-flags behavior as a downstream consumer would see.
-# `examples/patches` is a symlink to `../patches`, so the patch file is shared.
+# workspace must mirror the monogres rules_distroless override (patches 0001 and
+# 0002) to load Package indexes the way a downstream consumer would.
+# `examples/patches` is a symlink to `../patches`, so the patch files are
+# shared.
 single_version_override(
     module_name = "rules_distroless",
     patch_strip = 1,
     patches = [
         "//patches/rules_distroless:0001-feat-use-POSIX-short-flags-decompressing-Package-ind.patch",
+        "//patches/rules_distroless:0002-feat-decompress-Package-index-with-native-rctx.extra.patch",
     ],
 )
 
