@@ -9,12 +9,12 @@ _PACKAGES = {
     # epoch-less, plain deb
     "libcurl4-openssl-dev": {
         "archs": ARCHS,
-        "version": "7.88.1-10+deb12u8",
+        "version": "8.14.1-2+deb13u2",
     },
     # version contains `~` (deb backport marker)
     "libssl-dev": {
         "archs": ARCHS,
-        "version": "3.0.15-1~deb12u1",
+        "version": "3.5.5-1~deb13u1",
     },
 }
 

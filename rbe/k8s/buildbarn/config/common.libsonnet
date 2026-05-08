@@ -18,8 +18,8 @@ local mkShards(numShards) =
     },
   };
 
-local workerImageName = 'ghcr.io/monogres/monogres/debian-rbe:12';
-local workerImageDigest = '@sha256:274f6eefc8c264fe91f98fa9cede6985ec14ad3b43451b13c8aa7c61aa40a1b9';
+local workerImageName = 'ghcr.io/monogres/monogres/debian-rbe:13';
+local workerImageDigest = '@sha256:d810e7a879b662e3795d56fe81a264f89cd049fd9eb51fb7e5713c3a99db681b';
 
 {
   numShards: numShards,

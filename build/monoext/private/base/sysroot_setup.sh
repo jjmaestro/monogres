@@ -30,7 +30,7 @@
 #     `/usr/lib/...`. The extracted tree is per-action and writable, so
 #     the sed runs directly.
 #   - Symlinks the @libc_sysroot clang wrapper at
-#     `<sysroot>/usr/lib/llvm-14/bin/clang`. Meson canonicalizes the
+#     `<sysroot>/usr/lib/llvm-<major>/bin/clang`. Meson canonicalizes the
 #     symlink before baking `CLANG` into the installed `Makefile.global`,
 #     so downstream PGXS extensions get a persistent
 #     `/external/sysroots++sysroots+libc_sysroot/...` path that survives
@@ -123,7 +123,7 @@ if [ -n "$config_pm" ]; then
 fi
 
 # Symlink the clang wrapper. Meson's `find_program(llvm_binpath /
-# 'clang')` resolves through `$SR/usr/lib/llvm-14/bin/clang` and
+# 'clang')` resolves through `$SR/usr/lib/llvm-<major>/bin/clang` and
 # canonicalizes the symlink → the @libc_sysroot wrapper's persistent
 # absolute path gets baked into `Makefile.global`. PGXS extensions
 # resolve `$(CLANG)` to that persistent path during JIT bitcode build,
@@ -133,7 +133,7 @@ ln -sf "$wrapper_abs" "$SR/usr/lib/llvm-$llvm_major/bin/clang"
 
 # Symlink sysroot libs into the chroot's standard `/lib/<cpu>-linux-gnu/`
 # and `/usr/lib/<cpu>-linux-gnu/` paths so ELFs that load deps via ld.so's
-# default search list (perl from @perl_sysroot, llvm-config, libllvm14,
+# default search list (perl from @perl_sysroot, llvm-config, libllvm<major>,
 # msgfmt, etc.) find their NEEDED libs without the hermetic-Linux-sandbox
 # manifest having to bind-mount host /lib/<cpu>-linux-gnu/lib*.so* files
 # in. The chroot is a per-action tmpfs so these symlinks come back fresh
@@ -143,7 +143,7 @@ ln -sf "$wrapper_abs" "$SR/usr/lib/llvm-$llvm_major/bin/clang"
 # a path the sandbox bind-mounts. `ln -sf` over a bind-mounted target can
 # fail or have unexpected semantics, so the bind-mount wins. The loop
 # still fills in the rest of the sysroot's lib trees (libcrypt,
-# libgssapi-krb5, libssl, libxml2, libllvm14, ...) at standard paths so
+# libgssapi-krb5, libssl, libxml2, libllvm<major>, ...) at standard paths so
 # their consumers don't need explicit per-tool LD_LIBRARY_PATH entries.
 #
 # Best-effort: Bazel's hermetic linux-sandbox keeps `/lib/<multiarch>/` and

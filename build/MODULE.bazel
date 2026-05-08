@@ -113,7 +113,7 @@ RELEASES = {
     },
 }
 
-RELEASE = RELEASES["12"]
+RELEASE = RELEASES["13"]
 
 debian_releases = use_repo_rule("//platforms:debian_releases.bzl", "debian_releases")
 
@@ -141,18 +141,19 @@ debian_releases(
 # COMPILES FOR) and feed `--sysroot=` per cross-compile target.
 #
 # stdlib = stdc++ matches what the @libc_sysroot Debian sysroot ships
-# (libstdc++-12-dev + libstdc++6); the same libstdc++ is used at link / runtime.
+# (libstdc++-<gcc_major>-dev + libstdc++6); the same libstdc++ is used at link /
+# runtime.
 
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
 llvm.toolchain(
     name = "llvm_toolchain",
     # `extra_compiler_files`: Debian clang at exec time needs its dynamic libs
-    # (libLLVM-14.so.1, libclang-cpp.so.14, libedit.so.2, libxml2.so.2, etc.)
-    # available in every compile/link action sandbox. The `cc_toolchain_layout`
-    # adapter's `:lib` filegroup carries them (hardlinked from Debian's
-    # multiarch dir); `extra_compiler_files` threads them into every action's
-    # input tree. The cc_wrapper.sh patch sets `LD_LIBRARY_PATH` so ld.so finds
-    # them when invoking clang.
+    # (libLLVM, libclang-cpp, libedit.so.2, libxml2.so.2, etc.) available in
+    # every compile/link action sandbox. The `cc_toolchain_layout` adapter's
+    # `:lib` filegroup carries them (hardlinked from Debian's multiarch dir);
+    # `extra_compiler_files` threads them into every action's input tree. The
+    # cc_wrapper.sh patch sets `LD_LIBRARY_PATH` so ld.so finds them when
+    # invoking clang.
     extra_compiler_files = "@llvm_toolchain_amd64//:lib",
     llvm_version = RELEASE["llvm_version"],
     stdlib = {"": "stdc++"},
@@ -235,7 +236,7 @@ sysroots = use_extension("@sysroots//:extension.bzl", "sysroots")
 
 # `@perl_sysroot`: dedicated Debian-sourced Perl toolchain. Provides the
 # build-time perl interpreter (`perl-base`), libperl headers (`libperl-dev`),
-# and the runtime shared library (`libperl5.36`) all from the same
+# and the runtime shared library (`libperl<ver>`) all from the same
 # `apt_snapshot`. The three-way ABI lockstep Postgres's plperl build requires
 # (interpreter, build-link libperl, runtime libperl all at the same MAJOR.MINOR)
 # becomes a property of the toolchain by construction.
@@ -269,9 +270,9 @@ use_repo(sysroots, "python_sysroot")
 
 # `@libc_sysroot`: hermetic Debian sysroot consumed by `llvm.sysroot` above,
 # materialized via `@sysroots` from the package list in
-# `//toolchains/libc_sysroot:debian12.json`. The `clang_wrapper.sh` shim is
-# Tier-2-injected into the materialized hub at the canonical Debian
-# `usr/lib/llvm-14/bin/clang` path so meson's `find_program('clang')` resolves
+# `//toolchains/libc_sysroot:debian<version>.json`. The `clang_wrapper.sh` shim
+# is Tier-2-injected into the materialized hub at the canonical Debian
+# `usr/lib/llvm-<V>/bin/clang` path so meson's `find_program('clang')` resolves
 # to it (the wrapper bakes `--sysroot=` into every clang invocation, which is
 # what Postgres's JIT path needs at runtime).
 sysroots.apt(
@@ -287,9 +288,9 @@ sysroots.apt(
 )
 use_repo(sysroots, "libc_sysroot")
 
-# `@llvm_sysroot`: Debian-sourced LLVM-14 toolchain hub (clang-14, lld-14,
-# llvm-14-dev, libllvm14, libclang-cpp14, libclang-common-14-dev, plus the
-# clang-format-14 / clang-tidy-14 / clangd-14 tools that toolchains_llvm
+# `@llvm_sysroot`: Debian-sourced LLVM toolchain hub (clang-<V>, lld-<V>,
+# llvm-<V>-dev, libllvm<V>, libclang-cpp<V>, libclang-common-<V>-dev, plus the
+# clang-format-<V> / clang-tidy-<V> / clangd-<V> tools that toolchains_llvm
 # unconditionally symlinks). The layout adapter in
 # `//toolchains/llvm_sysroot:cc_toolchain_layout.bzl` produces the canonical
 # `bin/<tool>` + `lib/clang/<ver>/...` shape that `llvm.toolchain_root(label =
@@ -303,10 +304,10 @@ sysroots.apt(
 use_repo(sysroots, "llvm_sysroot")
 
 # `cc_toolchain_layout` adapts `@llvm_sysroot`'s Debian-layout LLVM tree
-# (`usr/lib/llvm-14/bin/<tool>`) into the canonical clang+llvm tarball shape
+# (`usr/lib/llvm-<V>/bin/<tool>`) into the canonical clang+llvm tarball shape
 # (`bin/<tool>`) that `toolchains_llvm` v1.7.0 consumes via
 # `llvm.toolchain_root(label = ...)`. One repo per arch so symlinks resolve to
-# the matching `@llvm_sysroot//debian/12/<arch>` tree.
+# the matching `@llvm_sysroot//debian/<version>/<arch>` tree.
 cc_toolchain_layout = use_repo_rule(
     "//toolchains/llvm_sysroot:cc_toolchain_layout.bzl",
     "cc_toolchain_layout",

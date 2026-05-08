@@ -8,26 +8,26 @@ use Config;
 # libperl link path), `$Config{privlibexp}` (for the `ExtUtils/typemap`
 # location used by `xsubpp`), `$Config{useshrplib}`, and `$Config{libperl}`.
 # @perl_sysroot is a Debian perl-base install so `useshrplib='true'` and
-# `libperl='libperl.so.5.36'` are already correct; the overrides for those
+# `libperl='libperl.so.<ver>'` are already correct; the overrides for those
 # are defensive no-ops.
 #
 # `archlib` / `archlibexp` get rewritten to the per-PG sysroot's libperl-dev
 # `CORE/` parent dir (`PERL_DEBIAN_ARCHLIB` env var). `ExtUtils::Embed::ldopts`
-# then emits `-L<per-PG sysroot>/usr/lib/<cpu>-linux-gnu/perl/5.36/CORE
+# then emits `-L<per-PG sysroot>/usr/lib/<cpu>-linux-gnu/perl/<ver>/CORE
 # -lperl`, which resolves to the libperl.so symlinked into `CORE/` by
 # `sysroot_setup.sh`.
 #
 # `privlib` / `privlibexp` get rewritten to @perl_sysroot's
-# `usr/share/perl/5.36` (`PERL_SYSROOT_DIR` env var + suffix). plperl's
+# `usr/share/perl/<ver>` (`PERL_SYSROOT_DIR` env var + suffix). plperl's
 # `meson.build` derives the typemap path as `<privlibexp>/ExtUtils/typemap`;
 # without this override, xsubpp gets handed Debian's compiled-in HOST path
-# `/usr/share/perl/5.36/ExtUtils/typemap` which does NOT exist in the
+# `/usr/share/perl/<ver>/ExtUtils/typemap` which does NOT exist in the
 # hermetic sandbox.
 #
-# The interpreter (@perl_sysroot's perl 5.36), the libperl.so + perl.h
-# (per-PG sysroot's libperl-dev 5.36), and the runtime libperl.so.5.36
-# (per-PG sysroot's libperl5.36) all share the same Debian snapshot, so
-# the plperl extension lifecycle stays on a single perl 5.36 ABI track.
+# The interpreter (@perl_sysroot's perl), the libperl.so + perl.h
+# (per-PG sysroot's libperl-dev), and the runtime libperl.so.<ver>
+# (per-PG sysroot's libperl<ver>) all share the same Debian snapshot, so
+# the plperl extension lifecycle stays on a single perl ABI track.
 
 my $debian_archlib = $ENV{PERL_DEBIAN_ARCHLIB}
     or die "Config_overrides: PERL_DEBIAN_ARCHLIB env var must be set";

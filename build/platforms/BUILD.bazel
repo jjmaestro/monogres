@@ -75,7 +75,7 @@ IMAGE_NAME = "monogres/monogres/debian-rbe"
 
 # The active Debian release's image (build/docker), by tag and digest: the
 # digest pins it, and the tag says which release it is.
-CONTAINER_IMAGE = "docker://%s/%s:12@sha256:274f6eefc8c264fe91f98fa9cede6985ec14ad3b43451b13c8aa7c61aa40a1b9" % (IMAGE_REGISTRY, IMAGE_NAME)
+CONTAINER_IMAGE = "docker://%s/%s:13@sha256:d810e7a879b662e3795d56fe81a264f89cd049fd9eb51fb7e5713c3a99db681b" % (IMAGE_REGISTRY, IMAGE_NAME)
 
 EXEC_PROPERTIES_COMMON = {
     "OSFamily": "linux",

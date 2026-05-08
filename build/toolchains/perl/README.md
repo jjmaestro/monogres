@@ -51,7 +51,7 @@ Each Debian release has a manifest, `debian<version>.json`. `RELEASE` in
 the same four packages, with the release's `libperl`: `libperl5.36` for Debian
 12 and `libperl5.40` for Debian 13.
 
-Active: Debian 12 (perl 5.36).
+Active: Debian 13 (perl 5.40).
 
 `perl-base` is the interpreter and its core modules, such as `Config` and
 `Opcode`. `libperl-dev` has `perl.h` and the `libperl.so` link, and
@@ -77,7 +77,7 @@ toolchains/perl/
 Run this after a change to a manifest or to the release's apt snapshot:
 
 ```sh
-bazel run @perl_sysroot//debian/12/lock:update
+bazel run @perl_sysroot//debian/13/lock:update
 ```
 
 It rewrites `locks/perl_sysroot.lock`.

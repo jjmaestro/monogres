@@ -31,8 +31,9 @@ def multiarch(arch):
 def libdirs(arch):
     """Sysroot-relative Debian library dirs for `arch`.
 
-    `["usr/lib/<tuple>", "lib/<tuple>"]`: the two per-arch multiarch dirs Debian
-    splits shared objects and dev libraries across.
+    `["usr/lib/<tuple>", "lib/<tuple>"]`: the two per-arch multiarch dirs.
+    Debian releases before the merged /usr split shared objects and dev
+    libraries across both; merged-/usr releases use only `usr/lib/<tuple>`.
     """
     tuple_ = multiarch(arch)
     return ["usr/lib/%s" % tuple_, "lib/%s" % tuple_]

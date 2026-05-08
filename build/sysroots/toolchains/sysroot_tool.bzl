@@ -41,11 +41,11 @@ toolchain_type(name = "toolchain_type")
 
 sysroot_tool(
     name = "perl_amd64_impl",
-    binary = "@perl_sysroot//debian/12/amd64:usr/bin/perl",
-    runtime = "@perl_sysroot//debian/12/amd64:sysroot",
+    binary = "@perl_sysroot//debian/<version>/amd64:usr/bin/perl",
+    runtime = "@perl_sysroot//debian/<version>/amd64:sysroot",
     env_var = "PERL",
     vars = {"MULTIARCH": "x86_64-linux-gnu"},
-    version = "5.36",
+    version = "<MAJOR.MINOR>",
 )
 
 toolchain(
@@ -114,7 +114,7 @@ SysrootToolInfo = provider(
             "arch) independently of the build's TARGET arch (per " +
             "`@platforms//cpu:*`). Empty for tools with no companion vars."
         ),
-        "version": "Tool version string (e.g. `\"5.36\"`).",
+        "version": "Tool version string (for perl, `MAJOR.MINOR`).",
     },
 )
 
@@ -153,7 +153,7 @@ sysroot_tool = rule(
             allow_single_file = True,
             doc = (
                 "Tool binary label, e.g. " +
-                "`@perl_sysroot//debian/12/amd64:usr/bin/perl` (made " +
+                "`@perl_sysroot//debian/<version>/amd64:usr/bin/perl` (made " +
                 "addressable by the hub's `exports = [\"usr/bin/perl\"]`)."
             ),
         ),
@@ -185,7 +185,7 @@ sysroot_tool = rule(
         ),
         "version": attr.string(
             default = "",
-            doc = "Tool version string (e.g. `\"5.36\"`).",
+            doc = "Tool version string (for perl, `MAJOR.MINOR`).",
         ),
     },
 )

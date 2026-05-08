@@ -41,9 +41,9 @@ _SYSROOT_CLANG_WRAPPER = "@monogres//toolchains/libc_sysroot:active_clang_wrappe
 # rules_bison `current_*_toolchain` entries.
 #
 # The ABI lockstep Postgres's plperl build requires (interpreter running
-# `plperl_opmask.pl`, libperl.so / perl.h linked into plperl.so, libperl.so.5.36
-# loaded at production runtime) is enforced by `@perl_sysroot` + the per-PG
-# sysroot both sourcing from the same `APT_SNAPSHOT`. See
+# `plperl_opmask.pl`, libperl.so / perl.h linked into plperl.so,
+# libperl.so.<ver> loaded at production runtime) is enforced by `@perl_sysroot`
+# + the per-PG sysroot both sourcing from the same `APT_SNAPSHOT`. See
 # `//toolchains/perl/README.md`.
 _PERL_BIN = "@monogres//toolchains/perl:perl"
 _PERL_TOOLCHAIN = "@monogres//toolchains/perl:current_perl_toolchain"
@@ -78,8 +78,8 @@ def _meson_common_args(pg_src, build_options, auto_features, sysroot_tar = None)
         # `_PERL_BIN` is the per-arch alias to the perl interpreter (its
         # underlying target's `DefaultInfo` is the perl binary File plus the
         # full @perl_sysroot tree as runfiles, so the sibling
-        # `usr/lib/<cpu>-linux-gnu/perl-base`, `perl/5.36`, and
-        # `share/perl/5.36` dirs ride along into the action sandbox).
+        # `usr/lib/<cpu>-linux-gnu/perl-base`, `perl/<ver>`, and
+        # `share/perl/<ver>` dirs ride along into the action sandbox).
         # `_PERL_CONFIG_OVERRIDES` is the `archlibexp` / `privlibexp` shim,
         # loaded via `PERL5OPT` when a per-PG sysroot is in scope.
         _PERL_BIN,
@@ -233,9 +233,10 @@ def _meson_common_args(pg_src, build_options, auto_features, sysroot_tar = None)
                 "-idirafter $$SYSROOT_DIR/usr/lib/$$TARGET_MULTIARCH/perl/" + _PERL_VERSION + "/CORE",
             ]),
             LIBRARY_PATH = "$$SYSROOT_DIR/usr/lib/$$TARGET_MULTIARCH",
-            # Debian's multi-arch layout splits libs between `/lib/<arch>`
-            # (libcrypt, libtinfo, libz) and `/usr/lib/<arch>` (libz3); both are
-            # needed in LD_LIBRARY_PATH because the hermetic Linux sandbox has
+            # Debian releases before the merged /usr split libs between
+            # `/lib/<arch>` (libcrypt, libtinfo, libz) and `/usr/lib/<arch>`
+            # (libz3). Merged-/usr releases keep them all in `/usr/lib/<arch>`.
+            # Both dirs are in LD_LIBRARY_PATH: the hermetic Linux sandbox has
             # no host `/lib` fallback for runtime tool invocations (perl +
             # llvm-config + msgfmt).
             #
@@ -258,12 +259,12 @@ def _meson_common_args(pg_src, build_options, auto_features, sysroot_tar = None)
             # genrule attrs evaluates); `TARGET_MULTIARCH` above uses the latter
             # for the per-PG sysroot's target lib dir.
             #
-            # `$$LLVM_SYSROOT_EXEC_DIR/lib/$$LIBC_SYSROOT_EXEC_MULTIARCH` is
-            # required by llvm-config and other LLVM host tools whose NEEDED
-            # libs include `libtinfo.so.6` and `libz.so.1`, which Debian ships
-            # under `@llvm_sysroot`'s `lib/<multiarch>/` rather than
-            # `@libc_sysroot`'s. NOTE: the EXEC multiarch is shared between
-            # sysroots since both pin the same Debian-snapshot architecture.
+            # `$$LLVM_SYSROOT_EXEC_DIR/[usr/]lib/$$LIBC_SYSROOT_EXEC_MULTIARCH`
+            # is required by llvm-config and other LLVM host tools whose NEEDED
+            # libs include `libtinfo.so.6` and `libz.so.1`, which
+            # `@llvm_sysroot` carries rather than `@libc_sysroot`. NOTE: the
+            # EXEC multiarch is shared between sysroots since both pin the same
+            # Debian-snapshot architecture.
             #
             # Prepended so host tools find their libs first; target paths follow
             # for build-time-only TARGET tool invocations and link-time -L
@@ -280,7 +281,7 @@ def _meson_common_args(pg_src, build_options, auto_features, sysroot_tar = None)
             ]),
             # `PERL5OPT` loads `Config_overrides.pm` (which `PERL5LIB` in `env`
             # makes available) so `ExtUtils::Embed::ldopts` emits `-L<per-PG
-            # sysroot>/usr/lib/<cpu>-linux-gnu/perl/5.36/CORE -lperl`. Without
+            # sysroot>/usr/lib/<cpu>-linux-gnu/perl/<ver>/CORE -lperl`. Without
             # the shim, `archlibexp` would carry @perl_sysroot's reported HOST
             # path (which doesn't exist in the sandbox). `PERL_DEBIAN_ARCHLIB`
             # is the value the shim writes into `$Config{archlib}` /
@@ -292,11 +293,11 @@ def _meson_common_args(pg_src, build_options, auto_features, sysroot_tar = None)
         )
 
     # Build PATH with @perl_sysroot's `usr/bin` FIRST, so meson's
-    # `find_program('perl')` resolves to the Debian perl-base 5.36 interpreter
-    # from `@perl_sysroot` (ABI-locked with the per-PG sysroot's libperl-dev /
-    # libperl5.36) rather than any other perl on PATH. Then python3 dir, then
-    # (when sysroot) sysroot bin dirs. `usr/lib/llvm-14/bin` carries
-    # `llvm-config-14` plus our action-time symlinked `clang` wrapper;
+    # `find_program('perl')` resolves to the Debian perl-base interpreter from
+    # `@perl_sysroot` (ABI-locked with the per-PG sysroot's libperl-dev /
+    # libperl<ver>) rather than any other perl on PATH. Then python3 dir, then
+    # (when sysroot) sysroot bin dirs. `usr/lib/llvm-<V>/bin` carries
+    # `llvm-config-<V>` plus our action-time symlinked `clang` wrapper;
     # `find_program('clang')` resolves to the symlink, then meson canonicalizes
     # to the @libc_sysroot wrapper's persistent path when baking `CLANG` into
     # Makefile.global.
@@ -306,14 +307,14 @@ def _meson_common_args(pg_src, build_options, auto_features, sysroot_tar = None)
     ]
 
     if sysroot_tar:
-        # `$$LLVM_SYSROOT_EXEC_DIR/usr/lib/llvm-14/bin` first so meson's
+        # `$$LLVM_SYSROOT_EXEC_DIR/usr/lib/llvm-<V>/bin` first so meson's
         # `find_program('llvm-config')` (config-tool dependency lookup, e.g.
         # PG's `dependency('llvm', method: 'config-tool')`) picks the EXEC
         # arch's llvm-config. The TARGET arch's binary at
-        # `$$SYSROOT_DIR/usr/lib/llvm-14/bin/llvm-config` can't run on the build
-        # host under cross-compile; the EXEC binary returns the same version +
-        # flags (same APT snapshot) regardless of arch, so the query result is
-        # correct for the target build.
+        # `$$SYSROOT_DIR/usr/lib/llvm-<V>/bin/llvm-config` can't run on the
+        # build host under cross-compile; the EXEC binary returns the same
+        # version + flags (same APT snapshot) regardless of arch, so the query
+        # result is correct for the target build.
         path_components.append(
             "$$LLVM_SYSROOT_EXEC_DIR/usr/lib/llvm-" + LLVM_MAJOR + "/bin",
         )
@@ -390,22 +391,22 @@ def _meson_common_args(pg_src, build_options, auto_features, sysroot_tar = None)
 # collapse to `/<install_base>/...` (persistent across sandbox teardowns via
 # Bazel's install-base bind-mount).
 #
-# Step 2 redirects `/sysroot/usr/lib/llvm-14/bin/clang` (word-anchored) to the
+# Step 2 redirects `/sysroot/usr/lib/llvm-<V>/bin/clang` (word-anchored) to the
 # @libc_sysroot `clang_wrapper.sh` shim via `$(LIBC_SYSROOT_DIR)`. Postgres's
 # runtime JIT path invokes `$(CLANG)` DIRECTLY to emit-llvm-IR; no cc_toolchain
 # features inject `--sysroot=`, so the unwrapped clang would compile against
 # host headers (no host in the hermetic sandbox; in the production container we
 # want the deterministic Debian sysroot). The wrapper bakes
 # `--sysroot=<libc_sysroot>` into every invocation. The `\\b` boundary keeps
-# `clang-14`, `clang++`, etc. routed through `@llvm_sysroot` directly (step 3;
+# `clang-<V>`, `clang++`, etc. routed through `@llvm_sysroot` directly (step 3;
 # they're only invoked by the build, not by runtime JIT).
 #
-# Step 3 rewrites the action-time `/sysroot/usr/lib/llvm-14/bin` prefix (where
-# the tar-extracted Debian libllvm14 binaries lived during the action) to the
+# Step 3 rewrites the action-time `/sysroot/usr/lib/llvm-<V>/bin` prefix (where
+# the tar-extracted Debian libllvm<V> binaries lived during the action) to the
 # persistent `@llvm_sysroot` bin dir via `$(LLVM_SYSROOT_DIR)`. Both paths point
-# at the same Debian llvm-14 binaries (same APT_SNAPSHOT); the rewrite swaps the
-# per-action sandbox location for the install-base-bind-mount-persistent one so
-# PGXS extensions invoking `$(LLVM_BINPATH)/llvm-lto` succeed after sandbox
+# at the same Debian llvm-<V> binaries (same APT_SNAPSHOT); the rewrite swaps
+# the per-action sandbox location for the install-base-bind-mount-persistent one
+# so PGXS extensions invoking `$(LLVM_BINPATH)/llvm-lto` succeed after sandbox
 # teardown.
 #
 # `$(LLVM_SYSROOT_DIR)` and `$(LIBC_SYSROOT_DIR)` are make variables provided by

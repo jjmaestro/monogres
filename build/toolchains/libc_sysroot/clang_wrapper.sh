@@ -4,10 +4,11 @@
 # compilation runs against the hermetic Debian sysroot, not host headers.
 # `readlink -f $0` follows symlink chains to the canonical file location so
 # the path arithmetic stays correct even when invoked via the apt-sysroot
-# symlink that pg_build planted at `$SYSROOT_DIR/usr/lib/llvm-14/bin/clang`.
+# symlink that pg_build planted at
+# `$SYSROOT_DIR/usr/lib/llvm-<major>/bin/clang`.
 #
 # Wrapper lives at:
-#   <external>/<libc_sysroot>/<distro>/<version>/<arch>/usr/lib/llvm-14/bin/clang
+#   <external>/<libc_sysroot>/<distro>/<version>/<arch>/usr/lib/llvm-<major>/bin/clang
 # Five dirnames from $real reach the per-arch sysroot root (passed to clang as
 # --sysroot=); four more reach bazel's external/ dir.
 #

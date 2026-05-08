@@ -10,10 +10,11 @@ For each resolved package group, this module also instantiates one
 `@sysroots//apt:apt_group(...)` sub-hub named `@pgbuildtime_<key>`. Each
 per-group hub exposes:
 
-  - `@pgbuildtime_<key>//debian/12/<arch>:sysroot`: `filegroup` over the
-    extracted, normalized tree.
-  - `@pgbuildtime_<key>//debian/12/<arch>:sysroot.tar`: single-file tar of
-    the same tree (including files Bazel can't represent as target labels).
+  - `@pgbuildtime_<key>//debian/<version>/<arch>:sysroot`: a `filegroup` over
+    the extracted, normalized tree.
+  - `@pgbuildtime_<key>//debian/<version>/<arch>:sysroot.tar`: a single-file
+    tar of the same tree (including files Bazel can't represent as target
+    labels).
 
 Buildtime consumers (`pg_build`, `pgxs_build`) take `:sysroot.tar` and extract
 at action time; the clang wrapper is symlinked in by the action setup script
@@ -164,7 +165,7 @@ def create_pkgs(ctx, hub_name, groups, lock = None):
 
     # Build `group_dep_info` and, in parallel, call `apt_group(...)` per
     # resolved package group to materialize one `@pgbuildtime_<key>` sub-hub.
-    # Each hub produces `@pgbuildtime_<key>//debian/12/<arch>:sysroot`
+    # Each hub produces `@pgbuildtime_<key>//debian/<version>/<arch>:sysroot`
     # filegroups that `pg_build` consumes via the per-target alias rendered in
     # `versions.bzl`.
     group_dep_info = {}

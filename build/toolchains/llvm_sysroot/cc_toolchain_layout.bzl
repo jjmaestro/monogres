@@ -21,7 +21,7 @@ root (cheap because they share the Bazel cache filesystem; whole- directory
 symlinks would not work because Bazel's package `glob([...])` does not traverse
 directory symlinks across repo boundaries). Each arch instantiates its own repo
 so the hardlinked files resolve to the matching
-`@llvm_sysroot//debian/12/<arch>` tree.
+`@llvm_sysroot//debian/<version>/<arch>` tree.
 
 The BUILD.bazel emitted matches the filegroup NAMES that `toolchains_llvm`
 expects, but is tailored for our stdlib = stdc++ setup: filegroups that the
@@ -38,32 +38,33 @@ resolves to a real `bin/clang` file.
 load("@sysroots//apt:layout.bzl", _multiarch = "multiarch")
 
 def _impl(rctx):
-    # `sysroot` is a Label inside `@llvm_sysroot//debian/12/<arch>`. Take the
-    # path's dirname to anchor on that per-arch sysroot directory.
+    # `sysroot` is a Label inside `@llvm_sysroot//debian/<version>/<arch>`. Take
+    # the path's dirname to anchor on that per-arch sysroot directory.
     sysroot_label_path = rctx.path(rctx.attr.sysroot)
     arch_root = sysroot_label_path.dirname
     llvm_major = rctx.attr.llvm_version.split(".")[0]
     debian_llvm = "%s/usr/lib/llvm-%s" % (arch_root, llvm_major)
     debian_multiarch = _multiarch(rctx.attr.arch)
 
-    # Hardlink the entire `usr/lib/llvm-14/` tree (bin/, lib/, include/, cmake/,
-    # ...) into this repo's root via `cp -alL`. Whole-directory symlinks would
-    # be simpler but Bazel's package-loading `glob([...])` does NOT traverse
-    # directory symlinks across repo boundaries, so the canonical filegroups
-    # (`:clang`, `:ld`, `:lib`, ...) in the rendered BUILD.bazel would come up
-    # empty. Hardlinks present as real files to glob and stay space-cheap (same
-    # filesystem inside Bazel's cache; no content duplication).
+    # Hardlink the entire `usr/lib/llvm-<V>/` tree (bin/, lib/, include/,
+    # cmake/, ...) into this repo's root via `cp -alL`. Whole-directory symlinks
+    # would be simpler but Bazel's package-loading `glob([...])` does NOT
+    # traverse directory symlinks across repo boundaries, so the canonical
+    # filegroups (`:clang`, `:ld`, `:lib`, ...) in the rendered BUILD.bazel
+    # would come up empty. Hardlinks present as real files to glob and stay
+    # space-cheap (same filesystem inside Bazel's cache; no content
+    # duplication).
     #
-    # `-L` follows symlinks: Debian's `usr/lib/llvm-14/lib/libLLVM-14.so.1` is a
-    # relative symlink (`../../x86_64-linux-gnu/libLLVM-14.so.1`) pointing into
-    # the multiarch path. The relative target lives outside our adapter root, so
-    # a plain `cp -a` would leave a dangling symlink and ld.so would fail with
-    # `cannot open shared object file: No such file or directory` when loading
-    # clang. `-L` resolves through to the real file in the sysroot's multiarch
-    # dir and hardlinks the resolved content into our `lib/` so the
-    # canonical-layout name `lib/libLLVM-14.so.1` resolves to a real file. Same
-    # logic applies to `bin/ld64.lld -> lld` (intra-bin) and any other symlinks
-    # Debian's packaging uses.
+    # `-L` follows symlinks: Debian's `usr/lib/llvm-<V>/lib/libLLVM*` are
+    # relative symlinks into the multiarch path (`../../<multiarch>/`). Their
+    # targets live outside our adapter root, so a plain `cp -a` would leave
+    # dangling symlinks and ld.so would fail with `cannot open shared object
+    # file: No such file or directory` when loading clang. `-L` resolves through
+    # to the real files in the sysroot's multiarch dir and hardlinks the
+    # resolved content into our `lib/`, so the canonical-layout names
+    # `lib/libLLVM*` resolve to real files. The same goes for intra-bin symlinks
+    # such as `bin/ld64.lld -> lld`, and any other symlinks Debian's packaging
+    # uses.
     result = rctx.execute([
         "cp",
         "-alL",
@@ -243,14 +244,14 @@ package(default_visibility = ["//visibility:public"])
 #   - libc++-specific filegroup srcs (`include/c++/v1`, `lib/libc++*.a`,
 #     `lib/libunwind.a`) are kept as globs with `allow_empty = True`. Our
 #     stdlib = stdc++ sources libstdc++ from `@libc_sysroot`'s sysroot; Debian
-#     llvm-14 doesn't bundle libc++.
+#     llvm-<V> doesn't bundle libc++.
 #   - `:cxx_builtin_include` keeps only `lib/clang/<ver>/include` (clang's
 #     resource headers like `immintrin.h`); libstdc++ headers come via the
 #     cc_toolchain's `--sysroot=` flag.
 #   - `:lib` drops the `lib/clang/<ver>/lib` reference (compiler-rt builtins);
 #     Debian doesn't ship the directory at that path, and stdlib = stdc++ uses
-#     libgcc.a from `@libc_sysroot`'s `libgcc-12-dev` for the builtins clang
-#     would otherwise pull from compiler-rt.
+#     libgcc.a from `@libc_sysroot`'s `libgcc-<gcc_major>-dev` for the
+#     builtins clang would otherwise pull from compiler-rt.
 
 exports_files(glob(
     [
@@ -332,7 +333,7 @@ filegroup(
     srcs = glob(
         [
             # Debian-shipped runtime libs that clang / llvm-* tools need at
-            # exec time (libLLVM-14.so.1, libclang-cpp.so.14, libedit.so.2,
+            # exec time (libLLVM, libclang-cpp, libedit.so.2,
             # libxml2.so.2, libtinfo.so.6, libz.so.1, libgcc_s.so.1, ...).
             # Pulled in here so `toolchains_llvm`'s `compiler-files-<suffix>`
             # / `linker-files-<suffix>` filegroups make them available in
@@ -425,7 +426,7 @@ cc_toolchain_layout = repository_rule(
             doc = "Debian arch (`amd64`, `arm64`) this adapter is " +
                   "instantiated for. Its Debian multiarch tuple is derived " +
                   "via `@sysroots//apt:layout.bzl` to locate the multiarch " +
-                  "lib path (`usr/lib/<tuple>/`) where libLLVM-14.so.1's " +
+                  "lib path (`usr/lib/<tuple>/`) where libLLVM's " +
                   "transitive deps (libedit, libxml2, libffi, libtinfo, " +
                   "libz, libgssapi-krb5, ...) live; those libs are " +
                   "hardlinked into the adapter's `lib/` so they resolve via " +
@@ -440,8 +441,8 @@ cc_toolchain_layout = repository_rule(
         "sysroot": attr.label(
             mandatory = True,
             doc = "Label anchoring a file inside the per-arch sysroot at " +
-                  "`@llvm_sysroot//debian/12/<arch>` (the BUILD.bazel of " +
-                  "that package works). `dirname` of its `rctx.path` is " +
+                  "`@llvm_sysroot//debian/<version>/<arch>` (the BUILD.bazel " +
+                  "of that package works). `dirname` of its `rctx.path` is " +
                   "treated as the per-arch sysroot root.",
         ),
     },

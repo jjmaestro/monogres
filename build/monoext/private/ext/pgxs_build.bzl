@@ -26,13 +26,14 @@ _LIBC_SYSROOT_TAR = "@libc_sysroot//debian/{}:sysroot_tar".format(
 )
 
 # Per-arch @llvm_sysroot tree. PGXS extensions that compile bitcode invoke
-# `$(LLVM_BINPATH)/llvm-lto` (and friends) for ThinLTO indexing; the path lives
-# under `external/<canonical_repo>/debian/12/<arch>/usr/lib/llvm-14/bin/` (baked
-# into Postgres's installed `Makefile.global` by `_STRIP_SANDBOX_PATHS_POSTFIX`
-# in `pg_build.bzl`). The label pulls the full LLVM tree into the action's
-# hermetic input set so `llvm-lto`, its NEEDED `libLLVM-14.so.1`, and the rest
-# of the LLVM-14 binaries resolve at install time. Arch-selecting alias is
-# emitted by `@sysroots//common:codegen.bzl::version_root_build`.
+# `$(LLVM_BINPATH)/llvm-lto` (and friends) for ThinLTO indexing, from
+# `external/<canonical_repo>/debian/<version>/<arch>/usr/lib/llvm-<V>/bin/`
+# (baked into Postgres's installed `Makefile.global` by
+# `_STRIP_SANDBOX_PATHS_POSTFIX` in `pg_build.bzl`). The label pulls the full
+# LLVM tree into the action's hermetic input set so `llvm-lto`, its NEEDED
+# `libLLVM`, and the rest of the LLVM binaries resolve at install time.
+# Arch-selecting alias is emitted by
+# `@sysroots//common:codegen.bzl::version_root_build`.
 _LLVM_SYSROOT = "@llvm_sysroot//debian/{}:sysroot".format(RELEASE.version)
 
 def pgxs_build(
@@ -67,8 +68,8 @@ def pgxs_build(
             `@pgbuildtime_<key>//<distro>/<v>/<arch>:sysroot.tar` single-file
             artifact emitted by `@sysroots//apt`. Empty when the extension
             declares no buildtime deps (falls back to the @libc_sysroot tar via
-            `@libc_sysroot//debian/12:sysroot_tar`; the layered PG sysroot still
-            covers Postgres-interface deps).
+            `@libc_sysroot//debian/<version>:sysroot_tar`; the layered PG
+            sysroot still covers Postgres-interface deps).
         base_version (dict): `dict` with `name` and `version` keys to select the
             Postgres build that will be used when building the extension.
         base_hub (str): The base hub repo name (e.g. `"@pg"`). PG build targets
@@ -90,8 +91,8 @@ def pgxs_build(
 
     # Extensions without buildtime deps fall back to the @libc_sysroot tar
     # (codegen-emitted arch-selecting alias at
-    # `@libc_sysroot//debian/12:sysroot_tar`). The setup script handles both
-    # cases uniformly.
+    # `@libc_sysroot//debian/<version>:sysroot_tar`). The setup script handles
+    # both cases uniformly.
     sysroot_tar = deps_buildtime[0] if deps_buildtime else _LIBC_SYSROOT_TAR
 
     srcs = [
@@ -169,8 +170,8 @@ def pgxs_build(
             arch="$$(uname -m)"
 
             # `@llvm_sysroot` lib dirs that hold llvm-lto's NEEDED libs
-            # (libtinfo.so.6 in `lib/<multiarch>`, libLLVM-14.so.1 in
-            # `usr/lib/llvm-14/lib`). pgxs.mk's install step invokes
+            # (libtinfo.so.6 in `lib/<multiarch>`, libLLVM in
+            # `usr/lib/llvm-<V>/lib`). pgxs.mk's install step invokes
             # `$$(LLVM_BINPATH)/llvm-lto` for ThinLTO bitcode indexing
             # under the canonical `@llvm_sysroot` path baked into
             # `Makefile.global` by `_STRIP_SANDBOX_PATHS_POSTFIX` in

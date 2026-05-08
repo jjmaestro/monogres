@@ -18,7 +18,7 @@ exports_files(
 # mangling stays out of build files.
 #
 # Arch-selecting `:sysroot` / `:sysroot_tar` aliases live at
-# `@libc_sysroot//debian/12:sysroot[._tar]` (emitted by
+# `@libc_sysroot//debian/<version>:sysroot[._tar]` (emitted by
 # `@sysroots//common:codegen.bzl::version_root_build`).
 alias(
     name = "active_clang_wrapper",

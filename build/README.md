@@ -72,8 +72,10 @@ module.
 
 `RELEASES` in `MODULE.bazel` holds the facts of each Debian release this
 repo builds against: its apt snapshot, its codename and its toolchain
-versions. `RELEASE` picks the active one, Debian 12 (bookworm). `.bzl` and
+versions. `RELEASE` picks the active one, Debian 13 (trixie). `.bzl` and
 `BUILD` files read the same table from `@platform_debian//:versions.bzl`.
+The dev container's image follows `RELEASE` too, so switching releases needs
+the other image (see [`docker/README.md`]).
 
 ## 🔒 Hermetic sandbox
 
