@@ -1,0 +1,25 @@
+# vim: set filetype=sh :
+#
+# This module's additions to the hermetic sandbox in `.bazelrc.hermetic`:
+# the target platform with its C/C++ toolchain, and cross-compiling.
+
+# target-<arch>: the C/C++ toolchain (through the `linux-<arch>` configs in
+# `.bazelrc`) and `--platforms=//platforms:linux_<arch>`. Without
+# `--platforms`, the target is the host arch, and `bazel-bin` resolves to
+# `k8-fastbuild/` even for an arm64 build.
+common:target-amd64 --config=linux-amd64
+common:target-amd64 --platforms=//platforms:linux_amd64
+common:target-arm64 --config=linux-arm64
+common:target-arm64 --platforms=//platforms:linux_arm64
+
+# A build on a given arch also targets it.
+common:hermetic-linux-amd64 --config=target-amd64
+common:hermetic-linux-arm64 --config=target-arm64
+
+# hermetic-linux-cross-<target>: build for <target> on a host of the other
+# arch, the usual CI shape. The loader follows the exec host, where actions
+# run. A cross-compiled binary never runs during the build: Postgres's meson
+# build is cross-aware, and exec-config tools run on the host. For another
+# pair, compose `--config=host-<exec> --config=target-<target>`.
+common:hermetic-linux-cross-arm64 --config=hermetic-linux --config=host-amd64 --config=target-arm64
+common:hermetic-linux-cross-amd64 --config=hermetic-linux --config=host-arm64 --config=target-amd64

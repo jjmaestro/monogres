@@ -53,7 +53,10 @@ module.
 
 - `hermetic-linux`: the hermetic sandbox (see below).
 - `host-<arch>`: mounts the dynamic loader of the arch that actions run on.
-- `hermetic-linux-<arch>`: both, for a build on `<arch>`.
+- `target-<arch>`: the C/C++ toolchain and `--platforms` for `<arch>`.
+- `hermetic-linux-<arch>`: all three, for a build on and for `<arch>`.
+- `hermetic-linux-cross-<arch>`: a build for `<arch>` on a host of the other
+  arch.
 - `build-all`: with `bazel test`, also builds every target the pattern
   matches.
 - `debug`: verbose failures, subcommands, sandbox debugging, and build events

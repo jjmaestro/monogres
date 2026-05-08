@@ -65,6 +65,8 @@ build:debug --subcommands
 # The empty chroot, with no network and `linux-sandbox` by name, shared with
 # every module under build/.
 import %workspace%/.bazelrc.hermetic
+# This module's own additions: the target platform and cross-compiling.
+import %workspace%/.bazelrc.sandbox_linux
 # Bazel 8 still takes this flag; Bazel 9 removed it, so it stays out of
 # the shared file.
 build:hermetic-linux --incompatible_sandbox_hermetic_tmp
