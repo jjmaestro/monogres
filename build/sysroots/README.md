@@ -145,6 +145,9 @@ To list all the targets in the hub, run `bazel query
   sets the tool's make variable through `TemplateVariableInfo`.
 - `sysroot_dir.bzl`: `sysroot_dir` sets a make variable to a hub directory's
   execroot path, so action commands never spell the canonical repo name.
+- `sysroot_exec_dir` re-exports a `sysroot_dir` alias resolved for the exec
+  platform. Each variable gains `_EXEC` before its last word, so an action can
+  use `$(LIBC_SYSROOT_DIR)` and `$(LIBC_SYSROOT_EXEC_DIR)` together.
 
 ## How it works
 
