@@ -23,3 +23,9 @@ common:hermetic-linux-arm64 --config=target-arm64
 # pair, compose `--config=host-<exec> --config=target-<target>`.
 common:hermetic-linux-cross-arm64 --config=hermetic-linux --config=host-amd64 --config=target-arm64
 common:hermetic-linux-cross-amd64 --config=hermetic-linux --config=host-arm64 --config=target-amd64
+
+# Link `@gawk//:gawk` statically: the `:static` flag comes from
+# `//patches/gawk:0001-gawk-add-static-link-bool-flag.patch`. The dynamic
+# default needs libc.so.6 and libm.so.6, which the chroot doesn't have, so
+# gawk-using actions such as tar.bzl's `mtree_mutate` would fail.
+build:hermetic-linux --@@gawk+//:static=true
