@@ -1,0 +1,15 @@
+load("@sysroots//toolchains:sysroot_dir.bzl", "exec_files")
+load("//platforms:targets.bzl", "ARCH_CPU", "arch_select")
+
+package(default_visibility = ["//visibility:public"])
+
+# clang's own libraries for `extra_compiler_files`, from the adapter of the arch
+# that runs clang. `exec_files` resolves them in the exec configuration, as the
+# root module's `//toolchains/llvm_sysroot:compiler_runtime_libs` does.
+exec_files(
+    name = "compiler_runtime_libs",
+    target = arch_select({
+        arch: "@llvm_toolchain_%s//:lib" % arch
+        for arch in ARCH_CPU
+    }),
+)

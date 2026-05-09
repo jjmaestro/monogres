@@ -114,13 +114,22 @@ RELEASE = RELEASES["13"]
 llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
 llvm.toolchain(
     name = "llvm_toolchain",
-    extra_compiler_files = "@llvm_toolchain_amd64//:lib",
+    extra_compiler_files = "//toolchains:compiler_runtime_libs",
     llvm_version = RELEASE["llvm_version"],
     stdlib = {"": "stdc++"},
 )
+
+# One per build-host arch, as in the root module: clang runs natively on either
+# host.
 llvm.toolchain_root(
     name = "llvm_toolchain",
     label = "@llvm_toolchain_amd64//:BUILD",
+    targets = ["linux-x86_64"],
+)
+llvm.toolchain_root(
+    name = "llvm_toolchain",
+    label = "@llvm_toolchain_arm64//:BUILD",
+    targets = ["linux-aarch64"],
 )
 llvm.sysroot(
     name = "llvm_toolchain",

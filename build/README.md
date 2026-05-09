@@ -91,6 +91,9 @@ file through a symlink.
 The sandbox needs the dev container: it runs privileged, and its image has
 the static `bash` and `busybox` that the chroot mounts.
 
+The build runs on amd64 and arm64 hosts. The C/C++ toolchain comes from the
+host's arch, and `target-<arch>` picks what it builds for.
+
 ## 📄 docs
 
 See [`docs/README.md`].
