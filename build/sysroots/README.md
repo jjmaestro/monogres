@@ -148,6 +148,8 @@ To list all the targets in the hub, run `bazel query
 - `sysroot_exec_dir` re-exports a `sysroot_dir` alias resolved for the exec
   platform. Each variable gains `_EXEC` before its last word, so an action can
   use `$(LIBC_SYSROOT_DIR)` and `$(LIBC_SYSROOT_EXEC_DIR)` together.
+- `exec_files` forwards a target's files resolved for the exec platform, such
+  as the host arch's copy of an arch-selecting `:sysroot_tar`.
 
 ## How it works
 
