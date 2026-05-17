@@ -1,9 +1,10 @@
 """
 Unit tests for monoext/private/ext.bzl pure helpers:
 
-- `_build_external(extensions, versions_deps, base_versions, hub_name)`:
-  per-extension JSON entry assembly, including is_compatible filtering and the
-  pre-qualification of `entry.deps.{ext_v}.{buildtime,runtime}` alias labels.
+- `_build_external(extensions, versions_deps, base_versions, base_flavor,
+  hub_name)`: per-extension JSON entry assembly, including is_compatible
+  filtering and the pre-qualification of
+  `entry.deps.{ext_v}.{buildtime,runtime}` alias labels.
 - `_build_contrib(extensions, hub_name)`: per-contrib JSON entry assembly
 """
 
@@ -52,6 +53,7 @@ def _build_external_basic_test_impl(ctx):
         extensions,
         versions_deps,
         base_versions = ["17.0", "18.1"],
+        base_flavor = "postgres",
         hub_name = "pg_ext",
     )
 
@@ -126,7 +128,7 @@ def _build_external_compatible_with_filters_test_impl(ctx):
         "myext": _ExtSchema.ExtensionEntry.new(
             ext_versions = ["1.0.0"],
             is_contrib = False,
-            metadata = {"compatible_with": {"1.0.0": "<18"}},
+            metadata = {"compatible_with": {"postgres": {"1.0.0": "<18"}}},
             source_repo = "pg_ext_src--myext",
             lock = "@pg_ext_src--myext//:lock.json",
         ),
@@ -136,6 +138,7 @@ def _build_external_compatible_with_filters_test_impl(ctx):
         extensions,
         versions_deps = {},
         base_versions = ["16.0", "17.0", "18.1"],
+        base_flavor = "postgres",
         hub_name = "pg_ext",
     )
 
@@ -174,6 +177,7 @@ def _build_external_no_deps_gives_empty_deps_test_impl(ctx):
         extensions,
         versions_deps = {},
         base_versions = ["18.1"],
+        base_flavor = "postgres",
         hub_name = "pg_ext",
     )
 

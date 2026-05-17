@@ -52,8 +52,9 @@ A flavor's `metadata`:
 
 An extension's `metadata`:
 
-- `compatible_with`: per extension version, the Postgres versions it builds
-  against.
+- `compatible_with`: per flavor, then per extension version, the base
+  versions it builds against. Without it, an extension builds against every
+  flavor; with it, against the flavors it lists.
 - `patches` and `deps`: as for a flavor, matched against its versions.
 
 ## Per-version metadata
