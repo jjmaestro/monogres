@@ -1,20 +1,24 @@
 # `catalog/`
 
-The data `monoext` builds from. It lists every Postgres version and
-extension version monogres can build, with its source archive, patches and
-Debian packages. `build/MODULE.bazel` passes `postgres/repo.json`,
-`extensions/index.json` and `locks/pg_pkgs.lock` to `monoext.monogres(...)`.
+The data `monoext` builds from. It lists every version monogres can build,
+of Postgres, its forks and their extensions, with its source archive,
+patches and Debian packages. `build/MODULE.bazel` passes a flavor's
+`repo.json`, the extensions' `index.json` and a lock file to
+`monoext.monogres(...)`.
 
 Some files are written by hand and the rest are generated. Never edit a
 generated file: change its input and regenerate it.
 
 ## Layout
 
+`<flavor>` is `postgres`, the base flavor, or a fork of Postgres. Each
+flavor has its own directory with the same layout.
+
 | Path | Contents |
 | --- | --- |
-| `postgres/repo.json` | Versions, and how to build them |
-| `postgres/patches/` | Source patches |
-| `postgres/introspect/` | Generated: per version and option set |
+| `<flavor>/repo.json` | Versions, and how to build them |
+| `<flavor>/patches/` | Source patches |
+| `<flavor>/introspect/` | Generated: per version and option set |
 | `extensions/<name>/repo.json` | An extension: versions, how to build |
 | `extensions/<name>/metadata/` | What each version's archive ships |
 | `extensions/<name>/patches/` | Source patches |
@@ -35,8 +39,10 @@ fields its URL needs, such as `tag`.
 versions takes a spec: a version range with an optional `/<arch>` suffix,
 such as `"*"`, `">=17.0"` or `"16.*/amd64"`.
 
-The `metadata` of `postgres/repo.json`:
+A flavor's `metadata`:
 
+- `flavor`: the flavor's name, `postgres` when absent. It selects the
+  flavor's build rules in `monoext`.
 - `build_options`: per build option, the versions that support it.
 - `introspect`: per version and option set, the label of its introspect.
 - `patches`: `{label, spec}` entries. A patch applies to the versions its
@@ -48,7 +54,7 @@ An extension's `metadata`:
 
 - `compatible_with`: per extension version, the Postgres versions it builds
   against.
-- `patches` and `deps`: as for Postgres, matched against its versions.
+- `patches` and `deps`: as for a flavor, matched against its versions.
 
 ## Per-version metadata
 
@@ -85,7 +91,7 @@ their key order; `index.json`, `contrib/` and `metadata/` get sorted keys.
 
 Add it to `versions` with its `sha256`, then check the specs in `patches`
 and `deps`.
-For Postgres, add its option sets to `metadata.introspect`, and
+For a flavor, add its option sets to `metadata.introspect`, and
 regenerate the introspects, contrib and the index.
 For an extension, record its `metadata/<version>/` files, and extend
 `compatible_with`.
