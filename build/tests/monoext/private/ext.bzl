@@ -5,7 +5,8 @@ Unit tests for monoext/private/ext.bzl pure helpers:
   hub_name)`: per-extension JSON entry assembly, including is_compatible
   filtering and the pre-qualification of
   `entry.deps.{ext_v}.{buildtime,runtime}` alias labels.
-- `_build_contrib(extensions, hub_name)`: per-contrib JSON entry assembly
+- `_build_contrib(extensions, hub_name, base_flavor)`: per-contrib JSON entry
+  assembly
 """
 
 load("@bazel_skylib//lib:unittest.bzl", "asserts", "unittest")
@@ -211,7 +212,11 @@ def _build_contrib_basic_test_impl(ctx):
         ),
     }
 
-    entries = _Ext._build_contrib(extensions, hub_name = "pg_ext")
+    entries = _Ext._build_contrib(
+        extensions,
+        hub_name = "pg_ext",
+        base_flavor = "postgres",
+    )
 
     asserts.equals(env, ["pgcrypto"], sorted(entries))
 
