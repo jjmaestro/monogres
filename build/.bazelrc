@@ -71,6 +71,12 @@ import %workspace%/.bazelrc.sandbox_linux
 # the shared file.
 build:hermetic-linux --incompatible_sandbox_hermetic_tmp
 
+# Every build runs in the hermetic sandbox. `tools/bazel` adds the host arch's
+# loader, and Bazel targets the host platform. RBE and cross invocations pass
+# their own `--config=` (for example `--config=remote-buildbarn
+# --config=linux-arm64-buildbarn`), whose strategy and platform win.
+build --config=hermetic-linux
+
 common:linux-amd64 --extra_toolchains=@llvm_toolchain//:cc-toolchain-x86_64-linux
 common:linux-arm64 --extra_toolchains=@llvm_toolchain//:cc-toolchain-aarch64-linux
 

@@ -25,5 +25,9 @@ import %workspace%/.bazelrc.hermetic
 # the shared file.
 build:hermetic-linux --incompatible_sandbox_hermetic_tmp
 
+# Every build runs in the hermetic sandbox; `tools/bazel` adds the host
+# arch's loader.
+build --config=hermetic-linux
+
 # User-specific .bazelrc
 try-import %workspace%/.bazelrc.user

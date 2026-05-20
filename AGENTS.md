@@ -18,6 +18,10 @@ Catalog data (`build/catalog/`): read `build/catalog/AGENTS.md` first.
     `nix develop path:./nix --command bash -c 'make -C build/docker run-image USE_CACHE=true DETACHED=true'`
   - It runs the image of the active Debian release (`RELEASE` in
     `build/MODULE.bazel`). After a release change, restart it.
+- Hermetic: every build runs in an empty chroot, and `tools/bazel` adds the
+  host arch's loader. Never disable it. `execvp(...): No such file or directory`
+  means the chroot lacks a program or its interpreter: the mounts are in
+  `build/.bazelrc.hermetic`.
 - Download proxy: optional, Docker only. See `build/.bazel_downloader.cfg.user.tmpl`.
   Each workspace that opts in needs its own copy.
 <!-- markdownlint-restore -->

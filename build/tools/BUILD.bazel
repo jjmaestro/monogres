@@ -1,5 +1,6 @@
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load(":gen_pg_introspect_jsons.bzl", "gen_pg_introspect_jsons")
+load(":sandbox_canary.bzl", "sandbox_canary_test")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -23,3 +24,6 @@ bzl_library(
 )
 
 gen_pg_introspect_jsons(name = "gen_pg_introspect_jsons")
+
+# Fails unless tests run in the empty chroot of the hermetic sandbox.
+sandbox_canary_test(name = "sandbox_canary_test")

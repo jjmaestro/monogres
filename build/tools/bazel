@@ -2,7 +2,27 @@
 
 : "${BAZEL_REAL:?BAZEL_REAL must be set in the environment}"
 
-"${BAZEL_REAL}" "$@"
+# The hermetic sandbox mounts the dynamic loader of the arch that actions run
+# on, and its path differs per arch, so the command gets the host's
+# --config=host-<arch>. An explicit host-<arch> or hermetic-linux-<arch>
+# config wins, and BAZEL_HOST_ARCH overrides the detected arch.
+args=("$@")
+if [[ " $* " != *" --config=host-"* && " $* " != *" --config=hermetic-linux-"* ]]; then
+    case "${BAZEL_HOST_ARCH:-$(uname -m)}" in
+        x86_64 | amd64) arch=amd64 ;;
+        aarch64 | arm64) arch=arm64 ;;
+        *) arch="" ;;
+    esac
+    # The first argument that isn't an option is the command; the config goes
+    # right after it.
+    for i in "${!args[@]}"; do
+        [[ ${args[i]} == -* ]] && continue
+        [[ -n ${arch} ]] && args=("${args[@]:0:i+1}" "--config=host-${arch}" "${args[@]:i+1}")
+        break
+    done
+fi
+
+"${BAZEL_REAL}" "${args[@]}"
 STATUS="$?"
 
 GREEN="\033[0;32m"

@@ -36,22 +36,26 @@ import %workspace%/.bazelrc.hermetic
 
 # Bazel's downloaded JDK and the prebuilt rules_java tools (ijar, singlejar)
 # are dynamic programs, so the chroot needs the libraries they link.
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libc.so.6
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libdl.so.2
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libm.so.6
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libpthread.so.0
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/librt.so.1
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libz.so.1
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libstdc++.so.6
-build:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libgcc_s.so.1
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libc.so.6
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libdl.so.2
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libm.so.6
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libpthread.so.0
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/librt.so.1
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libz.so.1
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libstdc++.so.6
-build:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libgcc_s.so.1
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libc.so.6
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libdl.so.2
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libm.so.6
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libpthread.so.0
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/librt.so.1
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libz.so.1
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libstdc++.so.6
+common:host-amd64 --sandbox_add_mount_pair=/lib/x86_64-linux-gnu/libgcc_s.so.1
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libc.so.6
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libdl.so.2
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libm.so.6
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libpthread.so.0
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/librt.so.1
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libz.so.1
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libstdc++.so.6
+common:host-arm64 --sandbox_add_mount_pair=/lib/aarch64-linux-gnu/libgcc_s.so.1
+
+# Every build runs in the hermetic sandbox; `tools/bazel` adds the host
+# arch's loader.
+build --config=hermetic-linux
 
 # User-specific .bazelrc
 try-import %workspace%/.bazelrc.user

@@ -1,0 +1,4 @@
+load(":sandbox_canary.bzl", "sandbox_canary_test")
+
+# Fails unless tests run in the empty chroot of the hermetic sandbox.
+sandbox_canary_test(name = "sandbox_canary_test")

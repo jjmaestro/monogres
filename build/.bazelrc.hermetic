@@ -45,9 +45,13 @@ build:hermetic-linux --sandbox_add_mount_pair=/usr/local/lib/sandbox-bin/busybox
 # starts, so no environment variable can move it: the loader must sit at
 # that exact path in the chroot. Every other library reaches its consumer
 # through the toolchain's own wrappers and sysroots.
-build:host-amd64 --sandbox_add_mount_pair=/lib64/ld-linux-x86-64.so.2
-build:host-arm64 --sandbox_add_mount_pair=/lib/ld-linux-aarch64.so.1
+#
+# `tools/bazel` adds `--config=host-<arch>` for the host's arch to every
+# command, so these are `common:`. A command without the option ignores it.
+common:host-amd64 --sandbox_add_mount_pair=/lib64/ld-linux-x86-64.so.2
+common:host-arm64 --sandbox_add_mount_pair=/lib/ld-linux-aarch64.so.1
 
-# A build on its own arch: the sandbox and that arch's loader.
+# A build on a given arch, named outright: the sandbox and that arch's
+# loader.
 common:hermetic-linux-amd64 --config=hermetic-linux --config=host-amd64
 common:hermetic-linux-arm64 --config=hermetic-linux --config=host-arm64

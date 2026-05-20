@@ -29,6 +29,9 @@ bazel test --config=build-all //...
 [Target patterns] pick what to build or test: `//...` is every package below
 the current one, and `//foo:all` every rule in package `//foo`.
 
+Every build runs in the hermetic sandbox, so Bazel runs only in the dev
+container. `tools/bazel` adds the host arch's dynamic loader.
+
 ## 🧩 Modules
 
 `build/` is the root Bazel module. `monoext/` holds the module extension that
@@ -82,11 +85,12 @@ the other image (see [`docker/README.md`]).
 
 ## 🔒 Hermetic sandbox
 
-`--config=hermetic-linux-<arch>`, with the host's arch, runs each action in an
-empty chroot. The chroot holds the action's inputs and the few host paths that
-`.bazelrc.hermetic` mounts from the dev container. Network is off, and a
-`requires-network` tag turns it on for one target. Every module shares that
-file through a symlink.
+`.bazelrc` sets `build --config=hermetic-linux`, so every build runs each
+action in an empty chroot. The chroot holds the action's inputs and the few
+host paths that `.bazelrc.hermetic` mounts from the dev container. Network is
+off, and a `requires-network` tag turns it on for one target. Every module
+shares that file through a symlink, and `//tools:sandbox_canary_test` fails in
+any module whose build can see the host.
 
 The sandbox needs the dev container: it runs privileged, and its image has
 the static `bash` and `busybox` that the chroot mounts.

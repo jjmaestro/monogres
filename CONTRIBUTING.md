@@ -42,10 +42,12 @@ of the request's commits.
 
 This project is built with [Bazel], from `build/` (see
 [`build/README.md`](build/README.md)).
-Run the tests with:
+Every build runs in a hermetic sandbox that needs the dev container (see
+[`build/docker/README.md`](build/docker/README.md)), so Bazel runs there:
 
 ```sh
-cd build && bazel test //...
+make -C build/docker run-image USE_CACHE=true DETACHED=true
+make -C build/docker exec-image EXEC_CMD=bazel EXEC_ARGS="test //..."
 ```
 
 `bazel test` builds only the tests and what they depend on.

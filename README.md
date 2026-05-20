@@ -99,7 +99,9 @@ Each set is a combination of compile-time options for a different use.
 Monogres aims for [Reproducible Builds]: the same source and tools build the
 same bytes, so anyone can check that a published artifact matches its source.
 Every release builds from its upstream source, and every input is pinned and
-checksummed: sources, tools and binary dependencies.
+checksummed: sources, tools and binary dependencies. Every build runs in
+Bazel's hermetic Linux sandbox, an empty chroot, against Debian sysroots
+pinned to a snapshot date.
 
 ### 🩹 Patches
 
