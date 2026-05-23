@@ -35,7 +35,8 @@ this interpreter, and sets three variables for it:
 - `PATH` starts with the interpreter's `usr/bin`, so meson's
   `find_program('perl')` finds it.
 - `PERL5LIB` lists the interpreter's module dirs, because Debian built perl
-  with host paths that the sandbox doesn't have.
+  with host paths that the sandbox doesn't have. It also lists
+  `usr/share/perl5`, Debian's vendor dir, which holds `IPC::Run`.
 - `PERL5OPT` loads `Config_overrides.pm` when a per-PG sysroot is in scope. It
   points `%Config` at that sysroot's `libperl-dev`, and at this toolchain's
   `ExtUtils/typemap`.

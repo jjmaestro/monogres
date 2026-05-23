@@ -19,7 +19,7 @@ examples/
 ├── public/              One build_test over @pg, @pg_ext and @pg_pkgs
 └── private/
     ├── base/            @pg: CFG, VERSIONS, OPTION_SETS and INTROSPECTIONS
-    │   └── consumer/    @pg as a consumer sees it: target deps and labels
+    │   └── consumer/    @pg as a consumer sees it: deps of each kind, labels
     ├── ext/
     │   ├── consumer/    @pg_ext as a consumer sees it: target deps and labels
     │   ├── external/    External extensions: CFGS, REPOS and their targets

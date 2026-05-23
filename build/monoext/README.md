@@ -50,6 +50,9 @@ reports for each version and option set.
 - `@pg//<v>/<opt>:tar.dev`: the full install. It adds what an extension or a
   libpq client compiles against: headers, PGXS, pkg-config files and static
   archives.
+- `@pg//<v>/<opt>:tar.test`: the test fixtures, from the same build with TAP
+  tests enabled: the regress and isolation modules, the `src/test/modules`
+  fixtures, the test programs and the TAP Perl driver.
 - `@pg//<v>/<opt>/<arch>:tar`: `:tar`, built for one arch.
 - `@pg//<v>`: `:tar` of the default option set.
 - `@pg//<v>:dir` and `@pg//<v>:files`: the source tree.
@@ -57,11 +60,13 @@ reports for each version and option set.
   `$(PG_CONFIG)`, plus `$(PG_INSTALL_DIR)`.
 - `@pg//<v>:logs`: the Meson logs.
 - `@pg//<v>/deps/<kind>:sysroot`: the Debian packages of a kind, flattened into
-  one tree. `<kind>` is `buildtime` or `runtime`.
+  one tree. `<kind>` is `buildtime`, `runtime` or `test`; `test` holds
+  test-only packages, layered on `runtime` when tests run.
 - `@pg//<v>/deps/<kind>/pkgs:<pkg>`: one of those packages.
 
 Each entry in `CFG.targets` carries its dependency labels too:
-`target.deps.<kind>.sysroot` and `target.deps.<kind>.packages`.
+`target.deps.<kind>.sysroot` and `target.deps.<kind>.packages`. A kind with
+no packages has no labels.
 
 ### `@pg_ext`
 

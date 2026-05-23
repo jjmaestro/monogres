@@ -4,7 +4,7 @@ Unit tests for monoext/private/ext.bzl pure helpers:
 - `_build_external(extensions, versions_deps, base_versions, base_flavor,
   hub_name)`: per-extension JSON entry assembly, including is_compatible
   filtering and the pre-qualification of
-  `entry.deps.{ext_v}.{buildtime,runtime}` alias labels.
+  `entry.deps.{ext_v}.{buildtime,runtime,test}` alias labels.
 - `_build_contrib(extensions, hub_name, base_flavor)`: per-contrib JSON entry
   assembly
 """

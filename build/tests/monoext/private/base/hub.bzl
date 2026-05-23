@@ -95,7 +95,7 @@ def _root_all_bzl_top_level_assignments_test_impl(ctx):
     )
 
     asserts.true(env, "DEFAULT_VERSION = " in out)
-    asserts.true(env, 'KINDS = ["buildtime", "runtime"]' in out)
+    asserts.true(env, 'KINDS = ["buildtime", "runtime", "test"]' in out)
     asserts.true(env, "OPTION_SETS = " in out)
     asserts.true(env, "VERSIONS = " in out)
     asserts.true(env, "_SOURCES = " in out)
@@ -184,7 +184,7 @@ root_all_bzl_sorted_versions_test = unittest.make(
 )
 
 def _root_all_bzl_deps_struct_populated_test_impl(ctx):
-    """Targets with deps emit `deps = struct(buildtime, runtime)` with qualified labels."""
+    """Targets with deps emit a `deps` struct with qualified labels per kind."""
     env = unittest.begin(ctx)
 
     entries = {"18.1": _entry("18.1", _OPTION_SETS, versions_deps = _vd_full())}

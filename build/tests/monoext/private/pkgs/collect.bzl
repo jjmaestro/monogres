@@ -36,7 +36,7 @@ def _single_extension_wildcard_deps_test_impl(ctx):
     # one buildtime group, one runtime group
     asserts.equals(env, 2, len(groups))
 
-    # both kinds present, entries point to group keys
+    # buildtime and runtime both present, entries point to group keys
     bt_key = dep_groups["buildtime"][("citus", "13.2.0")]
     rt_key = dep_groups["runtime"][("citus", "13.2.0")]
 

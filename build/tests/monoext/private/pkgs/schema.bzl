@@ -178,7 +178,7 @@ def _version_deps_from_empty_test_impl(ctx):
 version_deps_from_empty_test = unittest.make(_version_deps_from_empty_test_impl)
 
 def _target_deps_defaults_test_impl(ctx):
-    """new() with no args yields both kinds empty (sysroot=None, packages=[])."""
+    """new() with no args leaves buildtime and runtime empty."""
     env = unittest.begin(ctx)
 
     td = _PkgsSchema.TargetDeps.new()
@@ -306,7 +306,7 @@ target_deps_qualify_only_runtime_test = unittest.make(
 )
 
 def _target_deps_qualify_empty_version_deps_test_impl(ctx):
-    """Empty VersionDeps(None, None) → both kinds empty."""
+    """An empty VersionDeps leaves buildtime and runtime empty."""
     env = unittest.begin(ctx)
 
     td = _PkgsSchema.TargetDeps.qualify(

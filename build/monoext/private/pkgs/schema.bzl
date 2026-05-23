@@ -6,7 +6,7 @@ Defines:
 - `DepsInfo`: one deps bundle (`{packages, pkgs_labels, sysroot_labels_by_arch,
   sysroot_tar_labels_by_arch}`) produced by `//monoext/private:pkgs.bzl` when
   mapping resolved apt groups back to per-extension versions.
-- `VersionDeps`: a `{buildtime, runtime}` pair of optional `DepsInfo`s.
+- `VersionDeps`: a `{buildtime, runtime, test}` triple of optional `DepsInfo`s.
 - `TargetDeps`: consumer-facing projection of `VersionDeps` with
   qualified `@hub//{prefix}/deps/...` alias labels. Baked onto each
   `BaseTarget.deps` and `ExtExternalEntry.deps` before the JSON boundary so the
@@ -23,8 +23,10 @@ load("//monoext/private:repo_names.bzl", "bind")
 
 # Canonical iteration order of the `VersionDeps` / `TargetDeps` kinds. Internal
 # consumers (writers, collectors) loop over this constant instead of inlining
-# the tuple; see `schema.KINDS` at the bottom.
-KINDS = ("buildtime", "runtime")
+# the tuple; see `schema.KINDS` at the bottom. `test` deps are test-only:
+# layered on `runtime` at test time, excluded from the production runtime
+# closure.
+KINDS = ("buildtime", "runtime", "test")
 
 def _deps_info_new(
         packages = [],
@@ -62,7 +64,7 @@ def _deps_info_from_dict(d):
     """Builds a `DepsInfo` from a decoded JSON dict, or `None` if absent.
 
     Returns `None` for empty / missing dicts because `DepsInfo` models optional
-    presence: `VersionDeps.buildtime` and `.runtime` are each either a
+    presence: `VersionDeps.buildtime`, `.runtime` and `.test` are each either a
     `DepsInfo` or `None`.
     """
     if not d:
@@ -74,32 +76,36 @@ def _deps_info_from_dict(d):
         sysroot_tar_labels_by_arch = d.get("sysroot_tar_labels_by_arch", {}),
     )
 
-def _version_deps_new(buildtime = None, runtime = None):
+def _version_deps_new(buildtime = None, runtime = None, test = None):
     """Constructs a `VersionDeps`.
 
     Args:
         buildtime: `DepsInfo` for build-time deps, or `None`.
         runtime: `DepsInfo` for run-time deps, or `None`.
+        test: `DepsInfo` for test-only deps, or `None`. Layered on `runtime` at
+            test time; excluded from the production runtime closure.
 
     Returns:
-        A `struct(buildtime, runtime)`.
+        A `struct(buildtime, runtime, test)`.
     """
     return struct(
         buildtime = buildtime,
         runtime = runtime,
+        test = test,
     )
 
 def _version_deps_from_dict(d):
     """Builds a `VersionDeps` from a decoded JSON dict.
 
-    Returns a zero-value `VersionDeps(None, None)` for empty / missing dicts
-    because `VersionDeps` is always present on `BaseEntry` and each
+    Returns a zero-value `VersionDeps(None, None, None)` for empty / missing
+    dicts because `VersionDeps` is always present on `BaseEntry` and each
     `BaseTarget`.
     """
     d = d or {}
     return _version_deps_new(
         buildtime = _deps_info_from_dict(d.get("buildtime")),
         runtime = _deps_info_from_dict(d.get("runtime")),
+        test = _deps_info_from_dict(d.get("test")),
     )
 
 def _target_deps_kind_new(
@@ -107,7 +113,7 @@ def _target_deps_kind_new(
         sysroot_tar = None,
         exec_sysroot_tar = None,
         packages = None):
-    """Constructs one kind of a `TargetDeps` (`buildtime` or `runtime`).
+    """Constructs one kind of a `TargetDeps` (`buildtime`, `runtime` or `test`).
 
     Args:
         sysroot: Qualified `@hub//.../deps/{kind}:sysroot` alias label, or
@@ -135,7 +141,7 @@ def _target_deps_kind_new(
         packages = packages if packages else [],
     )
 
-def _target_deps_new(buildtime = None, runtime = None):
+def _target_deps_new(buildtime = None, runtime = None, test = None):
     """Constructs a `TargetDeps`.
 
     Args:
@@ -143,14 +149,18 @@ def _target_deps_new(buildtime = None, runtime = None):
             `None` for the empty-kind default.
         runtime: The runtime kind, a `_target_deps_kind_new` struct, or `None`
             for the empty-kind default.
+        test: The test kind, a `_target_deps_kind_new` struct, or `None` for the
+            empty-kind default.
 
     Returns:
-        A `struct(buildtime, runtime)` with both kinds always present (empty
-        defaults for missing kinds) so downstream consumers see a uniform shape.
+        A `struct(buildtime, runtime, test)` with all kinds always present
+        (empty defaults for missing kinds) so downstream consumers see a uniform
+        shape.
     """
     return struct(
         buildtime = buildtime if buildtime else _target_deps_kind_new(),
         runtime = runtime if runtime else _target_deps_kind_new(),
+        test = test if test else _target_deps_kind_new(),
     )
 
 def _target_deps_qualify(target_prefix, version_deps):
@@ -171,6 +181,7 @@ def _target_deps_qualify(target_prefix, version_deps):
     return _target_deps_new(
         buildtime = _qualify_kind(target_prefix, "buildtime", vd.buildtime),
         runtime = _qualify_kind(target_prefix, "runtime", vd.runtime),
+        test = _qualify_kind(target_prefix, "test", vd.test),
     )
 
 def _qualify_kind(target_prefix, kind, deps_info):
@@ -201,13 +212,14 @@ def _target_deps_from_dict(d):
     """Builds a `TargetDeps` from a decoded JSON dict.
 
     Mirror of `target_deps.qualify()` for the decode side of the JSON boundary;
-    both kinds are always present so consumers see a uniform shape even when the
+    every kind is always present so consumers see a uniform shape even when the
     original input was empty.
     """
     d = d or {}
     return _target_deps_new(
         buildtime = _kind_from_dict(d.get("buildtime")),
         runtime = _kind_from_dict(d.get("runtime")),
+        test = _kind_from_dict(d.get("test")),
     )
 
 def _kind_from_dict(d):
