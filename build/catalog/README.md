@@ -49,6 +49,10 @@ A flavor's `metadata`:
   spec matches.
 - `deps`: Debian packages by kind (such as `buildtime` and `runtime`), then
   by distro, release and spec.
+- `test_overrides`: per test suite, settings for the test harness, or an
+  `exclude` with the reason.
+- `test`: test suites declared by hand, per version spec, beside the ones
+  the introspect lists.
 
 An extension's `metadata`:
 
@@ -79,7 +83,8 @@ Regenerate them from `build/`, in the dev container, in this order:
    `bazel run //catalog/extensions:update_index`.
 
 The introspect generators build every version and option set, so they are
-slow.
+slow. Each version and option set also has a `+test` introspect, from
+its test-enabled build, which drives the test lane.
 
 `bazel test //catalog/extensions/...` fails when `index.json` or
 `contrib/` is stale. The `introspect-coverage` hook checks the introspect

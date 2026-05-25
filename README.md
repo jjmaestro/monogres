@@ -22,6 +22,7 @@ reproduce a build. Other Bazel modules depend on it for those builds.
 | Postgres releases, in four option sets | [Option sets]     |
 | Contrib and external extensions        | [Catalog README]  |
 | `monoext`, the API for other modules   | [monoext README]  |
+| Postgres's own test suites, per build  | [Testing]         |
 | Building and testing in this repo      | [build/README.md] |
 
 ## 🚀 Quick start
@@ -135,3 +136,4 @@ shell, the checks and the build.
 [PostgreSQL]: https://postgresql.org
 [pull requests]: ../../pulls
 [Reproducible Builds]: https://reproducible-builds.org
+[Testing]: build/monoext/TESTING.md

@@ -41,7 +41,9 @@ Cheapest first. Run `prek` in the dev shell and `bazel` in the container.
 4. Integration: `bazel test //...` with `-w /src/workspace/examples` (minutes).
    Invariants only (seconds): add `--test_size_filters=small,medium`.
 5. Tests, all modules: `prek run bazel-test-all --all-files`.
-6. Full matrix (1h+): never run it; remind the user. `bazel build //...` builds
+6. PG build changes: the suites of every affected version, e.g.
+   `bazel test @pg//18.1/full/tests/...`.
+7. Full matrix (1h+): never run it; remind the user. `bazel build //...` builds
    the matrix; `bazel test //...` builds tests only.
 <!-- markdownlint-restore -->
 

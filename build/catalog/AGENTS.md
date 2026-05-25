@@ -27,6 +27,8 @@ schema.
 - Source patches go in the flavor's or extension's `patches/`, named
   `NNNN-<version>-<description>.patch`, and `metadata.patches` lists them with
   a version spec.
+- A failing upstream test gets a source patch or a `test_overrides` entry,
+  never a checked-in expected output.
 - Commit regenerated data with the change that makes it stale. A regeneration
   on its own is a `chore(catalog)` commit.
 - `bazel test //catalog/extensions/...` fails when `index.json` or `contrib/`
