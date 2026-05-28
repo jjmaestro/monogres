@@ -58,11 +58,15 @@ reports for each version and option set.
 - `@pg//<v>:dir` and `@pg//<v>:files`: the source tree.
 - `@pg//<v>:toolchain`: make variables for genrules, one per program, such as
   `$(PG_CONFIG)`, plus `$(PG_INSTALL_DIR)`.
-- `@pg//<v>:logs`: the Meson logs.
+- `@pg//<v>:logs`: the build logs.
 - `@pg//<v>/deps/<kind>:sysroot`: the Debian packages of a kind, flattened into
   one tree. `<kind>` is `buildtime`, `runtime` or `test`; `test` holds
   test-only packages, layered on `runtime` when tests run.
 - `@pg//<v>/deps/<kind>/pkgs:<pkg>`: one of those packages.
+
+Versions before 16 have no Meson build, so they build with autoconf and make.
+Their option sets translate to `configure` flags. Their `:tar` is the full
+install, headers and PGXS included, and `:tar.dev` is the same tree.
 
 Each entry in `CFG.targets` carries its dependency labels too:
 `target.deps.<kind>.sysroot` and `target.deps.<kind>.packages`. A kind with

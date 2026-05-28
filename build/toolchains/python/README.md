@@ -24,7 +24,12 @@ snapshot, so the two versions agree.
 
 monoext's Postgres build (`monoext/private/base/pg_build.bzl`) runs meson with
 this interpreter, through `PYTHON` and `PATH`. rules_python's
-`@python_3_11` interpreter runs only rules_foreign_cc's meson `py_binary`.
+`@python_3_11` interpreter runs rules_foreign_cc's meson `py_binary`.
+
+The autoconf+make path (`monoext/private/base/pg_build_make.bzl`) runs
+`./configure` with `@python_3_11` instead. A `sitecustomize.py` shim fixes its
+sysconfig paths and answers plpython's `libpython` probes from the sysroot's
+Debian python.
 
 ## Layout
 
