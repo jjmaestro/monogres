@@ -114,6 +114,14 @@
           "share/extension/hstore_plpython3u.control"
         ]
       }
+    },
+    "requires": {
+      "postgres": {
+        "*": [
+          "hstore",
+          "plpython3u"
+        ]
+      }
     }
   },
   "version": 1,

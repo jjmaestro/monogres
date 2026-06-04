@@ -114,6 +114,14 @@
           "share/extension/ltree_plpython3u.control"
         ]
       }
+    },
+    "requires": {
+      "postgres": {
+        "*": [
+          "ltree",
+          "plpython3u"
+        ]
+      }
     }
   },
   "version": 1,

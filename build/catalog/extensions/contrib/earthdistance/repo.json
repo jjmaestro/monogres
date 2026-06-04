@@ -148,6 +148,13 @@
           "share/extension/earthdistance.control"
         ]
       }
+    },
+    "requires": {
+      "postgres": {
+        "*": [
+          "cube"
+        ]
+      }
     }
   },
   "version": 1,

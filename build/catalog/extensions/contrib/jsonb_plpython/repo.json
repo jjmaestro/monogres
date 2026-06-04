@@ -114,6 +114,13 @@
           "share/extension/jsonb_plpython3u.control"
         ]
       }
+    },
+    "requires": {
+      "postgres": {
+        "*": [
+          "plpython3u"
+        ]
+      }
     }
   },
   "version": 1,
