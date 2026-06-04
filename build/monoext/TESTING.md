@@ -37,9 +37,9 @@ bazel test @pg//18.1/full/tests/test/regress:regress \
 ## Where the suites come from
 
 Each version and option set has a test-enabled build next to its production
-one: the same options plus `tap_tests` and `injection_points`. Its install
-tree, `@pg//<v>/<opt>:tar.test`, holds what the suites need: `pg_regress`,
-`psql`, `regress.so` and the test module fixtures.
+one: the same options plus TAP tests, and injection points on meson builds.
+Its install tree, `@pg//<v>/<opt>:tar.test`, holds what the suites need:
+`pg_regress`, `psql`, `regress.so` and the test module fixtures.
 
 The `+test` introspect of that build lists its suites. It is committed as
 `catalog/postgres/introspect/postgres~<v>~<opt>+test.json`, and
@@ -47,6 +47,11 @@ The `+test` introspect of that build lists its suites. It is committed as
 `sh_test` per suite from it. Every test runs the same harness,
 `monoext/private/test/regress_runner.sh`, which rebuilds the upstream
 `pg_regress`, `pg_isolation_regress` or TAP command for the suite.
+
+autoconf+make ships no list of its tests, so for a version built that way
+`tools/pg_build_make_introspect.py` writes one at build time: it reads the
+core schedules, the REGRESS and ISOLATION lists of each PL and contrib
+Makefile, and the TAP `t/*.pl` files. Its suites get the same labels.
 
 ## Labels
 
@@ -86,7 +91,8 @@ skipped unless its group is enabled (see
 
 Every suite starts a server, so the smallest size is `medium`. The heavy suites
 and any suite with a timeout over 600 seconds are `large`. meson gives its
-suites 1000 seconds, so every meson suite is `large`.
+suites 1000 seconds, so every meson suite is `large`. The autoconf+make
+introspect has no timeouts, so only the heavy suites are `large` there.
 
 ## Tests that need a service
 

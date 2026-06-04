@@ -143,10 +143,10 @@ while [ "$#" -gt 0 ]; do
     # ...), mirrored from the introspect TAP entry env; applied in the TAP branch.
     --tap-env) tap_env_args="$tap_env_args $2"; shift 2 ;;
     # The suite's source subtree (src/test/recovery, src/bin/pg_dump, ...) from
-    # the introspect; the harness resolves srcdir against it directly (meson).
+    # the introspect; the harness resolves srcdir against it directly.
     --srcdir-subtree) srcdir_subtree="$2"; shift 2 ;;
     # A single TAP .pl basename to run (per-.pl target, e.g. 001_stream_rep);
-    # empty falls back to running every t/*.pl in the suite (make path).
+    # empty runs every t/*.pl in the suite.
     --tap-file) tap_file="$2"; shift 2 ;;
     # host-capability TAP test (e.g. a controlling-terminal pty); the harness
     # TAP-skips it (see below) so the hermetic suite stays green.
@@ -343,7 +343,7 @@ else
   [ "$kind" = "isolation" ] && need="specs"
   [ "$kind" = "tap" ] && need="t"
   if [ -n "$srcdir_subtree" ]; then
-    # meson: the introspect names the exact source subtree (src/test/modules/brin,
+    # The introspect names the exact source subtree (src/test/modules/brin,
     # src/test/recovery, src/bin/pg_dump, contrib/amcheck, ...), so resolve the
     # srcdir directly instead of guessing from the slug.
     srcdir="$srcroot/$srcdir_subtree"
@@ -352,7 +352,7 @@ else
       exit 1
     }
   else
-    # make path: no introspect subtree, so guess from the slug. PL languages
+    # A subtree-less suite: guess the source dir from the slug. PL languages
     # live under src/pl/ with a couple non-uniform dirs (pltcl -> src/pl/tcl,
     # plpgsql -> src/pl/plpgsql/src); pick the first candidate that actually
     # holds the inputs, not merely an existing directory.
@@ -600,8 +600,8 @@ if [ "$kind" = "tap" ]; then
     [ -x "$perl_bin" ] || perl_bin=perl
     rc=0
     found=0
-    # A per-.pl target (meson) runs just the named file; the make path (no
-    # --tap-file) runs every t/*.pl. `set --` lets us iterate a quoted list for
+    # A per-.pl target runs just the named file; without --tap-file, every
+    # t/*.pl runs. `set --` lets us iterate a quoted list for
     # both shapes (the args were already consumed by the parse loop above).
     if [ -n "$tap_file" ]; then
         set -- "$srcdir/t/$tap_file.pl"
