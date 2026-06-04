@@ -60,8 +60,9 @@ and runs every test.
 
 ## 🐘 Option sets
 
-Each Postgres release builds in four option sets, from `barebones` to `full`.
-Each set is a combination of compile-time options for a different use.
+Monogres builds Postgres 15.0 and every 16, 17 and 18 release through 16.11,
+17.7 and 18.1. Each release builds in four option sets, from `barebones` to
+`full`. Each set is a combination of compile-time options for a different use.
 
 <details>
 <summary>What each option set enables</summary>
@@ -94,6 +95,10 @@ Each set is a combination of compile-time options for a different use.
 | `zstd`          |             |           | X         | X      |
 
 </details>
+
+Postgres 15 predates the Meson build, so 15.0 builds with autoconf and make.
+There, `full` is `regular` plus `bonjour` and `selinux`. Autoconf has no
+counterpart to the Meson `auto_features` setting that turns on the rest.
 
 ## 🔒 Reproducible by design
 
