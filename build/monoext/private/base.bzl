@@ -1,9 +1,9 @@
 """
 Public API for the base hub repo layer.
 
-The base layer is the foundation flavor (currently PostgreSQL); future flavors
-(e.g. PG-derived databases) plug in by providing their own `repo.json` and
-sharing the same hub generation pipeline.
+The base layer builds one flavor: PostgreSQL or a PG-derived database
+(IvorySQL). Each flavor provides its own `repo.json` and shares the same hub
+generation pipeline.
 
 This module runs in module extension context. It calls `Label()` and
 `download_archives()` to create `@{name}_src`, registers per-version introspect

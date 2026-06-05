@@ -25,10 +25,9 @@ Internal repo names (created by `create_*` helpers, not exposed):
 
 - `@{hub}_src`             : base source index (lazy per-version downloads)
 - `@{hub}_src-{v}`         : per-version base source repo
-- `@{hub}_introspect--{v}`       : per-version PG introspect (Layer 2: features
-  + meson options; introspect is currently PG-specific)
-- `@{hub}_introspect_paths--{v}` : per-version PG introspect (Layer 1: paths
-  only)
+- `@{hub}_introspect--{v}`       : per-version introspect (Layer 2: features +
+  meson options)
+- `@{hub}_introspect_paths--{v}` : per-version introspect (Layer 1: paths only)
 - `@{hub}_src--{ext}`            : per-extension source (off ext hub)
 - `@{hub}_deb`             : internal deb_translate_lock (off pkgs hub)
 

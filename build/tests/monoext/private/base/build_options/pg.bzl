@@ -220,7 +220,7 @@ def _build_system_test_impl(ctx):
 
 build_system_test = unittest.make(_build_system_test_impl)
 
-TEST_SUITE_NAME = "build_options"
+TEST_SUITE_NAME = "pg"
 
 TEST_SUITE_TESTS = dict(
     barebones_set = barebones_set_test,
