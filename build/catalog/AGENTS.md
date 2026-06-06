@@ -8,13 +8,14 @@ schema.
 <!-- markdownlint-disable MD013 -->
 | Generated | Input | Regenerate with |
 | --- | --- | --- |
-| `locks/pg_pkgs.lock` | `deps`, the apt snapshot | `bazel run @pg_pkgs//deb/lock:update` |
-| `postgres/introspect/*.json` | the build | `bazel run //tools:gen_pg_introspect_jsons` (slow) |
+| `locks/<hub>_pkgs.lock` | `deps`, the apt snapshot | `bazel run @<hub>_pkgs//deb/lock:update` |
+| `<flavor>/introspect/*.json` | the build | `bazel run //tools:gen_<hub>_introspect_jsons` (slow) |
 | `extensions/contrib/` | the `full` introspects | `bazel run //catalog/extensions:update_contrib` |
 | `extensions/index.json` | every `repo.json` | `bazel run //catalog/extensions:update_index` |
 <!-- markdownlint-restore -->
 
 - Run `bazel` from `build/`, in the dev container. Regenerate in table order.
+  `<hub>` is the flavor's hub name in `build/MODULE.bazel`.
 - The introspect generators build every version and option set.
 - Introspect JSONs are sanitized (`<BAZEL-BUILD>`, `<PG_VERSION>`, ...). Keep
   them whole: their consumers resolve the placeholders.

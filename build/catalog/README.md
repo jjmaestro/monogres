@@ -24,7 +24,7 @@ flavor has its own directory with the same layout.
 | `extensions/<name>/patches/` | Source patches |
 | `extensions/contrib/` | Generated: contrib extensions |
 | `extensions/index.json` | Generated: every extension |
-| `locks/pg_pkgs.lock` | Generated: Debian packages for `@pg` |
+| `locks/<hub>_pkgs.lock` | Generated: Debian packages for one hub |
 
 ## `repo.json`
 
@@ -73,10 +73,11 @@ Both keep upstream's text. Add and remove them with the version.
 
 Regenerate them from `build/`, in the dev container, in this order:
 
-1. `locks/pg_pkgs.lock`, after a `deps` change or a new apt snapshot:
-   `bazel run @pg_pkgs//deb/lock:update`.
-2. `postgres/introspect/*.json`, after a change to the versions, patches or
-   build: `bazel run //tools:gen_pg_introspect_jsons`.
+1. `locks/<hub>_pkgs.lock`, after a `deps` change or a new apt snapshot:
+   `bazel run @<hub>_pkgs//deb/lock:update`.
+2. `<flavor>/introspect/*.json`, after a change to the flavor's versions,
+   patches or build: `bazel run //tools:gen_<hub>_introspect_jsons`, where
+   `<hub>` is the flavor's hub name in `build/MODULE.bazel`.
 3. `extensions/contrib/`, after the introspects change:
    `bazel run //catalog/extensions:update_contrib`.
 4. `extensions/index.json`, after an extension is added or removed:
