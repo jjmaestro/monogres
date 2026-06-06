@@ -25,6 +25,26 @@
   },
   "metadata": {
     "flavor": "ivorysql",
+    "introspect": {
+      "5.0": {
+        "barebones": "//catalog/ivorysql/introspect:ivorysql~5.0~barebones.json",
+        "full": "//catalog/ivorysql/introspect:ivorysql~5.0~full.json",
+        "minimal": "//catalog/ivorysql/introspect:ivorysql~5.0~minimal.json",
+        "regular": "//catalog/ivorysql/introspect:ivorysql~5.0~regular.json"
+      },
+      "4.0": {
+        "barebones": "//catalog/ivorysql/introspect:ivorysql~4.0~barebones.json",
+        "full": "//catalog/ivorysql/introspect:ivorysql~4.0~full.json",
+        "minimal": "//catalog/ivorysql/introspect:ivorysql~4.0~minimal.json",
+        "regular": "//catalog/ivorysql/introspect:ivorysql~4.0~regular.json"
+      },
+      "3.0": {
+        "barebones": "//catalog/ivorysql/introspect:ivorysql~3.0~barebones.json",
+        "full": "//catalog/ivorysql/introspect:ivorysql~3.0~full.json",
+        "minimal": "//catalog/ivorysql/introspect:ivorysql~3.0~minimal.json",
+        "regular": "//catalog/ivorysql/introspect:ivorysql~3.0~regular.json"
+      }
+    },
     "build_options": {
       "injection_points": {
         "compatible": ">=4.0"
