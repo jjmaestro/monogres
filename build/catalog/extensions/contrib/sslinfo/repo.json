@@ -4,25 +4,25 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/sslinfo.so",
-          "share/extension/sslinfo--1.0--1.1.sql",
-          "share/extension/sslinfo--1.1--1.2.sql",
-          "share/extension/sslinfo--1.2.sql",
-          "share/extension/sslinfo.control"
+          "lib/postgresql/sslinfo.so",
+          "share/postgresql/extension/sslinfo--1.0--1.1.sql",
+          "share/postgresql/extension/sslinfo--1.1--1.2.sql",
+          "share/postgresql/extension/sslinfo--1.2.sql",
+          "share/postgresql/extension/sslinfo.control"
         ],
         "4.0": [
-          "lib/sslinfo.so",
-          "share/extension/sslinfo--1.0--1.1.sql",
-          "share/extension/sslinfo--1.1--1.2.sql",
-          "share/extension/sslinfo--1.2.sql",
-          "share/extension/sslinfo.control"
+          "lib/postgresql/sslinfo.so",
+          "share/postgresql/extension/sslinfo--1.0--1.1.sql",
+          "share/postgresql/extension/sslinfo--1.1--1.2.sql",
+          "share/postgresql/extension/sslinfo--1.2.sql",
+          "share/postgresql/extension/sslinfo.control"
         ],
         "5.0": [
-          "lib/sslinfo.so",
-          "share/extension/sslinfo--1.0--1.1.sql",
-          "share/extension/sslinfo--1.1--1.2.sql",
-          "share/extension/sslinfo--1.2.sql",
-          "share/extension/sslinfo.control"
+          "lib/postgresql/sslinfo.so",
+          "share/postgresql/extension/sslinfo--1.0--1.1.sql",
+          "share/postgresql/extension/sslinfo--1.1--1.2.sql",
+          "share/postgresql/extension/sslinfo--1.2.sql",
+          "share/postgresql/extension/sslinfo.control"
         ]
       },
       "postgres": {

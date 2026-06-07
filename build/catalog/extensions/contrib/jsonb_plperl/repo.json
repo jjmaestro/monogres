@@ -4,25 +4,25 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/jsonb_plperl.so",
-          "share/extension/jsonb_plperl--1.0.sql",
-          "share/extension/jsonb_plperl.control",
-          "share/extension/jsonb_plperlu--1.0.sql",
-          "share/extension/jsonb_plperlu.control"
+          "lib/postgresql/jsonb_plperl.so",
+          "share/postgresql/extension/jsonb_plperl--1.0.sql",
+          "share/postgresql/extension/jsonb_plperl.control",
+          "share/postgresql/extension/jsonb_plperlu--1.0.sql",
+          "share/postgresql/extension/jsonb_plperlu.control"
         ],
         "4.0": [
-          "lib/jsonb_plperl.so",
-          "share/extension/jsonb_plperl--1.0.sql",
-          "share/extension/jsonb_plperl.control",
-          "share/extension/jsonb_plperlu--1.0.sql",
-          "share/extension/jsonb_plperlu.control"
+          "lib/postgresql/jsonb_plperl.so",
+          "share/postgresql/extension/jsonb_plperl--1.0.sql",
+          "share/postgresql/extension/jsonb_plperl.control",
+          "share/postgresql/extension/jsonb_plperlu--1.0.sql",
+          "share/postgresql/extension/jsonb_plperlu.control"
         ],
         "5.0": [
-          "lib/jsonb_plperl.so",
-          "share/extension/jsonb_plperl--1.0.sql",
-          "share/extension/jsonb_plperl.control",
-          "share/extension/jsonb_plperlu--1.0.sql",
-          "share/extension/jsonb_plperlu.control"
+          "lib/postgresql/jsonb_plperl.so",
+          "share/postgresql/extension/jsonb_plperl--1.0.sql",
+          "share/postgresql/extension/jsonb_plperl.control",
+          "share/postgresql/extension/jsonb_plperlu--1.0.sql",
+          "share/postgresql/extension/jsonb_plperlu.control"
         ]
       },
       "postgres": {
@@ -183,6 +183,12 @@
       }
     },
     "requires": {
+      "ivorysql": {
+        "*": [
+          "plperl",
+          "plperlu"
+        ]
+      },
       "postgres": {
         "*": [
           "plperl",

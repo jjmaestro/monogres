@@ -4,13 +4,13 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/auth_delay.so"
+          "lib/postgresql/auth_delay.so"
         ],
         "4.0": [
-          "lib/auth_delay.so"
+          "lib/postgresql/auth_delay.so"
         ],
         "5.0": [
-          "lib/auth_delay.so"
+          "lib/postgresql/auth_delay.so"
         ]
       },
       "postgres": {

@@ -4,19 +4,19 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/hstore_plpython3.so",
-          "share/extension/hstore_plpython3u--1.0.sql",
-          "share/extension/hstore_plpython3u.control"
+          "lib/postgresql/hstore_plpython3.so",
+          "share/postgresql/extension/hstore_plpython3u--1.0.sql",
+          "share/postgresql/extension/hstore_plpython3u.control"
         ],
         "4.0": [
-          "lib/hstore_plpython3.so",
-          "share/extension/hstore_plpython3u--1.0.sql",
-          "share/extension/hstore_plpython3u.control"
+          "lib/postgresql/hstore_plpython3.so",
+          "share/postgresql/extension/hstore_plpython3u--1.0.sql",
+          "share/postgresql/extension/hstore_plpython3u.control"
         ],
         "5.0": [
-          "lib/hstore_plpython3.so",
-          "share/extension/hstore_plpython3u--1.0.sql",
-          "share/extension/hstore_plpython3u.control"
+          "lib/postgresql/hstore_plpython3.so",
+          "share/postgresql/extension/hstore_plpython3u--1.0.sql",
+          "share/postgresql/extension/hstore_plpython3u.control"
         ]
       },
       "postgres": {
@@ -139,6 +139,12 @@
       }
     },
     "requires": {
+      "ivorysql": {
+        "*": [
+          "hstore",
+          "plpython3u"
+        ]
+      },
       "postgres": {
         "*": [
           "hstore",

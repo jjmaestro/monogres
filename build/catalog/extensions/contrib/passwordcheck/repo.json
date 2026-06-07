@@ -4,13 +4,13 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/passwordcheck.so"
+          "lib/postgresql/passwordcheck.so"
         ],
         "4.0": [
-          "lib/passwordcheck.so"
+          "lib/postgresql/passwordcheck.so"
         ],
         "5.0": [
-          "lib/passwordcheck.so"
+          "lib/postgresql/passwordcheck.so"
         ]
       },
       "postgres": {

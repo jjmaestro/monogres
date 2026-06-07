@@ -4,19 +4,19 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/jsonb_plpython3.so",
-          "share/extension/jsonb_plpython3u--1.0.sql",
-          "share/extension/jsonb_plpython3u.control"
+          "lib/postgresql/jsonb_plpython3.so",
+          "share/postgresql/extension/jsonb_plpython3u--1.0.sql",
+          "share/postgresql/extension/jsonb_plpython3u.control"
         ],
         "4.0": [
-          "lib/jsonb_plpython3.so",
-          "share/extension/jsonb_plpython3u--1.0.sql",
-          "share/extension/jsonb_plpython3u.control"
+          "lib/postgresql/jsonb_plpython3.so",
+          "share/postgresql/extension/jsonb_plpython3u--1.0.sql",
+          "share/postgresql/extension/jsonb_plpython3u.control"
         ],
         "5.0": [
-          "lib/jsonb_plpython3.so",
-          "share/extension/jsonb_plpython3u--1.0.sql",
-          "share/extension/jsonb_plpython3u.control"
+          "lib/postgresql/jsonb_plpython3.so",
+          "share/postgresql/extension/jsonb_plpython3u--1.0.sql",
+          "share/postgresql/extension/jsonb_plpython3u.control"
         ]
       },
       "postgres": {
@@ -139,6 +139,11 @@
       }
     },
     "requires": {
+      "ivorysql": {
+        "*": [
+          "plpython3u"
+        ]
+      },
       "postgres": {
         "*": [
           "plpython3u"

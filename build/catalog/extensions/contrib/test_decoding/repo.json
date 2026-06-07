@@ -4,13 +4,13 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/test_decoding.so"
+          "lib/postgresql/test_decoding.so"
         ],
         "4.0": [
-          "lib/test_decoding.so"
+          "lib/postgresql/test_decoding.so"
         ],
         "5.0": [
-          "lib/test_decoding.so"
+          "lib/postgresql/test_decoding.so"
         ]
       },
       "postgres": {

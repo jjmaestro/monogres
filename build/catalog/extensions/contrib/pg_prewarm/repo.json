@@ -4,25 +4,25 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/pg_prewarm.so",
-          "share/extension/pg_prewarm--1.0--1.1.sql",
-          "share/extension/pg_prewarm--1.1--1.2.sql",
-          "share/extension/pg_prewarm--1.1.sql",
-          "share/extension/pg_prewarm.control"
+          "lib/postgresql/pg_prewarm.so",
+          "share/postgresql/extension/pg_prewarm--1.0--1.1.sql",
+          "share/postgresql/extension/pg_prewarm--1.1--1.2.sql",
+          "share/postgresql/extension/pg_prewarm--1.1.sql",
+          "share/postgresql/extension/pg_prewarm.control"
         ],
         "4.0": [
-          "lib/pg_prewarm.so",
-          "share/extension/pg_prewarm--1.0--1.1.sql",
-          "share/extension/pg_prewarm--1.1--1.2.sql",
-          "share/extension/pg_prewarm--1.1.sql",
-          "share/extension/pg_prewarm.control"
+          "lib/postgresql/pg_prewarm.so",
+          "share/postgresql/extension/pg_prewarm--1.0--1.1.sql",
+          "share/postgresql/extension/pg_prewarm--1.1--1.2.sql",
+          "share/postgresql/extension/pg_prewarm--1.1.sql",
+          "share/postgresql/extension/pg_prewarm.control"
         ],
         "5.0": [
-          "lib/pg_prewarm.so",
-          "share/extension/pg_prewarm--1.0--1.1.sql",
-          "share/extension/pg_prewarm--1.1--1.2.sql",
-          "share/extension/pg_prewarm--1.1.sql",
-          "share/extension/pg_prewarm.control"
+          "lib/postgresql/pg_prewarm.so",
+          "share/postgresql/extension/pg_prewarm--1.0--1.1.sql",
+          "share/postgresql/extension/pg_prewarm--1.1--1.2.sql",
+          "share/postgresql/extension/pg_prewarm--1.1.sql",
+          "share/postgresql/extension/pg_prewarm.control"
         ]
       },
       "postgres": {

@@ -4,13 +4,13 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/basebackup_to_shell.so"
+          "lib/postgresql/basebackup_to_shell.so"
         ],
         "4.0": [
-          "lib/basebackup_to_shell.so"
+          "lib/postgresql/basebackup_to_shell.so"
         ],
         "5.0": [
-          "lib/basebackup_to_shell.so"
+          "lib/postgresql/basebackup_to_shell.so"
         ]
       },
       "postgres": {

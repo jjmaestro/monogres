@@ -4,19 +4,19 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/tsm_system_time.so",
-          "share/extension/tsm_system_time--1.0.sql",
-          "share/extension/tsm_system_time.control"
+          "lib/postgresql/tsm_system_time.so",
+          "share/postgresql/extension/tsm_system_time--1.0.sql",
+          "share/postgresql/extension/tsm_system_time.control"
         ],
         "4.0": [
-          "lib/tsm_system_time.so",
-          "share/extension/tsm_system_time--1.0.sql",
-          "share/extension/tsm_system_time.control"
+          "lib/postgresql/tsm_system_time.so",
+          "share/postgresql/extension/tsm_system_time--1.0.sql",
+          "share/postgresql/extension/tsm_system_time.control"
         ],
         "5.0": [
-          "lib/tsm_system_time.so",
-          "share/extension/tsm_system_time--1.0.sql",
-          "share/extension/tsm_system_time.control"
+          "lib/postgresql/tsm_system_time.so",
+          "share/postgresql/extension/tsm_system_time--1.0.sql",
+          "share/postgresql/extension/tsm_system_time.control"
         ]
       },
       "postgres": {

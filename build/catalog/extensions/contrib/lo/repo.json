@@ -4,23 +4,23 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/lo.so",
-          "share/extension/lo--1.0--1.1.sql",
-          "share/extension/lo--1.1.sql",
-          "share/extension/lo.control"
+          "lib/postgresql/lo.so",
+          "share/postgresql/extension/lo--1.0--1.1.sql",
+          "share/postgresql/extension/lo--1.1.sql",
+          "share/postgresql/extension/lo.control"
         ],
         "4.0": [
-          "lib/lo.so",
-          "share/extension/lo--1.0--1.1.sql",
-          "share/extension/lo--1.1.sql",
-          "share/extension/lo.control"
+          "lib/postgresql/lo.so",
+          "share/postgresql/extension/lo--1.0--1.1.sql",
+          "share/postgresql/extension/lo--1.1.sql",
+          "share/postgresql/extension/lo.control"
         ],
         "5.0": [
-          "lib/lo.so",
-          "share/extension/lo--1.0--1.1.sql",
-          "share/extension/lo--1.1--1.2.sql",
-          "share/extension/lo--1.1.sql",
-          "share/extension/lo.control"
+          "lib/postgresql/lo.so",
+          "share/postgresql/extension/lo--1.0--1.1.sql",
+          "share/postgresql/extension/lo--1.1--1.2.sql",
+          "share/postgresql/extension/lo--1.1.sql",
+          "share/postgresql/extension/lo.control"
         ]
       },
       "postgres": {

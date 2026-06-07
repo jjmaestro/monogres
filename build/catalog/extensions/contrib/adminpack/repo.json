@@ -4,12 +4,12 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/adminpack.so",
-          "share/extension/adminpack--1.0--1.1.sql",
-          "share/extension/adminpack--1.0.sql",
-          "share/extension/adminpack--1.1--2.0.sql",
-          "share/extension/adminpack--2.0--2.1.sql",
-          "share/extension/adminpack.control"
+          "lib/postgresql/adminpack.so",
+          "share/postgresql/extension/adminpack--1.0--1.1.sql",
+          "share/postgresql/extension/adminpack--1.0.sql",
+          "share/postgresql/extension/adminpack--1.1--2.0.sql",
+          "share/postgresql/extension/adminpack--2.0--2.1.sql",
+          "share/postgresql/extension/adminpack.control"
         ]
       },
       "postgres": {

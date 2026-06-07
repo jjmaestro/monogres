@@ -4,23 +4,23 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/earthdistance.so",
-          "share/extension/earthdistance--1.0--1.1.sql",
-          "share/extension/earthdistance--1.1.sql",
-          "share/extension/earthdistance.control"
+          "lib/postgresql/earthdistance.so",
+          "share/postgresql/extension/earthdistance--1.0--1.1.sql",
+          "share/postgresql/extension/earthdistance--1.1.sql",
+          "share/postgresql/extension/earthdistance.control"
         ],
         "4.0": [
-          "lib/earthdistance.so",
-          "share/extension/earthdistance--1.0--1.1.sql",
-          "share/extension/earthdistance--1.1.sql",
-          "share/extension/earthdistance.control"
+          "lib/postgresql/earthdistance.so",
+          "share/postgresql/extension/earthdistance--1.0--1.1.sql",
+          "share/postgresql/extension/earthdistance--1.1.sql",
+          "share/postgresql/extension/earthdistance.control"
         ],
         "5.0": [
-          "lib/earthdistance.so",
-          "share/extension/earthdistance--1.0--1.1.sql",
-          "share/extension/earthdistance--1.1--1.2.sql",
-          "share/extension/earthdistance--1.1.sql",
-          "share/extension/earthdistance.control"
+          "lib/postgresql/earthdistance.so",
+          "share/postgresql/extension/earthdistance--1.0--1.1.sql",
+          "share/postgresql/extension/earthdistance--1.1--1.2.sql",
+          "share/postgresql/extension/earthdistance--1.1.sql",
+          "share/postgresql/extension/earthdistance.control"
         ]
       },
       "postgres": {
@@ -179,6 +179,11 @@
       }
     },
     "requires": {
+      "ivorysql": {
+        "*": [
+          "cube"
+        ]
+      },
       "postgres": {
         "*": [
           "cube"

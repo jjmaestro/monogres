@@ -4,9 +4,9 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/old_snapshot.so",
-          "share/extension/old_snapshot--1.0.sql",
-          "share/extension/old_snapshot.control"
+          "lib/postgresql/old_snapshot.so",
+          "share/postgresql/extension/old_snapshot--1.0.sql",
+          "share/postgresql/extension/old_snapshot.control"
         ]
       },
       "postgres": {

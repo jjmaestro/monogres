@@ -4,13 +4,13 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/auto_explain.so"
+          "lib/postgresql/auto_explain.so"
         ],
         "4.0": [
-          "lib/auto_explain.so"
+          "lib/postgresql/auto_explain.so"
         ],
         "5.0": [
-          "lib/auto_explain.so"
+          "lib/postgresql/auto_explain.so"
         ]
       },
       "postgres": {

@@ -4,13 +4,13 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/basic_archive.so"
+          "lib/postgresql/basic_archive.so"
         ],
         "4.0": [
-          "lib/basic_archive.so"
+          "lib/postgresql/basic_archive.so"
         ],
         "5.0": [
-          "lib/basic_archive.so"
+          "lib/postgresql/basic_archive.so"
         ]
       },
       "postgres": {

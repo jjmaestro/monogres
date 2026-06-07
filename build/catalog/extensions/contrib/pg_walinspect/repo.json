@@ -4,22 +4,22 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/pg_walinspect.so",
-          "share/extension/pg_walinspect--1.0--1.1.sql",
-          "share/extension/pg_walinspect--1.0.sql",
-          "share/extension/pg_walinspect.control"
+          "lib/postgresql/pg_walinspect.so",
+          "share/postgresql/extension/pg_walinspect--1.0--1.1.sql",
+          "share/postgresql/extension/pg_walinspect--1.0.sql",
+          "share/postgresql/extension/pg_walinspect.control"
         ],
         "4.0": [
-          "lib/pg_walinspect.so",
-          "share/extension/pg_walinspect--1.0--1.1.sql",
-          "share/extension/pg_walinspect--1.0.sql",
-          "share/extension/pg_walinspect.control"
+          "lib/postgresql/pg_walinspect.so",
+          "share/postgresql/extension/pg_walinspect--1.0--1.1.sql",
+          "share/postgresql/extension/pg_walinspect--1.0.sql",
+          "share/postgresql/extension/pg_walinspect.control"
         ],
         "5.0": [
-          "lib/pg_walinspect.so",
-          "share/extension/pg_walinspect--1.0--1.1.sql",
-          "share/extension/pg_walinspect--1.0.sql",
-          "share/extension/pg_walinspect.control"
+          "lib/postgresql/pg_walinspect.so",
+          "share/postgresql/extension/pg_walinspect--1.0--1.1.sql",
+          "share/postgresql/extension/pg_walinspect--1.0.sql",
+          "share/postgresql/extension/pg_walinspect.control"
         ]
       },
       "postgres": {

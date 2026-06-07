@@ -4,25 +4,25 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/fuzzystrmatch.so",
-          "share/extension/fuzzystrmatch--1.0--1.1.sql",
-          "share/extension/fuzzystrmatch--1.1--1.2.sql",
-          "share/extension/fuzzystrmatch--1.1.sql",
-          "share/extension/fuzzystrmatch.control"
+          "lib/postgresql/fuzzystrmatch.so",
+          "share/postgresql/extension/fuzzystrmatch--1.0--1.1.sql",
+          "share/postgresql/extension/fuzzystrmatch--1.1--1.2.sql",
+          "share/postgresql/extension/fuzzystrmatch--1.1.sql",
+          "share/postgresql/extension/fuzzystrmatch.control"
         ],
         "4.0": [
-          "lib/fuzzystrmatch.so",
-          "share/extension/fuzzystrmatch--1.0--1.1.sql",
-          "share/extension/fuzzystrmatch--1.1--1.2.sql",
-          "share/extension/fuzzystrmatch--1.1.sql",
-          "share/extension/fuzzystrmatch.control"
+          "lib/postgresql/fuzzystrmatch.so",
+          "share/postgresql/extension/fuzzystrmatch--1.0--1.1.sql",
+          "share/postgresql/extension/fuzzystrmatch--1.1--1.2.sql",
+          "share/postgresql/extension/fuzzystrmatch--1.1.sql",
+          "share/postgresql/extension/fuzzystrmatch.control"
         ],
         "5.0": [
-          "lib/fuzzystrmatch.so",
-          "share/extension/fuzzystrmatch--1.0--1.1.sql",
-          "share/extension/fuzzystrmatch--1.1--1.2.sql",
-          "share/extension/fuzzystrmatch--1.1.sql",
-          "share/extension/fuzzystrmatch.control"
+          "lib/postgresql/fuzzystrmatch.so",
+          "share/postgresql/extension/fuzzystrmatch--1.0--1.1.sql",
+          "share/postgresql/extension/fuzzystrmatch--1.1--1.2.sql",
+          "share/postgresql/extension/fuzzystrmatch--1.1.sql",
+          "share/postgresql/extension/fuzzystrmatch.control"
         ]
       },
       "postgres": {

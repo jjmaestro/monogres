@@ -4,19 +4,19 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/tsm_system_rows.so",
-          "share/extension/tsm_system_rows--1.0.sql",
-          "share/extension/tsm_system_rows.control"
+          "lib/postgresql/tsm_system_rows.so",
+          "share/postgresql/extension/tsm_system_rows--1.0.sql",
+          "share/postgresql/extension/tsm_system_rows.control"
         ],
         "4.0": [
-          "lib/tsm_system_rows.so",
-          "share/extension/tsm_system_rows--1.0.sql",
-          "share/extension/tsm_system_rows.control"
+          "lib/postgresql/tsm_system_rows.so",
+          "share/postgresql/extension/tsm_system_rows--1.0.sql",
+          "share/postgresql/extension/tsm_system_rows.control"
         ],
         "5.0": [
-          "lib/tsm_system_rows.so",
-          "share/extension/tsm_system_rows--1.0.sql",
-          "share/extension/tsm_system_rows.control"
+          "lib/postgresql/tsm_system_rows.so",
+          "share/postgresql/extension/tsm_system_rows--1.0.sql",
+          "share/postgresql/extension/tsm_system_rows.control"
         ]
       },
       "postgres": {

@@ -4,23 +4,23 @@
     "files": {
       "ivorysql": {
         "3.0": [
-          "lib/pgxml.so",
-          "share/extension/xml2--1.0--1.1.sql",
-          "share/extension/xml2--1.1.sql",
-          "share/extension/xml2.control"
+          "lib/postgresql/pgxml.so",
+          "share/postgresql/extension/xml2--1.0--1.1.sql",
+          "share/postgresql/extension/xml2--1.1.sql",
+          "share/postgresql/extension/xml2.control"
         ],
         "4.0": [
-          "lib/pgxml.so",
-          "share/extension/xml2--1.0--1.1.sql",
-          "share/extension/xml2--1.1.sql",
-          "share/extension/xml2.control"
+          "lib/postgresql/pgxml.so",
+          "share/postgresql/extension/xml2--1.0--1.1.sql",
+          "share/postgresql/extension/xml2--1.1.sql",
+          "share/postgresql/extension/xml2.control"
         ],
         "5.0": [
-          "lib/pgxml.so",
-          "share/extension/xml2--1.0--1.1.sql",
-          "share/extension/xml2--1.1--1.2.sql",
-          "share/extension/xml2--1.1.sql",
-          "share/extension/xml2.control"
+          "lib/postgresql/pgxml.so",
+          "share/postgresql/extension/xml2--1.0--1.1.sql",
+          "share/postgresql/extension/xml2--1.1--1.2.sql",
+          "share/postgresql/extension/xml2--1.1.sql",
+          "share/postgresql/extension/xml2.control"
         ]
       },
       "postgres": {
