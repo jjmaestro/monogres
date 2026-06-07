@@ -41,3 +41,5 @@ Oracle-mode suites: `ivorysql_ora`, `ora_btree_gin`, `ora_btree_gist` and
 
 [ORACLE_TESTING.md](ORACLE_TESTING.md) explains why the Oracle-mode suites
 don't run.
+[MODULES_TESTING.md](MODULES_TESTING.md) explains why the `src/test/modules`
+suites don't run.

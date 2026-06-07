@@ -68,7 +68,7 @@
       },
       "brin": {
         "exclude": true,
-        "note": "The ivory test variant stages src/test/modules artifacts to bare lib/ and share/extension/, not to ivory's lib/postgresql and share/postgresql/extension, so CREATE EXTENSION can't find them. The lane excludes every test/modules suite."
+        "note": "The ivory test variant stages src/test/modules artifacts to bare lib/ and share/extension/, not to ivory's lib/postgresql and share/postgresql/extension, so CREATE EXTENSION can't find them. The lane excludes every test/modules suite. See build/catalog/ivorysql/MODULES_TESTING.md."
       },
       "commit_ts": {
         "exclude": true
