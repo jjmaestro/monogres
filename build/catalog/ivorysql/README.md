@@ -38,3 +38,6 @@ bazel test @ivory//5.0/full/tests/...
 Oracle-mode suites: `ivorysql_ora`, `ora_btree_gin`, `ora_btree_gist` and
 `plisql`. Contrib suites run in
 `@ivory_ext//contrib/<name>/<version>/tests`.
+
+[ORACLE_TESTING.md](ORACLE_TESTING.md) explains why the Oracle-mode suites
+don't run.

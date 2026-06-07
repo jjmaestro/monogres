@@ -54,7 +54,7 @@
       },
       "ivorysql_ora": {
         "exclude": true,
-        "note": "Oracle-mode contrib suite: it needs an initdb -m oracle cluster and the oracle parser (oracle listener port), so the PG-mode lane doesn't run it."
+        "note": "Oracle-mode contrib suite: it needs an initdb -m oracle cluster and the oracle parser (oracle listener port), so the PG-mode lane doesn't run it. See build/catalog/ivorysql/ORACLE_TESTING.md."
       },
       "ora_btree_gin": {
         "exclude": true
@@ -64,7 +64,7 @@
       },
       "plisql": {
         "exclude": true,
-        "note": "PL/iSQL is IvorySQL's oracle PL. Its tests need an oracle-mode cluster: initdb -m oracle creates the plisql language, and the suite uses oracle PL/SQL syntax."
+        "note": "PL/iSQL is IvorySQL's oracle PL. Its tests need an oracle-mode cluster: initdb -m oracle creates the plisql language, and the suite uses oracle PL/SQL syntax. See build/catalog/ivorysql/ORACLE_TESTING.md."
       },
       "brin": {
         "exclude": true,
