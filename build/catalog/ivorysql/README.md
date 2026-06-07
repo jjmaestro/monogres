@@ -24,3 +24,17 @@ build.
 Regenerate its introspects with
 `bazel run //tools:gen_ivory_introspect_jsons`. The
 [catalog README](../README.md) covers the rest.
+
+## Tests
+
+The test lane runs the test-enabled build's PostgreSQL-mode suites: core
+regress, isolation, TAP and the PLs.
+
+```sh
+bazel test @ivory//5.0/full/tests/...
+```
+
+`metadata.test_overrides` excludes the `src/test/modules` suites and the
+Oracle-mode suites: `ivorysql_ora`, `ora_btree_gin`, `ora_btree_gist` and
+`plisql`. Contrib suites run in
+`@ivory_ext//contrib/<name>/<version>/tests`.
