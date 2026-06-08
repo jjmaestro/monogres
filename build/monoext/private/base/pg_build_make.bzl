@@ -5,10 +5,10 @@ This module defines the `pg_build_make` macro, which drives `./configure && make
 && make install` against a PG source tree. It is a hand-rolled genrule rather
 than a `rules_foreign_cc.configure_make` wrapper because the make-based PG
 builds (PG <= 15.x via the version-keyed dispatch in
-`flavors.bzl::FLAVORS["postgres"].build_system`) need a multi-step build
-(writable source copy, post-configure `Makefile.global` edits, post-install
-verification) and `configure_make` provides only `postfix_script` (after make),
-not the pre-/mid-build hooks this path needs.
+`flavors.bzl::FLAVORS["postgres"].build_system`, and openhalo) need a multi-step
+build (writable source copy, post-configure `Makefile.global` edits,
+post-install verification) and `configure_make` provides only `postfix_script`
+(after make), not the pre-/mid-build hooks this path needs.
 
 The macro mirrors the structure of `pg_build` (Meson): it consumes the same
 per-PG `sysroot_tar` / `exec_sysroot_tar` pair, extracts them at action time via

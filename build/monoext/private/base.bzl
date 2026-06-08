@@ -1,8 +1,8 @@
 """
 Public API for the base hub repo layer.
 
-The base layer builds one flavor: PostgreSQL or a PG-derived database
-(IvorySQL). Each flavor provides its own `repo.json` and shares the same hub
+The base layer builds one flavor: PostgreSQL or a PG-derived database (IvorySQL,
+OpenHalo). Each flavor provides its own `repo.json` and shares the same hub
 generation pipeline.
 
 This module runs in module extension context. It calls `Label()` and

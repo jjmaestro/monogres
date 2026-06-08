@@ -6,8 +6,8 @@ The flavor framework computes options as a dict of Meson option names + values
 (e.g. `{"ssl": "openssl", "uuid": "ossp", "nls": "enabled", ...}`). PG flavors
 that use Meson (`postgres` on PG >= 16, `ivorysql`) consume that dict directly
 via `rules_foreign_cc.meson`. PG flavors / versions that use autoconf+make
-(`postgres` on PG < 16) consume `./configure --with-X` / `--enable-X` flags
-instead.
+(`postgres` on PG < 16, `openhalo`) consume `./configure` flags (`--with-X`,
+`--enable-X`) instead.
 
 The two vocabularies do not map 1:1:
 
