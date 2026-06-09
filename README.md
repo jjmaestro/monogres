@@ -21,6 +21,7 @@ reproduce a build. Other Bazel modules depend on it for those builds.
 |----------------------------------------|-------------------|
 | Postgres releases, in four option sets | [Option sets]     |
 | IvorySQL: Oracle compatibility         | [IvorySQL]        |
+| OpenHalo: MySQL compatibility          | [OpenHalo]        |
 | Contrib and external extensions        | [Catalog README]  |
 | `monoext`, the API for other modules   | [monoext README]  |
 | Postgres's own test suites, per build  | [Testing]         |
@@ -139,6 +140,7 @@ shell, the checks and the build.
 [Issues]: ../../issues
 [IvorySQL]: build/catalog/ivorysql/README.md
 [monoext README]: build/monoext/README.md
+[OpenHalo]: build/catalog/openhalo/README.md
 [Option sets]: #-option-sets
 [PostgreSQL]: https://postgresql.org
 [pull requests]: ../../pulls
