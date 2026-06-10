@@ -39,3 +39,5 @@ Contrib suites run in `@openhalo_ext//contrib/<name>/<version>/tests`.
 
 openHalo's admin database is `halo0root`, and its server logs to CSV by
 default. A patch in `patches/` adapts upstream's Perl TAP framework to both.
+
+[OPENHALO_TESTING.md](OPENHALO_TESTING.md) covers the lane in detail.
