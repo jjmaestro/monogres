@@ -25,6 +25,17 @@
           "share/postgresql/extension/bool_plperlu.control"
         ]
       },
+      "openhalo": {
+        "1beta1": [
+          "lib/postgresql/bitcode/bool_plperl.index.bc",
+          "lib/postgresql/bitcode/bool_plperl/bool_plperl.bc",
+          "lib/postgresql/bool_plperl.so",
+          "share/postgresql/extension/bool_plperl--1.0.sql",
+          "share/postgresql/extension/bool_plperl.control",
+          "share/postgresql/extension/bool_plperlu--1.0.sql",
+          "share/postgresql/extension/bool_plperlu.control"
+        ]
+      },
       "postgres": {
         "16.0": [
           "lib/bool_plperl.so",
@@ -189,6 +200,12 @@
           "plperlu"
         ]
       },
+      "openhalo": {
+        "1beta1": [
+          "plperl",
+          "plperlu"
+        ]
+      },
       "postgres": {
         "*": [
           "plperl",
@@ -203,6 +220,9 @@
       "3.0",
       "4.0",
       "5.0"
+    ],
+    "openhalo": [
+      "1beta1"
     ],
     "postgres": [
       "16.0",
