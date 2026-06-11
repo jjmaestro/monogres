@@ -53,6 +53,8 @@ A flavor's `metadata`:
   `exclude` with the reason.
 - `test`: test suites declared by hand, per version spec, beside the ones
   the introspect lists.
+- `extra_sources`: more archives that join the source tree, such as a
+  fork's extensions. Each names its own index JSON of sources and versions.
 
 An extension's `metadata`:
 
