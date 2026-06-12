@@ -27,3 +27,8 @@ local_path_override(
     module_name = "sysroots",
     path = "../sysroots",
 )
+
+local_path_override(
+    module_name = "antlr_jar",
+    path = "../third_party/antlr",
+)
