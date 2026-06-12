@@ -4,6 +4,10 @@ A self-contained Bazel module that exposes the ANTLR4 Java tool jar
 (`antlr-<version>-complete.jar`) as `@antlr_jar//:jar`. The tool generates
 parsers from `.g4` grammars.
 
+The Babelfish make build (`monoext/private/base/pg_build_make.bzl`) uses it.
+`babelfishpg_tsql`'s CMake project embeds an ANTLR jar, and the build replaces
+it with this one, so the generated parsers match the C++ runtime's version.
+
 ## Why a module of its own
 
 The ANTLR4 C++ runtime is on the Bazel Central Registry as
