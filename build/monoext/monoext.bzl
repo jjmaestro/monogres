@@ -14,7 +14,8 @@ monoext.monogres(
 ```
 
 The `name` attribute drives all derived repo names:
-  - `@{name}`: base hub repo for one flavor (postgres, ivorysql or openhalo).
+  - `@{name}`: base hub repo for one flavor (postgres, ivorysql, openhalo or
+    babelfish).
   - `@{name}_ext`: extensions hub repo (only when `extensions` is set).
   - `@{name}_pkgs`: shared package dependency pool.
 
@@ -55,8 +56,8 @@ def create_monogres(
         name: Hub name prefix (e.g. `"pg"`). Drives all derived repo
             names: `@{name}`, `@{name}_pkgs`, `@{name}_ext`, plus internal repos
                 `@{name}_src`, `@{name}_introspect--{v}`, etc.
-        base: Label of the flavor's `repo.json` (postgres, ivorysql or
-            openhalo).
+        base: Label of the flavor's `repo.json` (postgres, ivorysql, openhalo or
+            babelfish).
         extensions: Label of the extensions catalog `index.json` (optional).
         deb_lock: Label of the deb lockfile (optional). When set, skips live
             Debian package resolution. See `//monoext/private/apt:apt_lock.bzl`.
