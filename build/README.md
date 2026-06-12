@@ -46,6 +46,7 @@ own `MODULE.bazel` and `.bazelversion`:
   `examples/` and `docs/` modules.
 - `sysroots/`: sysroot repos built from Linux distribution packages, with an
   `examples/` module.
+- `third_party/antlr/`: the ANTLR4 Java tool jar, as `@antlr_jar`.
 
 `.pre-commit-hooks/bazel-all-modules.sh` runs one Bazel command in every
 module.
