@@ -22,6 +22,7 @@ reproduce a build. Other Bazel modules depend on it for those builds.
 | Postgres releases, in four option sets | [Option sets]     |
 | IvorySQL: Oracle compatibility         | [IvorySQL]        |
 | OpenHalo: MySQL compatibility          | [OpenHalo]        |
+| Babelfish: SQL Server compatibility    | [Babelfish]       |
 | Contrib and external extensions        | [Catalog README]  |
 | `monoext`, the API for other modules   | [monoext README]  |
 | Postgres's own test suites, per build  | [Testing]         |
@@ -131,6 +132,7 @@ which lets Postgres vendors and contributors extend and adapt it.
 shell, the checks and the build.
 
 [Apache 2 License]: https://www.apache.org/licenses/LICENSE-2.0
+[Babelfish]: build/catalog/babelfish/README.md
 [Bazel]: https://bazel.build
 [build/catalog/postgres/patches]: build/catalog/postgres/patches
 [build/examples/MODULE.bazel]: build/examples/MODULE.bazel
