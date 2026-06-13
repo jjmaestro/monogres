@@ -1,3 +1,4 @@
+load("@babelfish//:introspect.bzl", BABELFISH_INTROSPECTIONS = "INTROSPECTIONS")
 load("@bazel_lib//lib:diff_test.bzl", "diff_test")
 load("@ivory//:introspect.bzl", IVORY_INTROSPECTIONS = "INTROSPECTIONS")
 load("@openhalo//:introspect.bzl", OPENHALO_INTROSPECTIONS = "INTROSPECTIONS")
@@ -24,6 +25,7 @@ gen_contrib(
     name = "gen_contrib",
     srcs = _CONTRIB_REPO_JSONS,
     introspections = [
+        BABELFISH_INTROSPECTIONS,
         IVORY_INTROSPECTIONS,
         OPENHALO_INTROSPECTIONS,
         PG_INTROSPECTIONS,

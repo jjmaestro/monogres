@@ -2,9 +2,9 @@
 
 This workspace uses monogres the way a downstream module does: it depends on
 `monogres` through `local_path_override` and calls `monoext.monogres(...)` in
-its `MODULE.bazel`, once per flavor: `@pg` for PostgreSQL, `@ivory` for IvorySQL
-and `@openhalo` for OpenHalo. That file is the wiring to copy; the [`monoext`
-README](../monoext/README.md) explains what each call creates.
+its `MODULE.bazel`, once per flavor: `@pg` for PostgreSQL, and `@ivory`,
+`@openhalo` and `@babelfish` for its forks. That file is the wiring to copy; the
+[`monoext` README](../monoext/README.md) explains what each call creates.
 
 The workspace has two parts:
 
@@ -19,7 +19,7 @@ The workspace has two parts:
 examples/
 ├── public/              One build_test over @pg, @pg_ext and @pg_pkgs
 └── private/
-    ├── base/            @pg, @ivory, @openhalo: CFG, VERSIONS and INTROSPECTIONS
+    ├── base/            @pg and the forks: CFG, VERSIONS and INTROSPECTIONS
     │   └── consumer/    @pg as a consumer sees it: deps of each kind, labels
     ├── ext/
     │   ├── consumer/    @pg_ext as a consumer sees it: target deps and labels
