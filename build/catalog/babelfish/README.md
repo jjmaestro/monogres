@@ -33,3 +33,18 @@ changes: the install prefix is `/babelfish/<version>`, and `uuid` uses
 Regenerate its introspects with
 `bazel run //tools:gen_babelfish_introspect_jsons`. The
 [catalog README](../README.md) covers the rest.
+
+## Tests
+
+The test lane runs the test-enabled build's PostgreSQL suites: core
+regress, isolation, the PLs, contrib and TAP.
+
+```sh
+bazel test @babelfish//5.1/full/tests/...
+```
+
+Contrib suites run in `@babelfish_ext//contrib/<name>/<version>/tests`.
+
+The T-SQL and TDS surfaces stay out of the lane. `metadata.test_overrides`
+excludes `babelfishpg_tsql` and `babelfishpg_money`, whose test trees exist
+only inside the build.
