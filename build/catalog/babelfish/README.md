@@ -48,3 +48,5 @@ Contrib suites run in `@babelfish_ext//contrib/<name>/<version>/tests`.
 The T-SQL and TDS surfaces stay out of the lane. `metadata.test_overrides`
 excludes `babelfishpg_tsql` and `babelfishpg_money`, whose test trees exist
 only inside the build.
+
+[BABELFISH_TESTING.md](BABELFISH_TESTING.md) covers the lane in detail.
