@@ -25,7 +25,8 @@ examples/
     │   ├── consumer/    @pg_ext as a consumer sees it: target deps and labels
     │   ├── external/    External extensions: CFGS, REPOS and their targets
     │   └── contrib/     Contrib modules: CFGS_CONTRIB and their targets
-    └── pkgs/            @pg_pkgs: the packages and the sysroot keys
+    ├── pkgs/            @pg_pkgs: the packages and the sysroot keys
+    └── test/            Generated test suites, run on the default @pg build
 ```
 
 Each `private/` package tests in three steps:
@@ -41,6 +42,10 @@ The invariants cover every generated target and cost no build. The builds
 cover the whole pipeline for a few targets. Unit tests of the helpers live in
 `build/tests/monoext/`.
 
+`private/test` runs a few of the generated suites the way a consumer would:
+regress and isolation on the default `@pg` build, and the `cube` contrib suite.
+They reuse the `:tar` the base tests build.
+
 ## ⚙️ Running
 
 ```sh
@@ -53,8 +58,9 @@ bazel test //public:consumer
 # One area of the end-to-end tests:
 bazel test //private/ext/external/...
 
-# The invariants only: seconds instead of minutes.
-bazel test //... --test_size_filters=small,medium
+# The invariants only: seconds instead of minutes. Some generated suites are
+# medium too, so private/test stays out by name.
+bazel test --test_size_filters=small,medium -- //... -//private/test/...
 
 # Everything but the public consumer, the one enormous test:
 bazel test //... --test_size_filters=-enormous

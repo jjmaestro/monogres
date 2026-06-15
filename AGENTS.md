@@ -39,7 +39,8 @@ Cheapest first. Run `prek` in the dev shell and `bazel` in the container.
    `bazel test //...` with `-w /src/workspace/starlark_utils`.
 3. Analysis, all modules: `prek run bazel-analyze --all-files`.
 4. Integration: `bazel test //...` with `-w /src/workspace/examples` (minutes).
-   Invariants only (seconds): add `--test_size_filters=small,medium`.
+   Invariants only (seconds):
+   `bazel test --test_size_filters=small,medium -- //... -//private/test/...`.
 5. Tests, all modules: `prek run bazel-test-all --all-files`.
 6. PG build changes: the suites of every affected version, e.g.
    `bazel test @pg//18.1/full/tests/...`.

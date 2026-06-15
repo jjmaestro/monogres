@@ -24,6 +24,11 @@ bazel test @pg_ext//contrib/hstore/18.1/tests/...
 A full lane is hundreds of suites, so scope each run to the change.
 `--test_tag_filters` narrows it further (see [Tags](#tags)).
 
+`build/examples` runs a slice of the suites the way a downstream module
+would: `bazel test //private/test:pg_tests` there runs core regress,
+isolation and the `cube` contrib suite for the default version and option
+set.
+
 On a failure, Bazel keeps the suite's `regression.diffs`, its `.out` files and
 the server logs in `outputs.zip`, under the test's `bazel-testlogs` directory.
 
