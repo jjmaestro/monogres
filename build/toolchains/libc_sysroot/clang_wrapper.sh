@@ -59,7 +59,9 @@ fi
 # No linker selection here: the wrapper serves compile-only invocations (JIT
 # bitcode `-c`) as well as links, and a link-only flag would draw "argument
 # unused during compilation" warnings that confuse autoconf probes which
-# parse compiler warnings.
+# parse compiler warnings. Cross link invocations carry `-fuse-ld=lld` via
+# the LDFLAGS their build system passes (`pg_build_make` bakes it into
+# `Makefile.global` under cross-compile).
 #
 # The clang to exec lives in the `cc_toolchain_layout` adapter repo for the EXEC
 # arch, whose directory under `external/` is its CANONICAL repo name. The only
