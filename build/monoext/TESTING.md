@@ -88,6 +88,7 @@ throwaway cluster of that version and option set and opens `psql` on it.
 | `requires-<group>` | The test needs an external service. |
 | `external` | A suite of an external extension. |
 | `smoke` | The `CREATE EXTENSION` check of an external extension. |
+| `exclusive` | Bazel runs the test alone, with no other test running. |
 
 A heavy TAP suite starts several clusters, so it reserves 4 cores. A suite
 that opens 20 connections reserves 20. The sandbox has no controlling
@@ -151,6 +152,11 @@ the default option set, with the artifact unpacked over it.
 throwaway cluster. A broken build, install or load fails it, and it needs no
 expected output. The extension's own `pg_regress` suites run from its source
 tree, one target each.
+
+A TAP suite, `kind: tap`, renders one target per `.pl` file and runs it with
+the base version's `PostgreSQL::Test` modules. Its `locale` sets the
+cluster locale for a suite that needs UTF-8. Its `exclusive` lists the `.pl`
+files that measure elapsed time, so Bazel runs each of them alone.
 
 The suites come from the extension's committed test introspect, one per
 extension version: `catalog/extensions/<ext>/introspect/<ext>~<ver>.json`.
