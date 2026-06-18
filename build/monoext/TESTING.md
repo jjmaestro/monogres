@@ -152,7 +152,11 @@ throwaway cluster. A broken build, install or load fails it, and it needs no
 expected output. The extension's own `pg_regress` suites run from its source
 tree, one target each.
 
-`metadata.test_ext` in the extension's `repo.json` declares them:
+The suites come from the extension's committed test introspect, one per
+extension version: `catalog/extensions/<ext>/introspect/<ext>~<ver>.json`.
+`metadata.test_ext` in its `repo.json` adds to it: the `smoke` names and
+per-suite settings such as `load_extensions` or `exclude_tests`. An extension
+without an introspect declares its suites there in full:
 
 ```json
 "test_ext": {
@@ -169,4 +173,6 @@ tree, one target each.
 `:smoke`. `smoke.preload` adds libraries to `shared_preload_libraries`, and
 `smoke.cascade` creates the extensions with `CASCADE`. Each suite sits under a
 version spec of the base versions it runs on, `*` for all of them.
+A suite whose test list differs by major keys its `tests` the same way, and
+`exclude_tests` takes either a flat list or a map of version specs.
 `monoext/private/test/schema.bzl` lists the suite fields.
