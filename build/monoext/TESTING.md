@@ -86,6 +86,8 @@ throwaway cluster of that version and option set and opens `psql` on it.
 | `cpu:4`, `cpu:20` | The suite reserves that many cores. |
 | `requires-terminal` | The test needs a controlling terminal. |
 | `requires-<group>` | The test needs an external service. |
+| `external` | A suite of an external extension. |
+| `smoke` | The `CREATE EXTENSION` check of an external extension. |
 
 A heavy TAP suite starts several clusters, so it reserves 4 cores. A suite
 that opens 20 connections reserves 20. The sandbox has no controlling
@@ -137,3 +139,34 @@ such as `isolation`, holds settings for that kind only.
 A flavor joins the test lane with `test = True` in its entry in
 `monoext/private/base/build_options/flavors.bzl`, once its `+test` introspects
 are committed. Its hub then renders the same layout.
+
+## External extensions
+
+An external extension is built as an artifact tar against each base version it
+supports. Its suites live in `@pg_ext//<ext>/<ext_v>/<base_v>/tests`, next to
+that build. They run against the base version's test build (`:tar.test`) of
+the default option set, with the artifact unpacked over it.
+
+`:smoke` runs `CREATE EXTENSION` for each of the extension's names in a
+throwaway cluster. A broken build, install or load fails it, and it needs no
+expected output. The extension's own `pg_regress` suites run from its source
+tree, one target each.
+
+`metadata.test_ext` in the extension's `repo.json` declares them:
+
+```json
+"test_ext": {
+  "smoke": {"extensions": ["<name>"]},
+  "test": {
+    "*": {
+      "regress": {"kind": "regress", "inputdir": "test", "tests": ["<test>"]}
+    }
+  }
+}
+```
+
+`smoke.extensions` defaults to the catalog name, and an empty list renders no
+`:smoke`. `smoke.preload` adds libraries to `shared_preload_libraries`, and
+`smoke.cascade` creates the extensions with `CASCADE`. Each suite sits under a
+version spec of the base versions it runs on, `*` for all of them.
+`monoext/private/test/schema.bzl` lists the suite fields.
