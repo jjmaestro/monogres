@@ -89,6 +89,7 @@ throwaway cluster of that version and option set and opens `psql` on it.
 | `external` | A suite of an external extension. |
 | `smoke` | The `CREATE EXTENSION` check of an external extension. |
 | `exclusive` | Bazel runs the test alone, with no other test running. |
+| `non-hermetic` | A placeholder for a suite that runs only by hand. |
 
 A heavy TAP suite starts several clusters, so it reserves 4 cores. A suite
 that opens 20 connections reserves 20. The sandbox has no controlling
@@ -157,6 +158,11 @@ A TAP suite, `kind: tap`, renders one target per `.pl` file and runs it with
 the base version's `PostgreSQL::Test` modules. Its `locale` sets the
 cluster locale for a suite that needs UTF-8. Its `exclusive` lists the `.pl`
 files that measure elapsed time, so Bazel runs each of them alone.
+
+A suite that can't run in the sandbox is declared with `kind: manual`. It
+renders a placeholder tagged `manual` and `non-hermetic`, so wildcards skip
+it, and running it fails with a pointer to the catalog. Its `note` says how
+to run it by hand.
 
 The suites come from the extension's committed test introspect, one per
 extension version: `catalog/extensions/<ext>/introspect/<ext>~<ver>.json`.

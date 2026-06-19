@@ -65,6 +65,7 @@ An extension's `metadata`:
 - `test_ext`: `smoke` names the extensions a test creates, with any
   `preload`. `test` declares upstream suites per version spec, each with a
   `kind`, such as `regress`.
+  A `manual` suite renders a placeholder that runs only by hand.
 
 ## Per-version metadata
 

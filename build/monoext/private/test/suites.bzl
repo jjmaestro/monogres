@@ -1262,10 +1262,10 @@ def write_ext_test_version(
 # against a base PG, so its suites run against the BASE hub's install tree with
 # the artifact overlaid onto a writable copy of PGROOT (the harness
 # `--overlay-tar` lane). Golden-free suites against the fork-independent
-# upstream: a smoke CREATE EXTENSION exit-check (the always-on floor), and the
-# extension's own upstream pg_regress and TAP suites. Rendered into
-# `@{name}_ext` under `<ext>/<ext_v>/<base_v>/tests`, parallel to the contrib
-# packages.
+# upstream: a smoke CREATE EXTENSION exit-check (the always-on floor), the
+# extension's own upstream pg_regress and TAP suites, and a tagged manual
+# placeholder (tier 3) for each non-hermetic suite. Rendered into `@{name}_ext`
+# under `<ext>/<ext_v>/<base_v>/tests`, parallel to the contrib packages.
 # ---------------------------------------------------------------------------
 
 def _ext_rlocs(
@@ -1611,6 +1611,23 @@ def _ext_tap_test(
         env_inherit = _ENV_INHERIT,
     )))
 
+def _manual_placeholder_test(target_name, build_repo):
+    """Render a tier-3 non-hermetic external suite placeholder `sh_test`.
+
+    A `kind: manual` external decl declares a suite that is not hermetically
+    runnable (e.g. citus's pg_regress_multi + mitmproxy). The placeholder is
+    tagged `manual` + `non-hermetic` so `bazel test //...` skips it; an explicit
+    run fails via the stub. It carries no runfiles closure (it never boots PG).
+    """
+    f = bind(build = build_repo)
+    placeholder = f("@{build}//monoext/private/test:manual_placeholder.sh")
+    return Star.igen(Star.fn("sh_test", **dict(
+        name = target_name,
+        srcs = [placeholder],
+        args = [target_name],
+        tags = ["manual", "non-hermetic", "external"],
+    )))
+
 def write_external_ext_test_entry(
         rctx,
         ext_name,
@@ -1632,8 +1649,8 @@ def write_external_ext_test_entry(
 
     Writes `<ext>/<ext_v>/<base_v>/tests/BUILD.bazel` into `@{name}_ext` with a
     `:smoke` target (when `test_ext.smoke` is present) plus a target per
-    `test_ext.test` suite (regress or TAP `.pl`). A no-op when `test_ext`
-    declares neither.
+    `test_ext.test` suite (regress, TAP `.pl`, or manual). A no-op when
+    `test_ext` declares neither.
 
     Args:
         rctx: the `ext_repo` repo-rule context.
@@ -1681,9 +1698,9 @@ def write_external_ext_test_entry(
         if smoke_target:
             targets.append(smoke_target)
 
-    # The upstream pg_regress and TAP suites (version-spec-keyed, reusing the
-    # `metadata.test` decoder); each runs against the extension's own source
-    # tree.
+    # The upstream suites (version-spec-keyed, reusing the make-path introspect
+    # decoder): pg_regress and TAP, which run against the extension's own source
+    # tree, and manual placeholders.
     groups = _TestSchema.suites_from_metadata_test(
         test_ext.get("test", {}),
         base_version,
@@ -1709,6 +1726,13 @@ def write_external_ext_test_entry(
                         default_option_set = default_option_set,
                         info = info,
                         rlocs = reg_rlocs,
+                    ))
+                elif info.kind == _TestSchema.KIND_MANUAL:
+                    # Tier-3: a non-hermetic suite, declared only as a tagged
+                    # placeholder (no hermetic runner; run by hand).
+                    targets.append(_manual_placeholder_test(
+                        target_name = slug,
+                        build_repo = build_repo,
                     ))
                 elif info.kind == _TestSchema.KIND_TAP:
                     # The extension's own PostgreSQL::Test TAP suite: one target

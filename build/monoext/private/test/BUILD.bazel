@@ -5,8 +5,9 @@
 # chroot with a runtime library closure assembled from sysroot tars so the
 # installed PostgreSQL binaries resolve their NEEDED libs via ld.so's default
 # search. regress_runner.sh is the shared per-suite harness the test-target
-# codegen drives. The real per-version suites are rendered into the @<hub> /
-# @<hub>_ext repos by the introspect codegen, not declared here.
+# codegen drives; manual_placeholder.sh stubs the tier-3 (non-hermetic) external
+# suites. The real per-version suites are rendered into the @<hub> / @<hub>_ext
+# repos by the introspect codegen, not declared here.
 
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
 
@@ -14,6 +15,7 @@ package(default_visibility = ["//visibility:public"])
 
 exports_files([
     "closure_setup.sh",
+    "manual_placeholder.sh",
     "regress_runner.sh",
 ])
 
