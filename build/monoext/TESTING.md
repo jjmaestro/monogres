@@ -89,6 +89,7 @@ throwaway cluster of that version and option set and opens `psql` on it.
 | `external` | A suite of an external extension. |
 | `smoke` | The `CREATE EXTENSION` check of an external extension. |
 | `exclusive` | Bazel runs the test alone, with no other test running. |
+| `integration` | A suite that runs across several clusters. |
 | `non-hermetic` | A placeholder for a suite that runs only by hand. |
 
 A heavy TAP suite starts several clusters, so it reserves 4 cores. A suite
@@ -163,6 +164,11 @@ A suite that can't run in the sandbox is declared with `kind: manual`. It
 renders a placeholder tagged `manual` and `non-hermetic`, so wildcards skip
 it, and running it fails with a pointer to the catalog. Its `note` says how
 to run it by hand.
+
+A suite that spans several clusters is declared with `kind: integration`.
+It starts `num_clusters` clusters, each on its own port and with the
+`preload` libraries loaded, and runs the suite's `assertion_script` against
+them. The script's exit code is the result.
 
 The suites come from the extension's committed test introspect, one per
 extension version: `catalog/extensions/<ext>/introspect/<ext>~<ver>.json`.

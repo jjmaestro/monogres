@@ -22,6 +22,7 @@ flavor has its own directory with the same layout.
 | `extensions/<name>/repo.json` | An extension: versions, how to build |
 | `extensions/<name>/metadata/` | What each version's archive ships |
 | `extensions/<name>/patches/` | Source patches |
+| `extensions/<name>/tests/` | Scripts its `integration` tests run |
 | `extensions/contrib/` | Generated: contrib extensions |
 | `extensions/index.json` | Generated: every extension |
 | `locks/<hub>_pkgs.lock` | Generated: Debian packages for one hub |
@@ -66,6 +67,7 @@ An extension's `metadata`:
   `preload`. `test` declares upstream suites per version spec, each with a
   `kind`, such as `regress`.
   A `manual` suite renders a placeholder that runs only by hand.
+  An `integration` suite runs a script against several clusters.
 
 ## Per-version metadata
 

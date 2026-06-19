@@ -1263,9 +1263,10 @@ def write_ext_test_version(
 # the artifact overlaid onto a writable copy of PGROOT (the harness
 # `--overlay-tar` lane). Golden-free suites against the fork-independent
 # upstream: a smoke CREATE EXTENSION exit-check (the always-on floor), the
-# extension's own upstream pg_regress and TAP suites, and a tagged manual
-# placeholder (tier 3) for each non-hermetic suite. Rendered into `@{name}_ext`
-# under `<ext>/<ext_v>/<base_v>/tests`, parallel to the contrib packages.
+# extension's own upstream pg_regress and TAP suites, its multi-cluster
+# integration suites (tier 2), and a tagged manual placeholder (tier 3) for each
+# non-hermetic suite. Rendered into `@{name}_ext` under
+# `<ext>/<ext_v>/<base_v>/tests`, parallel to the contrib packages.
 # ---------------------------------------------------------------------------
 
 def _ext_rlocs(
@@ -1380,7 +1381,7 @@ def _ext_positionals(rlocs):
     """Return the runfiles positionals shared by the external test targets.
 
     The `$1`-`$4` closure args plus the base install tree, common to the smoke,
-    regress and TAP external `sh_test`s.
+    regress, TAP and integration external `sh_test`s.
     """
     return [
         rlocs.closure_setup,
@@ -1628,6 +1629,70 @@ def _manual_placeholder_test(target_name, build_repo):
         tags = ["manual", "non-hermetic", "external"],
     )))
 
+def _integration_test(
+        target_name,
+        base_version,
+        flavor,
+        default_option_set,
+        info,
+        build_repo,
+        pg_tar,
+        runtime_tar,
+        overlay_tar,
+        ext_runtime_tar):
+    """Render one external multi-cluster integration `sh_test`.
+
+    Boots `info.num_clusters` clusters off the overlaid tree (each on a
+    127.0.0.1 TCP port, with `info.preload` in shared_preload_libraries) and
+    runs the catalog-provided assertion script against them. The assertion
+    script is a build-repo-relative `//...` label resolved into the target's
+    runfiles. No `--ext-srcdir` (the assertion script is the test, not a
+    pg_regress suite). Sized `large` (multi-cluster).
+    """
+    asrt = info.assertion_script
+    asrt_label = ("@%s%s" % (build_repo, asrt)) if asrt.startswith(
+        "//",
+    ) else asrt
+
+    rlocs = _ext_rlocs(
+        build_repo,
+        pg_tar,
+        runtime_tar,
+        overlay_tar,
+        ext_runtime_tar = ext_runtime_tar,
+    )
+    args = _ext_positionals(rlocs)
+    args += _ext_runtime_args(rlocs)
+    args += [
+        "--kind",
+        info.kind,
+        "--suite",
+        info.slug,
+    ] + _overlay_args(rlocs) + [
+        "--assertion-script",
+        "$(rlocationpath %s)" % asrt_label,
+        "--num-clusters",
+        str(info.num_clusters),
+        "--version",
+        base_version,
+        "--flavor",
+        flavor,
+        "--option-set",
+        default_option_set,
+    ]
+    for lib in info.preload:
+        args += ["--preload", lib]
+
+    return Star.igen(Star.fn("sh_test", **dict(
+        name = target_name,
+        srcs = [rlocs.runner],
+        args = args,
+        data = rlocs.data + [asrt_label],
+        size = "large",
+        tags = [_TAG_REGRESS, "integration", "external"],
+        env_inherit = _ENV_INHERIT,
+    )))
+
 def write_external_ext_test_entry(
         rctx,
         ext_name,
@@ -1649,8 +1714,8 @@ def write_external_ext_test_entry(
 
     Writes `<ext>/<ext_v>/<base_v>/tests/BUILD.bazel` into `@{name}_ext` with a
     `:smoke` target (when `test_ext.smoke` is present) plus a target per
-    `test_ext.test` suite (regress, TAP `.pl`, or manual). A no-op when
-    `test_ext` declares neither.
+    `test_ext.test` suite (regress, TAP `.pl`, manual, or integration). A no-op
+    when `test_ext` declares neither.
 
     Args:
         rctx: the `ext_repo` repo-rule context.
@@ -1700,7 +1765,7 @@ def write_external_ext_test_entry(
 
     # The upstream suites (version-spec-keyed, reusing the make-path introspect
     # decoder): pg_regress and TAP, which run against the extension's own source
-    # tree, and manual placeholders.
+    # tree, integration, and manual placeholders.
     groups = _TestSchema.suites_from_metadata_test(
         test_ext.get("test", {}),
         base_version,
@@ -1733,6 +1798,20 @@ def write_external_ext_test_entry(
                     targets.append(_manual_placeholder_test(
                         target_name = slug,
                         build_repo = build_repo,
+                    ))
+                elif info.kind == _TestSchema.KIND_INTEGRATION:
+                    # Tier-2: a multi-cluster assertion suite.
+                    targets.append(_integration_test(
+                        target_name = slug,
+                        base_version = base_version,
+                        flavor = flavor,
+                        default_option_set = default_option_set,
+                        info = info,
+                        build_repo = build_repo,
+                        pg_tar = pg_tar,
+                        runtime_tar = runtime_tar,
+                        overlay_tar = overlay_tar,
+                        ext_runtime_tar = ext_runtime_tar,
                     ))
                 elif info.kind == _TestSchema.KIND_TAP:
                     # The extension's own PostgreSQL::Test TAP suite: one target
@@ -1787,4 +1866,6 @@ testing = struct(
     _smoke_test = _smoke_test,
     _ext_regress_test = _ext_regress_test,
     _ext_tap_test = _ext_tap_test,
+    _manual_placeholder_test = _manual_placeholder_test,
+    _integration_test = _integration_test,
 )
