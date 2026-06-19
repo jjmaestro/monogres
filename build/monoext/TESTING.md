@@ -162,17 +162,27 @@ The suites come from the extension's committed test introspect, one per
 extension version: `catalog/extensions/<ext>/introspect/<ext>~<ver>.json`.
 `metadata.test_ext` in its `repo.json` adds to it: the `smoke` names and
 per-suite settings such as `load_extensions` or `exclude_tests`. An extension
-without an introspect declares its suites there in full:
+without an introspect declares its suites there in full. pgvector, whose
+extension is named `vector`, does (its test list shortened here):
 
 ```json
 "test_ext": {
-  "smoke": {"extensions": ["<name>"]},
+  "smoke": {"extensions": ["vector"]},
   "test": {
     "*": {
-      "regress": {"kind": "regress", "inputdir": "test", "tests": ["<test>"]}
+      "regress": {
+        "kind": "regress",
+        "inputdir": "test",
+        "load_extensions": ["vector"],
+        "tests": ["bit", "btree", "cast"]
+      }
     }
   }
 }
+```
+
+```sh
+bazel test @pg_ext//pgvector/0.8.2/18.1/tests/...
 ```
 
 `smoke.extensions` defaults to the catalog name, and an empty list renders no

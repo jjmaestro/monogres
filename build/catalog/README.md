@@ -62,6 +62,9 @@ An extension's `metadata`:
   versions it builds against. Without it, an extension builds against every
   flavor; with it, against the flavors it lists.
 - `patches` and `deps`: as for a flavor, matched against its versions.
+- `test_ext`: `smoke` names the extensions a test creates, with any
+  `preload`. `test` declares upstream suites per version spec, each with a
+  `kind`, such as `regress`.
 
 ## Per-version metadata
 
