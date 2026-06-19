@@ -11,6 +11,7 @@ package(default_visibility = ["//visibility:public"])
 exports_files(
     ["index.json"] + glob([
         "**/repo.json",
+        "*/introspect/*.json",
         # Per version, what its archive ships: the .control settings as
         # control.json, and META.json when there is one.
         "*/metadata/*/*.json",
