@@ -1,0 +1,20 @@
+{
+  "abstract": "An extension collecting statistics about predicates",
+  "license": "postgresql",
+  "maintainer": "Ronan Dunklau <ronan.dunklau@dalibo.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_qualstats",
+  "provides": {
+    "pg_qualstats": {
+      "abstract": "An extension collecting statistics about predicates",
+      "docfile": "doc/README.md",
+      "file": "pg_qualstats.sql",
+      "version": "__VERSION__"
+    }
+  },
+  "release_status": "stable",
+  "version": "__VERSION__"
+}
