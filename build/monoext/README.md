@@ -89,6 +89,9 @@ the contrib modules. `@pg_ext//<ext>:repo.bzl` exports one extension's
 - `@pg_ext//contrib/<name>`: a contrib module, built for the default
   PostgreSQL.
 
+An extension builds with PGXS or CMake, as its catalog entry says. Either way
+its target is the same tar of the installed files.
+
 Contrib modules build inside PostgreSQL, so they have no `deps` of their own.
 
 ### `@pg_pkgs`

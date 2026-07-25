@@ -68,6 +68,9 @@ An extension's `metadata`:
   `kind`, such as `regress`.
   A `manual` suite renders a placeholder that runs only by hand.
   An `integration` suite runs a script against several clusters.
+- `build_system`: `pgxs` (the default) or `cmake`.
+- `build_args`: `configure` flags or CMake `-D` entries, with tokens for
+  paths inside the sysroot.
 
 ## Per-version metadata
 

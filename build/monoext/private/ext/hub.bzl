@@ -39,10 +39,10 @@ def _base_build(sysroot_tar_labels_by_arch):
 
     Exposes the per-base-version buildtime sysroot tar via a single
     `:sysroot_tar` alias that selects the per-arch label from
-    `DepsInfo.sysroot_tar_labels_by_arch`. PGXS extensions reference this alias
-    as `//_base/<base_v>:sysroot_tar`, threaded through
-    `pgxs_build.base_sysroot_tar` so the action extracts Postgres's buildtime
-    sysroot alongside the extension's own and layers it via `-idirafter` / `-L`.
+    `DepsInfo.sysroot_tar_labels_by_arch`. Extension builds reference this alias
+    as `//_base/<base_v>:sysroot_tar`, threaded through their `base_sysroot_tar`
+    attr so the action extracts Postgres's buildtime sysroot alongside the
+    extension's own and layers it via `-idirafter` / `-L`.
     """
     return Star.file(
         Star.package(default_visibility = ["//visibility:public"]),

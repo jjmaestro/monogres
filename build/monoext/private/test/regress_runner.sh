@@ -32,8 +32,8 @@
 #         --dlpath-from <rloc>                  (rloc of a regress.so dir => --dlpath)
 #         --max-conc <N>                        (--max-concurrent-tests)
 #         --version|--flavor|--option-set <v>   (informational)
-#       external-extension lane (overlay a separately-built PGXS extension onto
-#       a writable copy of PGROOT, then test it):
+#       external-extension lane (overlay a separately-built extension artifact
+#       tar onto a writable copy of PGROOT, then test it):
 #         --overlay-tar <rloc>                  (extension artifact tar; repeatable)
 #         --ext-srcdir <rloc> / --ext-inputdir  (the extension's own source root +
 #                                                its REGRESS --inputdir subdir)
@@ -186,7 +186,7 @@ while [ "$#" -gt 0 ]; do
     # interactive psql dev mode (bazel run, un-sandboxed).
     --mode) mode="$2"; shift 2 ;;
     # rloc of ONE extension artifact tar (repeatable), overlaid onto a writable
-    # copy of PGROOT so a separately-built PGXS extension's .so/.control/.sql
+    # copy of PGROOT so a separately-built extension's .so/.control/.sql
     # land where PG (pre-PG18) resolves them. External lane only.
     --overlay-tar)
       t="$(rlocation "$2" 2>/dev/null || true)"
@@ -347,13 +347,14 @@ if [ "$mode" = "psql" ]; then
   exit $?
 fi
 
-# Extension-test lane: overlay separately-built PGXS extension artifact tars
+# Extension-test lane: overlay separately-built extension artifact tars
 # onto a WRITABLE copy of the PG install tree, then run against the merge. The
 # runfiles PGROOT is read-only and PG (pre-PG18) only searches pkglibdir +
-# SHAREDIR/extension under its own install root. pgxs_build tars its install dir
-# as `.`, so each tar roots at `./<flavor>/<base_v>/...` (the relocation
-# prefix); strip those three leading components so `lib/` + `share/extension/`
-# land at the PGROOT root. cp -al hardlinks the (large) PG tree near-free.
+# SHAREDIR/extension under its own install root. The shared build engine
+# (`ext_build`) tars its install dir as `.`, so each tar roots at
+# `./<flavor>/<base_v>/...` (the relocation prefix); strip those three leading
+# components so `lib/` + `share/extension/` land at the PGROOT root. cp -al
+# hardlinks the (large) PG tree near-free.
 if [ -n "$overlay_tars" ]; then
   MERGED="$TEST_TMPDIR/pgroot-${suite:-$kind}"
   rm -rf "$MERGED" 2>/dev/null || true

@@ -16,11 +16,11 @@ per-group hub exposes:
     tar of the same tree (including files Bazel can't represent as target
     labels).
 
-Buildtime consumers (`pg_build`, `pgxs_build`) take `:sysroot.tar` and extract
-at action time; the clang wrapper is symlinked in by the action setup script
-(`monoext/private/base/sysroot_setup.sh`), not Tier-2-injected into the hub
-itself, so meson canonicalizes the symlink into the @libc_sysroot wrapper's
-persistent absolute path when baking `CLANG` into `Makefile.global`.
+Buildtime consumers (`pg_build` and the extension builds) take `:sysroot.tar`
+and extract at action time; the clang wrapper is symlinked in by the action
+setup script (`monoext/private/base/sysroot_setup.sh`), not Tier-2-injected into
+the hub itself, so meson canonicalizes the symlink into the @libc_sysroot
+wrapper's persistent absolute path when baking `CLANG` into `Makefile.global`.
 """
 
 load("@platform_debian//:versions.bzl", "RELEASE")

@@ -1258,7 +1258,7 @@ def write_ext_test_version(
 # ---------------------------------------------------------------------------
 # External (non-contrib) extension test introspect.
 #
-# An external extension is built as a standalone PGXS artifact tar (the overlay)
+# An external extension is built as a standalone artifact tar (the overlay)
 # against a base PG, so its suites run against the BASE hub's install tree with
 # the artifact overlaid onto a writable copy of PGROOT (the harness
 # `--overlay-tar` lane). Golden-free suites against the fork-independent
