@@ -3,7 +3,9 @@ load("@bazel_lib//lib:diff_test.bzl", "diff_test")
 load("@ivory//:introspect.bzl", IVORY_INTROSPECTIONS = "INTROSPECTIONS")
 load("@openhalo//:introspect.bzl", OPENHALO_INTROSPECTIONS = "INTROSPECTIONS")
 load("@pg//:introspect.bzl", PG_INTROSPECTIONS = "INTROSPECTIONS")
+load("@pg_ext//:introspect.bzl", EXT_TEST_INTROSPECTIONS = "TEST_INTROSPECTIONS")
 load("//tools:gen_contrib.bzl", "gen_contrib", "update_contrib")
+load("//tools:gen_ext_introspect.bzl", "ext_introspect")
 load("//tools:gen_index.bzl", "gen_index", "update_index")
 
 package(default_visibility = ["//visibility:public"])
@@ -57,4 +59,10 @@ diff_test(
     failure_message = "index.json is stale: bazel run //catalog/extensions:update_index",
     file1 = ":gen_index",
     file2 = "index.json",
+)
+
+ext_introspect(
+    name = "update_ext_introspect",
+    check_name = "check_ext_introspect",
+    entries = EXT_TEST_INTROSPECTIONS,
 )

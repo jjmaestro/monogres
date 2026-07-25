@@ -39,10 +39,12 @@ bzl_library(
     srcs = ["gen_pg_introspect_jsons.bzl"],
 )
 
-# Standalone script invoked from `pg_build_make`'s genrule shell action to
-# synthesize a meson-shape introspect JSON from the post-`make install` tree +
-# the build-time source tree.
+# Standalone scripts invoked from genrule shell actions: `pg_build_make`'s runs
+# `pg_build_make_introspect.py` to synthesize a meson-shape introspect JSON from
+# the post-`make install` tree + the build-time source tree; the extension
+# builds run `ext_introspect.py` to synthesize a `test_suites` introspect.
 exports_files([
+    "ext_introspect.py",
     "pg_build_make_introspect.py",
 ])
 

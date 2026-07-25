@@ -12,6 +12,7 @@ schema.
 | `<flavor>/introspect/*.json` | the build | `bazel run //tools:gen_<hub>_introspect_jsons` (slow) |
 | `extensions/contrib/` | the `full` introspects | `bazel run //catalog/extensions:update_contrib` |
 | `extensions/index.json` | every `repo.json` | `bazel run //catalog/extensions:update_index` |
+| `extensions/<name>/introspect/*.json` | the extension's build | `bazel run //catalog/extensions:update_ext_introspect` |
 <!-- markdownlint-restore -->
 
 - Run `bazel` from `build/`, in the dev container. Regenerate in table order.

@@ -23,6 +23,7 @@ flavor has its own directory with the same layout.
 | `extensions/<name>/metadata/` | What each version's archive ships |
 | `extensions/<name>/patches/` | Source patches |
 | `extensions/<name>/tests/` | Scripts its `integration` tests run |
+| `extensions/<name>/introspect/` | Generated: the tests its build finds |
 | `extensions/contrib/` | Generated: contrib extensions |
 | `extensions/index.json` | Generated: every extension |
 | `locks/<hub>_pkgs.lock` | Generated: Debian packages for one hub |
@@ -93,10 +94,14 @@ Regenerate them from `build/`, in the dev container, in this order:
    `bazel run //catalog/extensions:update_contrib`.
 4. `extensions/index.json`, after an extension is added or removed:
    `bazel run //catalog/extensions:update_index`.
+5. `extensions/<name>/introspect/*.json`, after an extension's build
+   changes: `bazel run //catalog/extensions:update_ext_introspect`.
 
 The introspect generators build every version and option set, so they are
 slow. Each version and option set also has a `+test` introspect, from
 its test-enabled build, which drives the test lane.
+`bazel test //catalog/extensions:check_ext_introspect` fails when an
+extension's introspect no longer matches what its build finds.
 
 `bazel test //catalog/extensions/...` fails when `index.json` or
 `contrib/` is stale. The `introspect-coverage` hook checks the introspect
@@ -120,7 +125,8 @@ If the Debian packages change, update the lock.
 Create `extensions/<name>/repo.json` with its `sources`, `versions` and
 `metadata`, and a `patches/BUILD.bazel` if it has patches.
 Record each version's `metadata/<version>/` files.
-Then update the lock if it has `deps`, and regenerate the index.
+Then update the lock if it has `deps`, and regenerate the index and its
+introspect.
 
 ## Adding a patch
 

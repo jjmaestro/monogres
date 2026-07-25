@@ -172,10 +172,20 @@ them. The script's exit code is the result.
 
 The suites come from the extension's committed test introspect, one per
 extension version: `catalog/extensions/<ext>/introspect/<ext>~<ver>.json`.
-`metadata.test_ext` in its `repo.json` adds to it: the `smoke` names and
-per-suite settings such as `load_extensions` or `exclude_tests`. An extension
-without an introspect declares its suites there in full. pgvector, whose
-extension is named `vector`, does (its test list shortened here):
+`metadata.test_ext` in its `repo.json` adds settings to it, such as
+`smoke.preload`, `load_extensions` or `exclude_tests`. An extension
+without an introspect declares its suites there in full.
+
+A PGXS build writes that introspect as it installs: it dry-runs
+`make installcheck` and records the regress tests, the TAP files in `t/`
+and the extension names in the installed `.control` files.
+`bazel run //catalog/extensions:update_ext_introspect` copies them into the
+catalog. `bazel test //catalog/extensions:check_ext_introspect` fails when
+one drifts from what the build finds. Both build every extension, so the
+check is a manual target.
+
+pgvector, whose extension is named `vector`, has no introspect and declares
+its suite in `repo.json` (its test list shortened here):
 
 ```json
 "test_ext": {
