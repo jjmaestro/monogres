@@ -3,9 +3,9 @@ Rules for surfacing a sysroot package's directory as a make variable.
 
 `sysroots.apt(...)`-materialized hubs live at canonical bzlmod paths like
 `external/sysroots++sysroots+<name>/<distro>/<version>/<arch>/`. Consumers (e.g.
-`pgxs_build.bzl`) that need the directory path as a string at action time would
-otherwise have to hardcode the canonical name, which couples project source to
-Bazel's repo-mapping mechanics.
+monoext's `ext/build/pgxs.bzl`) that need the directory path as a string at
+action time would otherwise have to hardcode the canonical name, which couples
+project source to Bazel's repo-mapping mechanics.
 
 `sysroot_dir` wraps a sysroot filegroup label and emits a `TemplateVariableInfo`
 whose value is the label's execroot-relative package path, derived from

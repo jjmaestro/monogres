@@ -1346,7 +1346,7 @@ PY_SHIM_EOF
             # their non-executing fallbacks instead of running target-arch
             # test binaries. Passed unconditionally: for native builds the
             # aliases are equal and configure behaves exactly as if neither
-            # was given (same convention as `pgxs_build.bzl`). The Debian
+            # was given (same convention as `ext/build/pgxs.bzl`). The Debian
             # multiarch tuples double as the triples; config.sub
             # canonicalizes them.
             #
@@ -1381,7 +1381,7 @@ PY_SHIM_EOF
             # On failure, surface `config.log`: the autoconf probe that broke
             # and its exact compiler/linker invocation live only there (the
             # configure stdout says little more than "cannot create
-            # executables"). Same convention as `pgxs_build.bzl`.
+            # executables"). Same convention as `ext/build/pgxs.bzl`.
             local configure_rc=0
             (
                 cd "$$workdir" \\

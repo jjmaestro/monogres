@@ -43,9 +43,9 @@ exec_files(
 # the binary via the persistent
 # `external/<canonical_repo>/debian/<version>/<arch>/usr/lib/llvm-<V>/bin/` path
 # baked into Postgres's `Makefile.global` by `_STRIP_SANDBOX_PATHS_POSTFIX` in
-# `pg_build.bzl`; consumers (today `pgxs_build.bzl`) take a label dep on the
-# codegen-emitted alias so the LLVM tools tree lands in the action's hermetic
-# input set.
+# `pg_build.bzl`; consumers (for example `ext/build/pgxs.bzl`) take a label dep
+# on the codegen-emitted alias so the LLVM tools tree lands in the action's
+# hermetic input set.
 
 # `$(LLVM_SYSROOT_DIR)` make-variable bindings. Per-arch `sysroot_dir` instances
 # resolve the per-arch sysroot's execroot-relative package path
