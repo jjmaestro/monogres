@@ -1,0 +1,42 @@
+{
+  "abstract": "An extension adding hypothetical indexes in PostgreSQL.",
+  "generated_by": "Julien Rouhaud",
+  "license": "postgresql",
+  "maintainer": "Julien Rouhaud <rjuju123@gmail.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "hypopg",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.2.0"
+      }
+    }
+  },
+  "provides": {
+    "hypopg": {
+      "abstract": "An extension adding hypothetical indexes in PostgreSQL.",
+      "docfile": "README.md",
+      "file": "hypopg.sql",
+      "version": "__VERSION__"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/hypopg/hypopg/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/hypopg/hypopg.git",
+      "web": "http://github.com/hypopg/hypopg/"
+    }
+  },
+  "tags": [
+    "index",
+    "hypothetical"
+  ],
+  "version": "__VERSION__"
+}
