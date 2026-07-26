@@ -72,6 +72,8 @@ An extension's `metadata`:
 - `build_system`: `pgxs` (the default) or `cmake`.
 - `build_args`: `configure` flags or CMake `-D` entries, with tokens for
   paths inside the sysroot.
+- `remap_paths`: per sysroot `*-config` script, path substitutions, so the
+  paths the script prints point inside the sysroot.
 
 ## Per-version metadata
 
