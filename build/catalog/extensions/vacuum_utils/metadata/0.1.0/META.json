@@ -1,0 +1,41 @@
+{
+  "abstract": "Functions to get information and execute statement about VACUUM and ANALYZE on tables, read the README  ",
+  "generated_by": "Anthony Sotolongo leon",
+  "license": "postgresql",
+  "maintainer": "Anthony Sotolongo <asotolongo@gmail.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "vacuum_utils",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.4.0"
+      }
+    }
+  },
+  "provides": {
+    "vacuum_utils": {
+      "abstract": "Functions to get information and execute statement about VACUUM and ANALYZE on tables, read the README  ",
+      "docfile": "README",
+      "file": "vaccum_utils--0.1.0.sql",
+      "version": "0.1.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://anthonysotolongo.wordpress.com"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/asotolongo/vacuum_utils.git",
+      "web": "https://github.com/asotolongo "
+    }
+  },
+  "tags": [
+    "info",
+    "maintenance"
+  ],
+  "version": "0.1.0"
+}
