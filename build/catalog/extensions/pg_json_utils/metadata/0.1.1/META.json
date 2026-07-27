@@ -1,0 +1,41 @@
+{
+  "abstract": "function and operator utils to PostgreSQL json type, ",
+  "generated_by": "Anthony R. Sotolongo leon",
+  "license": "postgresql",
+  "maintainer": "Anthony <asotolongo@uci.cu>",
+  "meta-spec": {
+    "url": "",
+    "version": "1.0.0"
+  },
+  "name": "json_utils",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.2.0"
+      }
+    }
+  },
+  "provides": {
+    "json_utils": {
+      "abstract": "Function and operator for json type",
+      "docfile": "README",
+      "file": "json_utils--0.1.sql",
+      "version": "0.1.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://postgresql.uci.cu"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/asotolongo/pg_json_utils.git",
+      "web": "https://github.com/asotolongo "
+    }
+  },
+  "tags": [
+    "json",
+    "operator"
+  ],
+  "version": "0.1.1"
+}
