@@ -1,0 +1,53 @@
+{
+  "abstract": "Extension to manage partitioned tables by time or ID",
+  "generated_by": "Keith Fiske",
+  "license": "postgresql",
+  "maintainer": [
+    "Keith Fiske <keith@keithf4.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_partman",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "pg_jobmon": "1.4.1"
+      },
+      "requires": {
+        "PostgreSQL": "14.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_partman": {
+      "abstract": "Extension to manage partitioned tables by time or ID",
+      "docfile": "doc/pg_partman.md",
+      "file": "sql/pg_partman--5.5.0.sql",
+      "version": "5.5.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/pgpartman/pg_partman/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/pgpartman/pg_partman.git",
+      "web": "https://github.com/pgpartman/pg_partman"
+    }
+  },
+  "tags": [
+    "partition",
+    "partitions",
+    "partitioning",
+    "table",
+    "tables",
+    "bgw",
+    "background worker",
+    "custom background worker"
+  ],
+  "version": "5.5.0"
+}
