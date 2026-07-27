@@ -1,0 +1,44 @@
+{
+  "abstract": "Financial aggregate functions",
+  "description": "Functions and aggregates for financial calculations",
+  "generated_by": "Marti Raudsepp <marti@juffo.org>",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence/"
+  },
+  "maintainer": "Marti Raudsepp <marti@juffo.org>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "financial",
+  "provides": {
+    "financial": {
+      "abstract": "Financial aggregate functions",
+      "docfile": "README.md",
+      "file": "sql/financial.sql",
+      "version": "1.0.1"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://bitbucket.org/intgr/pg_financial/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://bitbucket.org/intgr/pg_financial.git",
+      "web": "https://bitbucket.org/intgr/pg_financial"
+    }
+  },
+  "tags": [
+    "financial",
+    "finance",
+    "rate of return",
+    "xirr",
+    "aggregate",
+    "functions",
+    "excel",
+    "investment"
+  ],
+  "version": "1.0.1"
+}
