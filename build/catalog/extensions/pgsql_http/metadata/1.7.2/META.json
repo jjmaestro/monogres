@@ -1,0 +1,51 @@
+{
+  "abstract": "HTTP client for PostgreSQL",
+  "description": "HTTP allows you to get the content of a web page in a SQL function call.",
+  "generated_by": "Paul Ramsey",
+  "license": {
+    "mit": "http://en.wikipedia.org/wiki/MIT_License"
+  },
+  "maintainer": [
+    "Paul Ramsey <pramsey@cleverelephant.ca>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "http",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "PostgreSQL": "9.1.3"
+      },
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "http": {
+      "abstract": "HTTP client for PostgreSQL",
+      "docfile": "README.md",
+      "file": "http--1.7.sql",
+      "version": "1.7.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/pramsey/pgsql-http/issues"
+    },
+    "homepage": "https://github.com/pramsey/pgsql-http/",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/pramsey/pgsql-http.git",
+      "web": "https://github.com/pramsey/pgsql-http/"
+    }
+  },
+  "tags": [
+    "http",
+    "curl",
+    "web"
+  ],
+  "version": "1.7.1"
+}
