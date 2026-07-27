@@ -504,7 +504,7 @@ def _meson_common_args(
 # paths, plus various $EXT_BUILD_ROOT-relative tool paths (AR, BISON, ...). Once
 # the postgres-install sandbox is torn down, all those paths point to a dead
 # `/sandbox/linux-sandbox/<N>/execroot/_main/` prefix and downstream PGXS
-# extension builds (e.g. citus 13.2.0/pg 16.0) fail to link.
+# extension builds (e.g. citus on pg 16.0) fail to link.
 #
 # rules_foreign_cc has a built-in `replace_sandbox_paths` step that runs after
 # `postfix_script`, but it only sed-replaces in files matching `*.pc`, `*.la`,

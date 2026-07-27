@@ -339,8 +339,9 @@ _COMPILE_EXTENSION = """
 
                 # `citusac_pg_config_version` bypasses Citus's
                 # `$$($$PG_CONFIG --version)` probe in `configure`
-                # (patched by `0002-13.2.0-cross-compile-skip-pg_config-
-                # probe.patch` to honor this env var as an override).
+                # (patched by
+                # `0002-14.1.0-cross-compile-skip-pg_config-probe.patch` to
+                # honor this env var as an override).
                 # The value mirrors what `pg_config --version` would emit
                 # for the target PG build; Citus's `version_num`
                 # extraction regex below the probe parses
