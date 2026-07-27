@@ -1,0 +1,47 @@
+{
+  "abstract": "Periodic job scheduler for PostgreSQL",
+  "description": "Sets up a background worker that periodically runs queries in the background",
+  "generated_by": "\"Marco Slot\" <marco@citusdata.com>",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": "\"Marco Slot\" <marco@citusdata.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_cron",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.5.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_cron": {
+      "abstract": "Periodic background job scheduler",
+      "docfile": "README.md",
+      "file": "pg_cron--1.0.sql",
+      "version": "1.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "mailto": "support@citusdata.com",
+      "web": "https://github.com/citusdata/pg_cron/issues"
+    },
+    "homepage": "https://citusdata.com/",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/citusdata/pg_cron.git",
+      "web": "https://github.com/citusdata/pg_cron"
+    }
+  },
+  "tags": [
+    "cron",
+    "background worker"
+  ],
+  "version": "1.0"
+}
