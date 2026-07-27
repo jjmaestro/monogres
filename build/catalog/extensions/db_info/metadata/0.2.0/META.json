@@ -1,0 +1,39 @@
+{
+  "abstract": "Extension to get information about the database: size, owner, name,tablespces, ext,  obj count,etc",
+  "description": "Extension to get information about the database: size, owner, name,tablespces, ext,  obj count,etc",
+  "generated_by": "Anthony R. Sotolongo Leon",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "<asotolongo@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "db_info",
+  "provides": {
+    "db_info": {
+      "abstract": "Extension to get information about the database: size, owner, name,tablespces, ext,  obj count,et",
+      "docfile": "README",
+      "file": "db_info--0.1.0.sql",
+      "version": "0.1.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "mailto": "asotolongo@gmail.com"
+    },
+    "homepage": "http://anthonysotolongo.wordpress.com",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/asotolongo/db_info.git",
+      "web": "https://github.com/asotolongo "
+    }
+  },
+  "tags": [
+    "info"
+  ],
+  "version": "0.1.0"
+}
