@@ -1,0 +1,56 @@
+{
+  "abstract": "RUM index access method",
+  "description": "RUM is an extended version of GIN (generalized inverted index) access method.  Unlike GIN, RUM stores additional information in posting lists/trees besides item pointers.  For example, those additional information might be lexemes positions or timestamps.  Thanks to that RUM accelerate certain types of queries in orders of magnitude.",
+  "generated_by": "Alexander Korotkov",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "Alexander Korotkov <a.korotkov@postgrespro.ru>",
+    "Oleg Bartunov <o.bartunov@postgrespro.ru>",
+    "Teodor Sigaev <teodor@postgrespro.ru>",
+    "Arthur Zakirov <a.zakirov@postgrespro.ru>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "RUM",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "PostgreSQL": "9.6.5"
+      },
+      "requires": {
+        "PostgreSQL": "9.6.0"
+      }
+    }
+  },
+  "provides": {
+    "rum": {
+      "abstract": "RUM index access method",
+      "docfile": "README.md",
+      "file": "rum--1.1.sql",
+      "version": "1.1.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/postgrespro/rum/issues"
+    },
+    "homepage": "https://github.com/postgrespro/rum",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/postgrespro/rum.git",
+      "web": "https://github.com/postgrespro/rum"
+    }
+  },
+  "tags": [
+    "index",
+    "search",
+    "GIN",
+    "full text",
+    "additional information"
+  ],
+  "version": "1.1.0"
+}
