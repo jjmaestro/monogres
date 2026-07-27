@@ -1,0 +1,51 @@
+{
+  "abstract": "PostgreSQL module for data reorganization",
+  "description": "Reorganize tables in PostgreSQL databases with minimal locks",
+  "license": "bsd",
+  "maintainer": [
+    "Beena Emerson <memissemerson@gmail.com>",
+    "Josh Kupershmidt <schmiddy@gmail.com>",
+    "Masahiko Sawada <sawada.mshk@gmail.com>",
+    "Daniele Varrazzo <daniele.varrazzo@gmail.com>",
+    "Artur Zakirov <zaartur@gmail.com>",
+    "Andreas Scherbaum <andreas@scherbaum.la>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_repack",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.5.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_repack": {
+      "abstract": "Reorganize tables in PostgreSQL databases with minimal locks",
+      "file": "lib/pg_repack.sql",
+      "version": "1.5.3"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/reorg/pg_repack/issues"
+    },
+    "homepage": "https://reorg.github.io/pg_repack",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/reorg/pg_repack.git",
+      "web": "https://github.com/reorg/pg_repack/"
+    }
+  },
+  "tags": [
+    "bloat",
+    "maintenance",
+    "vacuum",
+    "cluster"
+  ],
+  "version": "1.5.3"
+}
