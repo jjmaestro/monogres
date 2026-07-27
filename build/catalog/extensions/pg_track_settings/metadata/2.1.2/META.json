@@ -1,0 +1,42 @@
+{
+  "abstract": "A simple extension which keep track of postgresql settings modifications",
+  "generated_by": "Julien Rouhaud",
+  "license": "postgresql",
+  "maintainer": "Julien Rouhaud <julien.rouhaud@dalibo.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_track_settings",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_track_settings": {
+      "abstract": "A simple extension which keep track of postgresql settings modifications",
+      "docfile": "README.md",
+      "file": "pg_track_settings.sql",
+      "version": "__VERSION__"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/rjuju/pg_track_settings/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/rjuju/pg_track_settings.git",
+      "web": "http://github.com/rjuju/pg_track_settings/"
+    }
+  },
+  "tags": [
+    "monitoring",
+    "administration"
+  ],
+  "version": "__VERSION__"
+}
