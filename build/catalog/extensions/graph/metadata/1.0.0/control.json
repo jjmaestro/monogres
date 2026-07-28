@@ -1,0 +1,8 @@
+{
+  "comment": "graph: Sub-millisecond graph traversal for PostgreSQL",
+  "default_version": "@CARGO_VERSION@",
+  "module_pathname": "graph",
+  "relocatable": false,
+  "superuser": true,
+  "trusted": false
+}

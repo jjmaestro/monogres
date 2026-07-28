@@ -1,0 +1,41 @@
+{
+  "abstract": "Graph database superpowers for your existing Postgres",
+  "description": "pgGraph lets you run complex graph queries, like finding shortest paths, mapping relationships, and discovering networks, directly on your existing PostgreSQL tables using standard SQL. Postgres remains your single source of truth.",
+  "license": "apache_2_0",
+  "maintainer": [
+    "Damien Lim <damien@evokoa.com>",
+    "Dalton Prescott <dalton@evokoa.com>",
+    "Evokoa Team <team@evokoa.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgGraph",
+  "provides": {
+    "graph": {
+      "docfile": "README.md",
+      "file": "graph/graph.control",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/evokoa/pggraph/issues"
+    },
+    "homepage": "https://docs.evokoa.com/pggraph/",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/evokoa/pggraph.git",
+      "web": "https://github.com/evokoa/pggraph"
+    }
+  },
+  "tags": [
+    "graph",
+    "postgresql",
+    "extension",
+    "rust",
+    "pgrx"
+  ],
+  "version": "1.0.0"
+}
