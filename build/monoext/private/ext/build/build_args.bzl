@@ -5,8 +5,8 @@ Build-arg substitution shared by the external-extension build rules.
 that resolve to action-time sysroot paths, so a `repo.json` can name a path
 (e.g. a config tool at `{sysroot}/usr/bin/foo-config`) without hard-coding the
 action's sandbox layout. The token maps live here, not in the per-build-system
-rules, so `pgxs.bzl` / `cmake.bzl` stay generic engines that apply an opaque
-substitution table.
+rules, so each of them (`pgxs.bzl`, `cmake.bzl`, `pgrx.bzl`) stays a generic
+engine that applies an opaque substitution table.
 
 Each map's right-hand side references a bash local the corresponding build
 action defines in scope where the args are consumed. `$$` survives `.format()`
@@ -24,6 +24,13 @@ PGXS_ARG_SUBST = {
 # (`abs_pg_install_dir`).
 CMAKE_ARG_SUBST = {
     "{pg_config}": "$$abs_pg_install_dir/bin/pg_config",
+}
+
+# pgrx (cargo) tokens: resolve to `compile_extension()` locals in `pgrx.bzl`
+# (`abs_pg_install_dir`, `sysroot_dir`), the same two the PGXS path exposes.
+PGRX_ARG_SUBST = {
+    "{pg_config}": "$$abs_pg_install_dir/bin/pg_config",
+    "{sysroot}": "$$sysroot_dir",
 }
 
 def render_build_args(build_args, subst, indent):

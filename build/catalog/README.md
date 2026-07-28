@@ -24,6 +24,7 @@ flavor has its own directory with the same layout.
 | `extensions/<name>/patches/` | Source patches |
 | `extensions/<name>/tests/` | Scripts its `integration` tests run |
 | `extensions/<name>/introspect/` | Generated: the tests its build finds |
+| `extensions/<name>/cargo/` | A pgrx extension's locks, per version |
 | `extensions/contrib/` | Generated: contrib extensions |
 | `extensions/index.json` | Generated: every extension |
 | `locks/<hub>_pkgs.lock` | Generated: Debian packages for one hub |
@@ -69,7 +70,7 @@ An extension's `metadata`:
   `kind`, such as `regress`.
   A `manual` suite renders a placeholder that runs only by hand.
   An `integration` suite runs a script against several clusters.
-- `build_system`: `pgxs` (the default) or `cmake`.
+- `build_system`: `pgxs` (the default), `cmake` or `pgrx`.
 - `build_args`: `configure` flags or CMake `-D` entries, with tokens for
   paths inside the sysroot.
 - `remap_paths`: per sysroot `*-config` script, path substitutions, so the
@@ -82,6 +83,12 @@ ships. `control.json` holds the settings of its `.control` file, with
 Postgres's defaults for `superuser`, `trusted` and `relocatable` where the
 file leaves them out. `META.json` is its PGXN metadata, when it has one.
 Both keep upstream's text. Add and remove them with the version.
+
+## pgrx locks
+
+`extensions/<name>/cargo/<version>/Cargo.lock` is the lock that version
+builds with: cargo runs with `--locked`, and each crate the lock pins is
+fetched from crates.io by its `sha256`.
 
 ## Generated files
 
@@ -120,6 +127,7 @@ For a flavor, add its option sets to `metadata.introspect`, and
 regenerate the introspects, contrib and the index.
 For an extension, record its `metadata/<version>/` files, and extend
 `compatible_with`.
+For a pgrx extension, add its `cargo/<version>/Cargo.lock` too.
 If the Debian packages change, update the lock.
 
 ## Adding an extension
