@@ -78,6 +78,8 @@ An extension's `metadata`:
 - `crate_dir`: a pgrx crate's directory below the source root.
 - `build_data`: files a build script would download, each pinned by URL and
   `sha256`.
+- `sql_source`: the install SQL the archive ships, used instead of
+  generating it.
 
 ## Per-version metadata
 
