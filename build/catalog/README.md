@@ -76,6 +76,8 @@ An extension's `metadata`:
 - `remap_paths`: per sysroot `*-config` script, path substitutions, so the
   paths the script prints point inside the sysroot.
 - `crate_dir`: a pgrx crate's directory below the source root.
+- `build_data`: files a build script would download, each pinned by URL and
+  `sha256`.
 
 ## Per-version metadata
 
