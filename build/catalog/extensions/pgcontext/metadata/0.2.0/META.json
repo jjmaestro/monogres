@@ -1,0 +1,46 @@
+{
+  "abstract": "Vector and hybrid retrieval over authoritative PostgreSQL tables",
+  "description": "pgContext adds exact vector search, persisted HNSW, metadata-filtered ANN, and hybrid retrieval while PostgreSQL remains the source of truth.",
+  "license": "apache_2_0",
+  "maintainer": [
+    "Evokoa Team <team@evokoa.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgContext",
+  "provides": {
+    "pgcontext": {
+      "docfile": "README.md",
+      "file": "pgcontext.control",
+      "version": "0.2.0"
+    },
+    "pgcontext_pgvector": {
+      "docfile": "docs/user_guide/pgvector_coexist.md",
+      "file": "pgcontext_pgvector.control",
+      "version": "0.2.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/evokoa/pgcontext/issues"
+    },
+    "homepage": "https://github.com/evokoa/pgcontext",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/evokoa/pgcontext.git",
+      "web": "https://github.com/evokoa/pgcontext"
+    },
+    "x_documentation": "https://github.com/evokoa/pgcontext/tree/master/docs"
+  },
+  "tags": [
+    "vector",
+    "hnsw",
+    "postgresql",
+    "retrieval",
+    "rust",
+    "pgrx"
+  ],
+  "version": "0.2.0"
+}
