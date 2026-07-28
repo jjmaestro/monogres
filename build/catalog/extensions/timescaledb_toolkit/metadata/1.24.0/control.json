@@ -1,0 +1,8 @@
+{
+  "comment": "Library of analytical hyperfunctions, time-series pipelining, and other SQL utilities",
+  "default_version": "@CARGO_VERSION@",
+  "module_pathname": "$libdir/timescaledb_toolkit",
+  "relocatable": false,
+  "superuser": true,
+  "trusted": true
+}
