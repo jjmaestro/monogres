@@ -63,9 +63,10 @@ def create_monogres(
         deb_lock: Label of the deb lockfile (optional). When set, skips live
             Debian package resolution. See `//monoext/private/apt:apt_lock.bzl`.
         build_repo: Repo containing build rules (default `"monogres"`).
-        crates_declared: The crate pool's `{repo_name: sha256}`, mutated in
-            place. The pool hangs off no hub, so a caller that creates several
-            hubs passes ONE dict and they share it. A fresh dict when omitted.
+        crates_declared: The crate pool's `{repo_name: struct(sha256, crates)}`,
+            mutated in place. The pool hangs off no hub, so a caller that
+            creates several hubs passes ONE dict and they share it. A fresh dict
+            when omitted.
 
     Returns:
         List of created repo names (for `root_module_direct_deps`).

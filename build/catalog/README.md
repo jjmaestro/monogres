@@ -88,8 +88,10 @@ Both keep upstream's text. Add and remove them with the version.
 ## pgrx locks
 
 `extensions/<name>/cargo/<version>/Cargo.lock` is the lock that version
-builds with: cargo runs with `--locked`, and each crate the lock pins is
-fetched from crates.io by its `sha256`.
+builds with: cargo runs with `--locked`, and each crates.io crate the lock
+pins is fetched by its `sha256`. `git.json` beside it pins what the lock
+takes from git: per revision, the archive URL, its `sha256` and the
+directory of each crate in it.
 
 ## Generated files
 
