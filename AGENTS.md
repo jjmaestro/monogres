@@ -1,6 +1,6 @@
 # AGENTS.md
 
-PostgreSQL and its extensions, built with Bazel.
+PostgreSQL and its extensions, built with Bazel. Code map: `ARCHITECTURE.md`.
 Catalog data (`build/catalog/`): read `build/catalog/AGENTS.md` first.
 
 ## Environment
