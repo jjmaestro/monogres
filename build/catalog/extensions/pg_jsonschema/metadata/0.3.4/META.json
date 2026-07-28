@@ -1,0 +1,46 @@
+{
+  "abstract": "PostgreSQL extension providing JSON Schema validation",
+  "description": "pg_jsonschema is a PostgreSQL extension adding support for JSON schema validation on json and jsonb data types.",
+  "generated_by": "David E. Wheeler",
+  "license": "apache_2_0",
+  "maintainer": [
+    "Oliver Rice <github@oliverrice.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_jsonschema",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "12.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_jsonschema": {
+      "abstract": "PostgreSQL extension providing JSON Schema validation",
+      "docfile": "README.md",
+      "file": "pg_jsonschema.control",
+      "version": "0.3.4"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/supabase/pg_jsonschema/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/supabase/pg_jsonschema.git",
+      "web": "https://github.com/supabase/pg_jsonschema/"
+    }
+  },
+  "tags": [
+    "jsonschema",
+    "validation",
+    "json",
+    "jsonb"
+  ],
+  "version": "0.3.4"
+}
