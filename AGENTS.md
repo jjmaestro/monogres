@@ -22,6 +22,13 @@ Catalog data (`build/catalog/`): read `build/catalog/AGENTS.md` first.
   host arch's loader. Never disable it. `execvp(...): No such file or directory`
   means the chroot lacks a program or its interpreter: the mounts are in
   `build/.bazelrc.hermetic`.
+- Sandbox: it needs an unprivileged user namespace. Ubuntu 24.04+ denies
+  one (`kernel.apparmor_restrict_unprivileged_userns=1`), and Bazel then stops
+  with "no strategy with that identifier was registered". Fix it on the host:
+  `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`, persisted in
+  `/etc/sysctl.d/`, then `bazel shutdown`: Bazel probes the sandbox once per
+  server start. `docker exec --privileged` gives a non-root user nothing, and
+  `initdb` refuses to run as root.
 - Download proxy: optional, Docker only. See `build/.bazel_downloader.cfg.user.tmpl`.
   Each workspace that opts in needs its own copy.
 <!-- markdownlint-restore -->
