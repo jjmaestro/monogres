@@ -146,6 +146,82 @@
       "tag": "REL_16_0",
       "sha256": "f3ffaa5cbeefd3a6d426423e1001d01e543841946e5b13d4c8ebcad4434f2be8"
     },
+    "15.19": {
+      "tag": "REL_15_19",
+      "sha256": "f33933546ed137632db5cb631e1061ee40b19a48b8bac0d266d04e293714c79b"
+    },
+    "15.18": {
+      "tag": "REL_15_18",
+      "sha256": "0f6bb22e013731d95f5a3054a240e73e44f0809c54219e5964552e11ac0c8fba"
+    },
+    "15.17": {
+      "tag": "REL_15_17",
+      "sha256": "36740d63169edcd907722ae3ed7150ec4cfaa0ef40b7fd2b3c9a20101dcf7e60"
+    },
+    "15.16": {
+      "tag": "REL_15_16",
+      "sha256": "2d1c1897dc7d0d392483815edaa2c45297a73ba59a466ce86d690085baa015f8"
+    },
+    "15.15": {
+      "tag": "REL_15_15",
+      "sha256": "a588ab47ea0ee2fb6613efc24f773935f7361097fdb6410c8bbe664dc1720f5c"
+    },
+    "15.14": {
+      "tag": "REL_15_14",
+      "sha256": "bbb26f5ec880902a914e46cf498e8cd9113fb02b79c09b4d0d12431d64c956ab"
+    },
+    "15.13": {
+      "tag": "REL_15_13",
+      "sha256": "e6d02d9da913ae9a4c528a5cfcbb2f29a5666b65ef4c06c533ce7ee77c5dd5ac"
+    },
+    "15.12": {
+      "tag": "REL_15_12",
+      "sha256": "bb675eaf6ca93ddfc8ccc61c8fd494dbd249eab26f64432402d7f99a8d364c91"
+    },
+    "15.11": {
+      "tag": "REL_15_11",
+      "sha256": "154650f9a4cb5dab5e6ac29afb2ae2b6888354306b3999c33570076295f93d4f"
+    },
+    "15.10": {
+      "tag": "REL_15_10",
+      "sha256": "566928ec2112c674469b9437b1c4feac390d820634dcf042f6f31ed140018346"
+    },
+    "15.9": {
+      "tag": "REL_15_9",
+      "sha256": "0026350684ed1df212209db59940ff3238877cc823819a90153bc4e5d3729b07"
+    },
+    "15.8": {
+      "tag": "REL_15_8",
+      "sha256": "7f3002e80600b3ad4fde03030f060e9095389041a6471c98e5afb1190db7ef26"
+    },
+    "15.7": {
+      "tag": "REL_15_7",
+      "sha256": "7b2c9bd9c76beb9432681ace1983081e67595639c9e6bae20d8b2a92d93f9b59"
+    },
+    "15.6": {
+      "tag": "REL_15_6",
+      "sha256": "758070137f048bb86e85cc555968adef7b83785c3554240b0dcabde86e20dabf"
+    },
+    "15.5": {
+      "tag": "REL_15_5",
+      "sha256": "650e2fb3f107e73ff0a72d4098c189e8ea8ded5983cd98fc332a28b8208ff905"
+    },
+    "15.4": {
+      "tag": "REL_15_4",
+      "sha256": "9f548283154957000953999c7505faab3b94fab49dd0feddf79a0f6765a6c490"
+    },
+    "15.3": {
+      "tag": "REL_15_3",
+      "sha256": "0e4137003bfdad155961548c0b98bd6eb69e22733a0411ff160552bcbcdae573"
+    },
+    "15.2": {
+      "tag": "REL_15_2",
+      "sha256": "1e85dd4272b860d68dd553b7b4e3c95ad9cb80a40c8b1cdea4c512af7233bf21"
+    },
+    "15.1": {
+      "tag": "REL_15_1",
+      "sha256": "40b0f49f86ca545bd0d51cbdd665d12dabb080a7857e6007954bed30222edeec"
+    },
     "15.0": {
       "tag": "REL_15_0",
       "sha256": "b4937daad68d46fb7fe355e588fad1dd8815d157fed22988403502061a103d90"
@@ -408,6 +484,120 @@
         "regular": "//catalog/postgres/introspect:postgres~16.0~regular.json",
         "full": "//catalog/postgres/introspect:postgres~16.0~full.json"
       },
+      "15.19": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.19~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.19~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.19~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.19~full.json"
+      },
+      "15.18": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.18~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.18~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.18~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.18~full.json"
+      },
+      "15.17": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.17~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.17~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.17~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.17~full.json"
+      },
+      "15.16": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.16~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.16~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.16~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.16~full.json"
+      },
+      "15.15": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.15~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.15~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.15~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.15~full.json"
+      },
+      "15.14": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.14~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.14~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.14~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.14~full.json"
+      },
+      "15.13": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.13~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.13~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.13~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.13~full.json"
+      },
+      "15.12": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.12~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.12~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.12~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.12~full.json"
+      },
+      "15.11": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.11~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.11~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.11~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.11~full.json"
+      },
+      "15.10": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.10~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.10~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.10~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.10~full.json"
+      },
+      "15.9": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.9~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.9~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.9~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.9~full.json"
+      },
+      "15.8": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.8~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.8~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.8~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.8~full.json"
+      },
+      "15.7": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.7~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.7~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.7~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.7~full.json"
+      },
+      "15.6": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.6~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.6~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.6~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.6~full.json"
+      },
+      "15.5": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.5~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.5~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.5~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.5~full.json"
+      },
+      "15.4": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.4~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.4~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.4~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.4~full.json"
+      },
+      "15.3": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.3~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.3~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.3~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.3~full.json"
+      },
+      "15.2": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.2~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.2~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.2~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.2~full.json"
+      },
+      "15.1": {
+        "barebones": "//catalog/postgres/introspect:postgres~15.1~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~15.1~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~15.1~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~15.1~full.json"
+      },
       "15.0": {
         "barebones": "//catalog/postgres/introspect:postgres~15.0~barebones.json",
         "minimal": "//catalog/postgres/introspect:postgres~15.0~minimal.json",
@@ -478,15 +668,15 @@
       },
       {
         "label": "//catalog/postgres/patches:0010-15.0-backport-fix-typos-in-comments-code-and-documentation.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.2/*"
       },
       {
         "label": "//catalog/postgres/patches:0011-15.0-backport-fix-leak-of-llvm-fatal-on-oom-section-counter.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.4/*"
       },
       {
         "label": "//catalog/postgres/patches:0012-15.0-backport-jit-support-opaque-pointers-in-llvm-16.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.5/*"
       },
       {
         "label": "//catalog/postgres/patches:0012-16.0-backport-jit-support-opaque-pointers-in-llvm-16.patch",
@@ -494,7 +684,7 @@
       },
       {
         "label": "//catalog/postgres/patches:0013-15.0-backport-jit-supply-llvmglobalgetvaluetype-for-llvm-8.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.5/*"
       },
       {
         "label": "//catalog/postgres/patches:0013-16.0-backport-jit-supply-llvmglobalgetvaluetype-for-llvm-8.patch",
@@ -502,7 +692,7 @@
       },
       {
         "label": "//catalog/postgres/patches:0014-15.0-backport-jit-changes-for-llvm-17.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.5/*"
       },
       {
         "label": "//catalog/postgres/patches:0014-16.0-backport-jit-changes-for-llvm-17.patch",
@@ -510,7 +700,7 @@
       },
       {
         "label": "//catalog/postgres/patches:0015-15.0-backport-llvmjit-use-explicit-llvmcontextref-for-inlining.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.6/*"
       },
       {
         "label": "//catalog/postgres/patches:0015-16.0-backport-llvmjit-use-explicit-llvmcontextref-for-inlining.patch",
@@ -518,7 +708,7 @@
       },
       {
         "label": "//catalog/postgres/patches:0016-15.0-backport-track-llvm-18-changes.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.6/*"
       },
       {
         "label": "//catalog/postgres/patches:0016-16.0-backport-track-llvm-18-changes.patch",
@@ -526,7 +716,7 @@
       },
       {
         "label": "//catalog/postgres/patches:0017-15.0-backport-fix-illegal-attribute-propagation-in-llvm-jit.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.7/*"
       },
       {
         "label": "//catalog/postgres/patches:0017-16.0-backport-fix-illegal-attribute-propagation-in-llvm-jit.patch",
@@ -534,7 +724,7 @@
       },
       {
         "label": "//catalog/postgres/patches:0018-15.0-backport-monkey-patch-llvm-code-to-fix-arm-relocation-bug.patch",
-        "spec": "15.0/*"
+        "spec": ">=15.0,<15.9/*"
       },
       {
         "label": "//catalog/postgres/patches:0018-16.0-backport-monkey-patch-llvm-code-to-fix-arm-relocation-bug.patch",
