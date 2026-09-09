@@ -85,6 +85,34 @@
           "share/extension/bool_plperlu--1.0.sql",
           "share/extension/bool_plperlu.control"
         ],
+        "16.12": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "16.13": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "16.14": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "16.15": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
         "16.2": [
           "lib/bool_plperl.so",
           "share/extension/bool_plperl--1.0.sql",
@@ -155,6 +183,20 @@
           "share/extension/bool_plperlu--1.0.sql",
           "share/extension/bool_plperlu.control"
         ],
+        "17.10": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "17.11": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
         "17.2": [
           "lib/bool_plperl.so",
           "share/extension/bool_plperl--1.0.sql",
@@ -197,6 +239,20 @@
           "share/extension/bool_plperlu--1.0.sql",
           "share/extension/bool_plperlu.control"
         ],
+        "17.8": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "17.9": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
         "18.0": [
           "lib/bool_plperl.so",
           "share/extension/bool_plperl--1.0.sql",
@@ -205,6 +261,34 @@
           "share/extension/bool_plperlu.control"
         ],
         "18.1": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "18.2": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "18.3": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "18.4": [
+          "lib/bool_plperl.so",
+          "share/extension/bool_plperl--1.0.sql",
+          "share/extension/bool_plperl.control",
+          "share/extension/bool_plperlu--1.0.sql",
+          "share/extension/bool_plperlu.control"
+        ],
+        "18.6": [
           "lib/bool_plperl.so",
           "share/extension/bool_plperl--1.0.sql",
           "share/extension/bool_plperl.control",
@@ -259,6 +343,10 @@
       "16.1",
       "16.10",
       "16.11",
+      "16.12",
+      "16.13",
+      "16.14",
+      "16.15",
       "16.2",
       "16.3",
       "16.4",
@@ -269,14 +357,22 @@
       "16.9",
       "17.0",
       "17.1",
+      "17.10",
+      "17.11",
       "17.2",
       "17.3",
       "17.4",
       "17.5",
       "17.6",
       "17.7",
+      "17.8",
+      "17.9",
       "18.0",
-      "18.1"
+      "18.1",
+      "18.2",
+      "18.3",
+      "18.4",
+      "18.6"
     ]
   }
 }
