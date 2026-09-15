@@ -122,9 +122,15 @@ PL_LANGUAGES = {
 # The paths use "lib/" instead of "lib/{cpu}-linux-gnu/" because the meson
 # builds configure libdir = "lib" (in build_options/pg.bzl) rather than Debian's
 # default multiarch libdir.
+#
+# The sepgsql override starts at 16.0. A make build never put `sepgsql.sql` in
+# `share/extension`: every 15.x tree installs it under `share/contrib`. So do
+# the flavors, whose versions (ivorysql 3.0, babelfish 4.0, openhalo 1beta1) all
+# read as "< 16.7" to a PostgreSQL version spec. Only meson got the directory
+# wrong, and only until 16.7.
 CONTRIB_INSTALLED_PATHS_OVERRIDE = {
     "sepgsql": {
-        "<16.7": [
+        ">=16.0,<16.7": [
             "lib/sepgsql.so",
             "share/extension/sepgsql.sql",
         ],
