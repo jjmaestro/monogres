@@ -829,7 +829,6 @@
               "libicu72",
               "libkrb5-3",
               "libldap-2.5-0",
-              "libllvm14",
               "liblz4-1",
               "libnuma1",
               "libossp-uuid16",
@@ -842,7 +841,6 @@
               "libxml2",
               "libxslt1.1",
               "libzstd1",
-              "llvm-14-runtime",
               "ncurses-term",
               "tzdata",
               "zlib1g"
@@ -859,7 +857,6 @@
               "libicu76",
               "libkrb5-3",
               "libldap2",
-              "libllvm19",
               "liblz4-1",
               "libnuma1",
               "libossp-uuid16",
@@ -872,7 +869,6 @@
               "libxml2",
               "libxslt1.1",
               "libzstd1",
-              "llvm-19-runtime",
               "ncurses-term",
               "tzdata",
               "zlib1g"
@@ -893,6 +889,26 @@
               "libipc-run-perl",
               "libtext-trim-perl"
             ]
+          }
+        }
+      }
+    },
+    "option_deps": {
+      "llvm": {
+        "runtime": {
+          "debian": {
+            "12": {
+              "*": [
+                "libllvm14",
+                "llvm-14-runtime"
+              ]
+            },
+            "13": {
+              "*": [
+                "libllvm19",
+                "llvm-19-runtime"
+              ]
+            }
           }
         }
       }
