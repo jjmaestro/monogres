@@ -834,8 +834,6 @@
               "libnuma1",
               "libossp-uuid16",
               "libpam0g",
-              "libperl5.36",
-              "libpython3.11",
               "libselinux1",
               "libssl3",
               "libsystemd0",
@@ -846,8 +844,6 @@
               "libzstd1",
               "llvm-14-runtime",
               "ncurses-term",
-              "tcl",
-              "tcl8.6",
               "tzdata",
               "zlib1g"
             ]
@@ -868,8 +864,6 @@
               "libnuma1",
               "libossp-uuid16",
               "libpam0g",
-              "libperl5.40",
-              "libpython3.13",
               "libselinux1",
               "libssl3",
               "libsystemd0",
@@ -880,8 +874,6 @@
               "libzstd1",
               "llvm-19-runtime",
               "ncurses-term",
-              "tcl",
-              "tcl8.6",
               "tzdata",
               "zlib1g"
             ]
