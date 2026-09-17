@@ -1,0 +1,43 @@
+{
+  "abstract": "Extension to add Global Temporary Tables feature to PostgreSQL.",
+  "generated_by": "Gilles Darold",
+  "license": "postgresql",
+  "maintainer": "Gilles Darold <gilles@darold.net>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgtt",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "12.0"
+      }
+    }
+  },
+  "provides": {
+    "pgtt": {
+      "abstract": "Extension to manage Global Temporary Tables",
+      "docfile": "doc/pgtt.md",
+      "file": "sql/pgtt--4.6.0.sql",
+      "version": "4.6.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/darold/pgtt/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/darold/pgtt.git",
+      "web": "https://github.com/darold/pgtt.git"
+    }
+  },
+  "tags": [
+    "global",
+    "temporary",
+    "table"
+  ],
+  "version": "4.6.0"
+}

@@ -1,0 +1,58 @@
+{
+  "abstract": "Temporal Tables Extension",
+  "description": "This extension provides support for temporal tables. System-period data versioning (also known as transaction time or system time) allows you to specify that old rows are archived into another table (that is called the history table).",
+  "generated_by": "Vladislav Arkhipov",
+  "license": "bsd",
+  "maintainer": [
+    "Vladislav Arkhipov <vlad@arkhipov.ru>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "temporal_tables",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": ">= 9.2.0"
+      }
+    }
+  },
+  "provides": {
+    "temporal_tables": {
+      "abstract": "Temporal Tables Extension",
+      "docfile": "README.md",
+      "file": "temporal_tables--1.2.2.sql",
+      "version": "1.2.2"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/arkhipov/temporal_tables/issues"
+    },
+    "homepage": "https://arkhipov.ru",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/arkhipov/temporal_tables.git",
+      "web": "https://github.com/arkhipov/temporal_tables"
+    }
+  },
+  "tags": [
+    "temporal database",
+    "temporal table",
+    "temporal",
+    "system-period data versioning",
+    "system-versioned table",
+    "system time",
+    "transaction time",
+    "table audit",
+    "history table",
+    "time travel",
+    "audit",
+    "versioning",
+    "snapshot",
+    "flashback"
+  ],
+  "version": "1.2.2"
+}

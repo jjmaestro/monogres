@@ -1,0 +1,49 @@
+{
+  "abstract": "timeout for idle database session",
+  "generated_by": "Pierre Forstmann",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "Pierre Forstmann"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_timeout",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "PostgreSQL": "9.5.21"
+      },
+      "requires": {
+        "PostgreSQL": "9.5.21"
+      }
+    }
+  },
+  "provides": {
+    "pg_queryid": {
+      "abstract": "timeout for database session",
+      "docfile": "README.md",
+      "file": "pg_timeout.c",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/pierreforstmann/pg_timeout/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/pierreforstmann/pg_timeout.git",
+      "web": "https://github.com/pierreforstmann/pg_timeout"
+    }
+  },
+  "tags": [
+    "timeout",
+    "idle",
+    "session"
+  ],
+  "version": "1.0.0"
+}

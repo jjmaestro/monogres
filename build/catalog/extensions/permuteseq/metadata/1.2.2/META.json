@@ -1,0 +1,41 @@
+{
+  "abstract": "Extension to manage scalable pseudo-random permutations of sequences",
+  "license": "postgresql",
+  "maintainer": "Daniel Vérité <daniel@manitou-mail.org>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "permuteseq",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "permuteseq": {
+      "abstract": "Extension to manage scalable pseudo-random permutations of sequences",
+      "file": "sql/permuteseq--1.2.sql",
+      "version": "1.2.2"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/dverite/permuteseq/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/dverite/permuteseq.git",
+      "web": "https://github.com/dverite/permuteseq"
+    }
+  },
+  "tags": [
+    "sequence",
+    "feistel",
+    "crypto"
+  ],
+  "version": "1.2.2"
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "xocolatl",
+      "name": "periods",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.2.3": {
+      "sha256": "2104b4a1ecf682ef499a13119ecdf5e511839d6164bfb18d04db014efa922831"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.2.3": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "btree_gist"
+      ],
+      "smoke": {
+        "extensions": [
+          "periods"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}

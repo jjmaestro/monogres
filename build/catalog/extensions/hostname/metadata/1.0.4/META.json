@@ -1,0 +1,43 @@
+{
+  "abstract": "Get the server host name",
+  "description": "Provides a function that returns the host name of the database server.",
+  "generated_by": "David E. Wheeler",
+  "license": "postgresql",
+  "maintainer": "David E. Wheeler <david@justatheory.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "hostname",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.0.0"
+      }
+    }
+  },
+  "provides": {
+    "hostname": {
+      "abstract": "Get the server host name",
+      "docfile": "doc/hostname.mmd",
+      "file": "sql/hostname.sql",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/theory/pg-hostname/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/theory/pg-hostname.git",
+      "web": "http://github.com/theory/pg-hostname/"
+    }
+  },
+  "tags": [
+    "hostname",
+    "host",
+    "gethostbyname"
+  ],
+  "version": "1.0.4"
+}

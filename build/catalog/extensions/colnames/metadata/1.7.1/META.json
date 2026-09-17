@@ -1,0 +1,53 @@
+{
+  "abstract": "Lists the column names in a PostgreSQL RECORD value",
+  "generated_by": "David E. Wheeler",
+  "license": "postgresql",
+  "maintainer": [
+    "Andrew Gierth <andrew@tao11.riddles.org.uk>",
+    "David E. Wheeler <david@justatheory.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "colnames",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "8.2.0"
+      }
+    },
+    "test": {
+      "requires": {
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "colnames": {
+      "abstract": "Lists the column names in a PostgreSQL RECORD value",
+      "docfile": "doc/colnames.md",
+      "file": "sql/colnames.sql",
+      "version": "1.7.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/theory/colnames/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/theory/colnames.git",
+      "web": "http://github.com/theory/colnames/"
+    }
+  },
+  "tags": [
+    "column names",
+    "columns",
+    "colnames",
+    "record",
+    "row",
+    "composite"
+  ],
+  "version": "1.7.1"
+}

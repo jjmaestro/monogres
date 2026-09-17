@@ -1,0 +1,50 @@
+{
+  "abstract": "Run SQL queries in background workers with autonomous transactions",
+  "description": "pg_background is a PostgreSQL extension that executes SQL commands in background worker processes. Workers run inside the PostgreSQL server with their own transactions, enabling asynchronous SQL execution without blocking the client session, autonomous transactions that commit or roll back independently of the caller, and an observable worker lifecycle with explicit launch, wait, cancel, and detach semantics. Includes a v2 cookie-protected API, structured error returns, worker labels, batch operations, and convenience helpers like pg_background_run_v2() and pg_background_outcome_v2().",
+  "generated_by": "Vibhor Kumar",
+  "license": "postgresql",
+  "maintainer": [
+    "Vibhor Kumar <vibhor.kumar@enterprisedb.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_background",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "14.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_background": {
+      "abstract": "Run SQL queries in background workers",
+      "docfile": "README.md",
+      "file": "pg_background--2.0.sql",
+      "version": "2.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/vibhorkum/pg_background/issues"
+    },
+    "homepage": "https://github.com/vibhorkum/pg_background",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/vibhorkum/pg_background.git",
+      "web": "https://github.com/vibhorkum/pg_background"
+    }
+  },
+  "tags": [
+    "background",
+    "worker",
+    "asynchronous",
+    "autonomous transaction",
+    "background worker",
+    "async",
+    "spi"
+  ],
+  "version": "2.0.0"
+}

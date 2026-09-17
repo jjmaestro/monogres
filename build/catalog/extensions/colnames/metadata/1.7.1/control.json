@@ -1,0 +1,8 @@
+{
+  "comment": "Lists the column names in a PostgreSQL RECORD value",
+  "default_version": "1.7.0",
+  "module_pathname": "colnames",
+  "relocatable": true,
+  "superuser": true,
+  "trusted": false
+}

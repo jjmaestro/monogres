@@ -1,0 +1,54 @@
+{
+  "abstract": "Oracle's compatibility functions and packages",
+  "description": "This module allows use a well known Oracle's functions and packages inside PostgreSQL",
+  "generated_by": "Pavel Stehule",
+  "license": "bsd",
+  "maintainer": [
+    "Pavel Stehule <pavel.stehule@gmail.com>",
+    "Takahiro Itagaki <itagaki.takahiro@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "orafce",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "PostgreSQL": "18.0.0"
+      },
+      "requires": {
+        "PostgreSQL": "13.0.0",
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "orafce": {
+      "abstract": "Oracle's compatibility functions and packages",
+      "docfile": "README.orafce",
+      "file": "sql/orafce.sql",
+      "version": "4.16.9"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "homepage": "http://www.pgsql.cz/index.php/Oracle_functionality_%28en%29",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/orafce/orafce",
+      "web": "https://github.com/orafce/orafce"
+    }
+  },
+  "tags": [
+    "oracle",
+    "compatibility",
+    "user function",
+    "custom function",
+    "intrerprocess communication",
+    "read from file",
+    "write to file",
+    "bussiness calendar"
+  ],
+  "version": "4.16.9"
+}
