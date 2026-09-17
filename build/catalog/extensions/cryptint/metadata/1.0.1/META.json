@@ -1,0 +1,39 @@
+{
+  "abstract": "Extension implementing Skip32 and XTEA encryption for integers",
+  "license": "postgresql",
+  "maintainer": "Daniel Vérité <daniel@manitou-mail.org>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "cryptint",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "cryptint": {
+      "abstract": "Extension implementing Skip32 and XTEA encryption for integers",
+      "file": "sql/cryptint--1.0.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/dverite/cryptint/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/dverite/cryptint.git",
+      "web": "https://github.com/dverite/cryptint"
+    }
+  },
+  "tags": [
+    "crypto",
+    "sequence"
+  ],
+  "version": "1.0.1"
+}

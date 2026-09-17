@@ -1,0 +1,46 @@
+{
+  "abstract": "turn an array into a set of (element_number, element) pairs",
+  "description": "Fast unnest of a PostgreSQL array, with row number added",
+  "generated_by": "Andrew Dunstan",
+  "license": "postgresql",
+  "maintainer": [
+    "Andrew Dunstan <andrew@dunslane.net>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "unnest_ordinality",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": ">= 9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "unnest_ordinality": {
+      "abstract": "turn an array into a set of (element_number, element) pairs",
+      "docfile": "doc/unnest_ordinality.md",
+      "file": "sql/unnest_ordinality.sql",
+      "version": "1.0.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/pgexperts/unnest_ordinality/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/pgexperts/unnest_ordinality.git",
+      "web": "https://github.com/pgexperts/unnest_ordinality"
+    }
+  },
+  "tags": [
+    "array",
+    "unnest",
+    "ordinality",
+    "row_number"
+  ],
+  "version": "1.0.1"
+}

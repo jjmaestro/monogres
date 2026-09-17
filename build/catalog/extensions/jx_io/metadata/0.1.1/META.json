@@ -1,0 +1,46 @@
+{
+  "abstract": "This PostgreSQL extension implements  functions to export/import JSON ann XML from/to PostgreSQL ",
+  "description": "This PostgreSQL extension implements  functions to export/import JSON ann XML from/to PostgreSQL",
+  "generated_by": "Anthony R. Sotolongo Leon",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": "Anthony <asotolongo@gmail.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "jx_io",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.2.0"
+      }
+    }
+  },
+  "provides": {
+    "jx_io": {
+      "abstract": "This PostgreSQL extension implements  functions to export/import JSON ann XML from/to PostgreSQL",
+      "docfile": "README",
+      "file": "jx_io--0.1.1.sql",
+      "version": "0.1.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "mailto": "asotolongo@gmail.com"
+    },
+    "homepage": "http://anthonysotolongo.wordpress.com",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/asotolongo/jx_io.git",
+      "web": "https://github.com/asotolongo "
+    }
+  },
+  "tags": [
+    "json",
+    "xml",
+    "datatype"
+  ],
+  "version": "0.1.1"
+}

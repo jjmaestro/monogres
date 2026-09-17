@@ -1,0 +1,8 @@
+{
+  "comment": "Full-text search with BM25 ranking",
+  "default_version": "1.4.0",
+  "module_pathname": "$libdir/pg_textsearch",
+  "relocatable": false,
+  "superuser": true,
+  "trusted": false
+}

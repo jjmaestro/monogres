@@ -1,0 +1,42 @@
+{
+  "abstract": "A json document store",
+  "description": "Bedquilt is a json document store built on PostgreSQL",
+  "generated_by": "Shane Kilkelly",
+  "license": "mit",
+  "maintainer": [
+    "Shane Kilkelly <shane+bedquiltdb@kilkelly.me>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "bedquilt",
+  "provides": {
+    "bedquilt": {
+      "abstract": "A json object store",
+      "docfile": "doc/api_docs.md",
+      "file": "sql/bedquilt.sql",
+      "version": "{{VERSION}}"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/BedquiltDB/bedquilt-core/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/BedquiltDB/bedquilt-core",
+      "web": "http://bedquiltdb.github.io"
+    }
+  },
+  "tags": [
+    "json",
+    "object store",
+    "document store",
+    "jsonb",
+    "json store",
+    "bedquilt",
+    "bedquiltdb"
+  ],
+  "version": "{{VERSION}}"
+}

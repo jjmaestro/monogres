@@ -1,0 +1,35 @@
+{
+  "abstract": "Table partitioning by foreign key utility for PostgreSQL",
+  "description": "pg_fkpart is a PostgreSQL extension to partition tables following a foreign key of a table.",
+  "license": "gpl_2",
+  "maintainer": "Nicolas Relange <nrelange@lemoinetechnologies.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_fkpart",
+  "provides": {
+    "pg_fkpart": {
+      "abstract": "Table partitioning by foreign key extension",
+      "docfile": "README.md",
+      "file": "pg_fkpart--1.7.sql",
+      "version": "1.7.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/lemoineat/pg_fkpart/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/lemoineat/pg_fkpart.git",
+      "web": "https://github.com/lemoineat/pg_fkpart"
+    }
+  },
+  "tags": [
+    "partitioning",
+    "table partitioning",
+    "foreign key"
+  ],
+  "version": "1.7.0"
+}

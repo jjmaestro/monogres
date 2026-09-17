@@ -1,0 +1,54 @@
+{
+  "abstract": "A semantic version data type",
+  "description": "A Postgres data type for the Semantic Version format with support for btree and hash indexing.",
+  "generated_by": "David E. Wheeler",
+  "license": "postgresql",
+  "maintainer": [
+    "David E. Wheeler <david@justatheory.com>",
+    "Sam Vilain <sam@vilain.net>",
+    "Tom Davis <tom@recursivedream.com>",
+    "Xavier Caron <xcaron@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "semver",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.2.0"
+      }
+    },
+    "test": {
+      "requires": {
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "semver": {
+      "abstract": "A semantic version data type",
+      "docfile": "doc/semver.md",
+      "file": "sql/semver.sql",
+      "version": "0.41.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/theory/pg-semver/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/theory/pg-semver.git",
+      "web": "https://github.com/theory/pg-semver/"
+    }
+  },
+  "tags": [
+    "semantic version",
+    "semver",
+    "version",
+    "version number"
+  ],
+  "version": "0.41.0"
+}

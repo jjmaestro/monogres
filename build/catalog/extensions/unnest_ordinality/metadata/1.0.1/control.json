@@ -1,0 +1,8 @@
+{
+  "comment": "unnest function with ordinality",
+  "default_version": "1.0.1",
+  "module_pathname": "$libdir/unnest_ordinality",
+  "relocatable": true,
+  "superuser": true,
+  "trusted": false
+}

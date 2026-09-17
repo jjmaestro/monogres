@@ -7,3 +7,7 @@
 CPY = "CPY"
 # brin is a PostgreSQL access method (BRIN index) + regress test name
 brin = "brin"
+
+[default]
+# 2ndQuadrant is a company name, the GitHub organization of some extensions
+extend-ignore-re = ["2ndQuadrant"]
