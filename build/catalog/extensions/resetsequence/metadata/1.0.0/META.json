@@ -1,0 +1,30 @@
+{
+  "abstract": "Functions to reset sequences",
+  "description": "The module implements a bunch of utility functions that reset sequences to the values that are actually used in table columns linked to them.",
+  "license": "postgresql",
+  "maintainer": "Álvaro Herrera <alvherre@commandprompt.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "resetsequence",
+  "provides": {
+    "resetsequence": {
+      "abstract": "Functions to reset sequences",
+      "docfile": "README.md",
+      "file": "resetsequence--1.0.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "tags": [
+    "reset",
+    "sequences",
+    "function",
+    "functions",
+    "utility",
+    "maintenance",
+    "administration",
+    "resetsequence"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,8 @@
+{
+  "comment": "generate_series() for pure date values",
+  "default_version": "1.0.0",
+  "module_pathname": "$libdir/generate_date_series",
+  "relocatable": true,
+  "superuser": true,
+  "trusted": false
+}

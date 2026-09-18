@@ -1,0 +1,7 @@
+{
+  "comment": "jsonb deep sum",
+  "default_version": "0.0.2",
+  "relocatable": false,
+  "superuser": true,
+  "trusted": false
+}

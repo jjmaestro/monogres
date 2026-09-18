@@ -1,0 +1,36 @@
+{
+  "abstract": "Generator of short, unique, textual ids",
+  "description": "Function to be used as default value, generating random, textual, id",
+  "generated_by": "Hubert depesz Lubaczewski",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "<depesz@depesz.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "short_ids",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.2.0"
+      }
+    }
+  },
+  "provides": {
+    "short_ids": {
+      "abstract": "Generator of short, unique, textual ids",
+      "docfile": "README",
+      "file": "short_ids--0.1.0.sql",
+      "version": "0.1.0"
+    }
+  },
+  "tags": [
+    "default",
+    "random"
+  ],
+  "version": "0.1.0"
+}

@@ -1,0 +1,27 @@
+{
+  "abstract": "Sum jsonbs recursively",
+  "description": "jsonb_deep_sum offers functions to sum jsonb recursively",
+  "license": "mit",
+  "maintainer": "Furstenheim <furstenheim@gmail.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "jsonb_deep_sum",
+  "provides": {
+    "jsonb_deep_sum": {
+      "file": "jsonb_deep_sum--0.0.2.sql",
+      "version": "0.0.2"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/furstenheim/jsonb_deep_sum"
+    }
+  },
+  "tags": [
+    "jsonb"
+  ],
+  "version": "0.0.2"
+}

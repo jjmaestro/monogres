@@ -1,0 +1,7 @@
+{
+  "comment": "type for storing 128-bit binary data inline",
+  "default_version": "1.0.1",
+  "relocatable": true,
+  "superuser": true,
+  "trusted": false
+}

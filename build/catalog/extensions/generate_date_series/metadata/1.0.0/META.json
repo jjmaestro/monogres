@@ -1,0 +1,45 @@
+{
+  "abstract": "generate_series() for date types",
+  "description": "a generate_series()-like function that takes date ranges and integer intervals (in number of days)",
+  "generated_by": "Corey Huinker",
+  "license": "postgresql",
+  "maintainer": [
+    "Corey Huinker <corey.huinker@moat.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "generate_date_series",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.2.0"
+      }
+    }
+  },
+  "provides": {
+    "generate_date_series": {
+      "abstract": "generate_series() for date types",
+      "docfile": "doc/generate_date_series.md",
+      "file": "sql/generate_date_series.sql",
+      "version": "1.0.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/moat/generate_date_series/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/moat/generate_date_series.git",
+      "web": "https://github.com/moat/generate_date_series"
+    }
+  },
+  "tags": [
+    "parallel",
+    "meta"
+  ],
+  "version": "1.0.0"
+}
