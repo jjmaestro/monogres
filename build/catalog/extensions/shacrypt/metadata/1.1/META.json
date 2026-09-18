@@ -1,0 +1,42 @@
+{
+  "abstract": "Extension to hash passwords with SHA256-CRYPT and SHA512-CRYPT",
+  "license": "postgresql",
+  "maintainer": "Daniel Vérité <daniel@manitou-mail.org>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "shacrypt",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "shacrypt": {
+      "abstract": "Extension to manage scalable pseudo-random permutations of sequences",
+      "file": "sql/shacrypt--1.1.sql",
+      "version": "1.1.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/dverite/postgres-shacrypt/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/dverite/postgres-shacrypt.git",
+      "web": "https://github.com/dverite/postgres-shacrypt"
+    }
+  },
+  "tags": [
+    "crypt",
+    "hash",
+    "sha256-crypt",
+    "sha512-crypt"
+  ],
+  "version": "1.1.0"
+}

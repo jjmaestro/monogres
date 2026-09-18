@@ -1,0 +1,50 @@
+{
+  "abstract": "Postgres extension for libsodium functions",
+  "description": "pgsodium is a PostgreSQL extension that exposes modern libsodium based cryptographic functions to SQL.",
+  "generated_by": "David E. Wheeler",
+  "license": "postgresql",
+  "maintainer": [
+    "Michel Pelletier <pelletier.michel@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgsodium",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "11.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pgsodium": {
+      "abstract": "Postgres extension for libsodium functions",
+      "docfile": "README.md",
+      "file": "src/pgsodium.h",
+      "version": "3.1.9"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/michelp/pgsodium/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/michelp/pgsodium.git",
+      "web": "https://github.com/michelp/pgsodium/"
+    }
+  },
+  "tags": [
+    "sodium",
+    "crypto",
+    "cryptography",
+    "encryption",
+    "random",
+    "asymmetric encryption",
+    "public key"
+  ],
+  "version": "3.1.9"
+}

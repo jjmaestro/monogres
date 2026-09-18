@@ -1,0 +1,7 @@
+{
+  "comment": "jsonb schema validator",
+  "default_version": "0.1.4",
+  "relocatable": false,
+  "superuser": true,
+  "trusted": false
+}

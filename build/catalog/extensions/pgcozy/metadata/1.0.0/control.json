@@ -1,0 +1,11 @@
+{
+  "comment": "Extension for pre-warming shared buffers according to previous pg_buffercache snapshots for PostgreSQL.",
+  "default_version": "1.0",
+  "relocatable": false,
+  "requires": [
+    "pg_prewarm",
+    "pg_buffercache"
+  ],
+  "superuser": true,
+  "trusted": false
+}

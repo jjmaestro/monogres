@@ -1,0 +1,28 @@
+{
+  "abstract": "Validate json schemas",
+  "description": "Validate the integrity of jsons in the database making sure they validate against an schema",
+  "license": "mit",
+  "maintainer": "Furstenheim <furstenheim@gmail.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "is_jsonb_valid",
+  "provides": {
+    "jsonb_deep_sum": {
+      "file": "is_jsonb_valid--0.1.4.sql",
+      "version": "0.1.4"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/furstenheim/is_jsonb_valid"
+    }
+  },
+  "tags": [
+    "jsonb",
+    "json"
+  ],
+  "version": "0.1.4"
+}

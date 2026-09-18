@@ -1,0 +1,41 @@
+{
+  "abstract": "Extension to expose functionality from the ICU (Unicode) library",
+  "license": "postgresql",
+  "maintainer": "Daniel Vérité <daniel@manitou-mail.org>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "icu_ext",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "10.0.0"
+      }
+    }
+  },
+  "provides": {
+    "icu_ext": {
+      "abstract": "Extension to expose functionality from the ICU (Unicode) library",
+      "file": "sql/icu_ext--1.3.sql",
+      "version": "1.11.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/dverite/icu_ext/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/dverite/icu_ext.git",
+      "web": "https://github.com/dverite/icu_ext"
+    }
+  },
+  "tags": [
+    "icu",
+    "unicode",
+    "collation"
+  ],
+  "version": "1.11.0"
+}

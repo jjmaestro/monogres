@@ -1,0 +1,33 @@
+{
+  "abstract": "Defines a custom inetrange type (a range of IP addresses).",
+  "generated_by": "Paul A. Jungwirth",
+  "license": "mit",
+  "maintainer": "Paul A. Jungwirth <pj@illuminatedcomputing.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "inetrange",
+  "provides": {
+    "inetrange": {
+      "abstract": "Defines a custom inetrange type (a range of IP addresses).",
+      "docfile": "README.md",
+      "file": "inetrange--1.0.2.sql",
+      "version": "1.0.2"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/pjungwir/inetrange.git",
+      "web": "https://github.com/pjungwir/inetrange"
+    }
+  },
+  "tags": [
+    "range",
+    "inet",
+    "ip",
+    "networking"
+  ],
+  "version": "1.0.2"
+}

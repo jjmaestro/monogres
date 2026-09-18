@@ -1,0 +1,48 @@
+{
+  "abstract": "shared buffer snapshot and prewarm extension",
+  "generated_by": "Vasilis Ventirozos",
+  "license": "postgresql",
+  "maintainer": [
+    "Vasilis Ventirozos <vventirozos@omniti.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgcozy",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.4.0",
+        "pg_buffercache": "1.0.0",
+        "pg_prewarm": "1.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pgcozy": {
+      "abstract": "shared buffer snapshot and prewarm extension",
+      "docfile": "doc/pgcozy.md",
+      "file": "sql/pgcozy--1.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/vventirozos/pgcozy/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/vventirozos/pgcozy.git",
+      "web": "https://github.com/vventirozos/pgcozy"
+    }
+  },
+  "tags": [
+    "function",
+    "performance",
+    "shared buffers",
+    "caching"
+  ],
+  "version": "1.0.0"
+}

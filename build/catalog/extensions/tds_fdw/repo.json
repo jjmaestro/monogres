@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "tds-fdw",
+      "name": "tds_fdw",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.0.5": {
+      "sha256": "66c67152e72868ae45f3b4be18d81223eb76f7fc2092bd7c4e68eecffe704250"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.0.5": ">=16"
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "freetds-dev"
+            ]
+          },
+          "13": {
+            "*": [
+              "freetds-dev"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libsybdb5"
+            ]
+          },
+          "13": {
+            "*": [
+              "libsybdb5"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
