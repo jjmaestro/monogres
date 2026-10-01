@@ -553,9 +553,10 @@ if [ "$kind" = "integration" ]; then
   exit $?
 fi
 
-# Runner by kind. The pgxs test infra installs under a flavor-dependent dir
-# (`lib/pgxs` or `lib/postgresql/pgxs`), so locate the runner by name under
-# PGROOT/lib rather than hardcoding the pgxs subpath.
+# Runner by kind. The pgxs test infra installs under pkglibdir: `lib/pgxs` for
+# every in-tree flavor, while a base built elsewhere may nest it under
+# `lib/postgresql/pgxs`. So locate the runner by name under PGROOT/lib rather
+# than hardcoding the pgxs subpath.
 case "$kind" in
   isolation)
     runner="$(find "$PGROOT/lib" -type f -name pg_isolation_regress 2>/dev/null | head -1)"
