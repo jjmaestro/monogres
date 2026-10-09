@@ -1,0 +1,17 @@
+{
+  "forge": {
+    "description": "PostgreSQL extension to set all cluster databases read only.",
+    "homepage": "https://github/pierreforstmann",
+    "kind": "github",
+    "license": null,
+    "readme": {
+      "1.0.6": "README.md"
+    },
+    "topics": [
+      "c",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/pierreforstmann/pg_readonly"
+  }
+}

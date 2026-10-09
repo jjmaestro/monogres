@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "PostgreSQL implementation of JWT (JSON Web Tokens)",
+    "homepage": null,
+    "kind": "github",
+    "license": "MIT",
+    "readme": {
+      "f3d82fd30151e754e19ce5d6a06c71c20689ce3d": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/michelp/pgjwt"
+  }
+}

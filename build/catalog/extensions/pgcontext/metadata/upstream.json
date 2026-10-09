@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "A full AI search engine, built into Postgres.",
+    "homepage": null,
+    "kind": "github",
+    "license": "Apache-2.0",
+    "readme": {
+      "v0.2.0": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/Evokoa/pgContext"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": null,
+    "homepage": null,
+    "kind": "github",
+    "license": null,
+    "readme": {
+      "v0.1.1": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/asotolongo/pg_json_utils"
+  }
+}

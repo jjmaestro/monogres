@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "Extension for more hyperfunctions, fully compatible with TimescaleDB and PostgreSQL 📈",
+    "homepage": "https://www.timescale.com",
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "1.24.0": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/timescale/timescaledb-toolkit"
+  }
+}

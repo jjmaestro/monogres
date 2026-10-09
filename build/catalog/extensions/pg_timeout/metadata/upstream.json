@@ -1,0 +1,17 @@
+{
+  "forge": {
+    "description": "PostgreSQL extension to manage idle session timeout",
+    "homepage": "https://github.com/pierreforstmann",
+    "kind": "github",
+    "license": null,
+    "readme": {
+      "1.0.0": "README.md"
+    },
+    "topics": [
+      "c",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/pierreforstmann/pg_timeout"
+  }
+}

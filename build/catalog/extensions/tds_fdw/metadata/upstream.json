@@ -1,0 +1,23 @@
+{
+  "forge": {
+    "description": "A PostgreSQL foreign data wrapper to connect to TDS databases (Sybase and Microsoft SQL Server)",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "v2.0.5": "README.md"
+    },
+    "topics": [
+      "databases",
+      "foreign-data-wrapper",
+      "foreign-server",
+      "freetds",
+      "hacktoberfest",
+      "postgresql",
+      "postgresql-extension",
+      "sql-server",
+      "tds-fdw"
+    ],
+    "url": "https://github.com/tds-fdw/tds_fdw"
+  }
+}

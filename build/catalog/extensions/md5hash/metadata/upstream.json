@@ -1,0 +1,11 @@
+{
+  "forge": {
+    "description": "A custom data type for storing MD5 hashes (instead of the native TEXT varlena type).",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {},
+    "topics": [],
+    "url": "https://github.com/tvondra/md5hash"
+  }
+}

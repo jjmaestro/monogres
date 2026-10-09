@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "PostgreSQL extension providing JSON Schema validation",
+    "homepage": null,
+    "kind": "github",
+    "license": "Apache-2.0",
+    "readme": {
+      "v0.3.4": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/supabase/pg_jsonschema"
+  }
+}

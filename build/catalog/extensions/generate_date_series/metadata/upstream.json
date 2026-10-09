@@ -1,0 +1,11 @@
+{
+  "forge": {
+    "description": null,
+    "homepage": null,
+    "kind": "github",
+    "license": "PostgreSQL",
+    "readme": {},
+    "topics": [],
+    "url": "https://github.com/corlogic-code/generate_date_series"
+  }
+}

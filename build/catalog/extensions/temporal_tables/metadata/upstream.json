@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "Temporal Tables PostgreSQL Extension",
+    "homepage": null,
+    "kind": "github",
+    "license": "BSD-2-Clause",
+    "readme": {
+      "v1.2.2": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/arkhipov/temporal_tables"
+  }
+}

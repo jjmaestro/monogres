@@ -1,0 +1,21 @@
+{
+  "forge": {
+    "description": "The \"orafce\" project implements in Postgres some of the functions from the Oracle database that are missing (or behaving differently).Those functions were verified on Oracle 10g, and the module is useful for production work.",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "VERSION_4_16_9": "README.asciidoc"
+    },
+    "topics": [
+      "c",
+      "extension",
+      "oracle",
+      "oracle-to-postgres",
+      "orafce",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/orafce/orafce"
+  }
+}

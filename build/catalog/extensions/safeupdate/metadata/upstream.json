@@ -1,0 +1,15 @@
+{
+  "forge": {
+    "description": "A simple extension to PostgreSQL that requires criteria for UPDATE and DELETE",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "1.7": "README.md"
+    },
+    "topics": [
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/eradman/pg-safeupdate"
+  }
+}

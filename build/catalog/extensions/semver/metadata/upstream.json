@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "A semantic version data type for PostgreSQL",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "v0.41.0": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/theory/pg-semver"
+  }
+}

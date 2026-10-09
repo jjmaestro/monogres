@@ -1,0 +1,10 @@
+{
+  "__REQUIRES__": "",
+  "comment": "PostgreSQL Logical Replication",
+  "default_version": "__PGLOGICAL_VERSION__",
+  "module_pathname": "$libdir/pglogical",
+  "relocatable": false,
+  "schema": "pglogical",
+  "superuser": true,
+  "trusted": false
+}

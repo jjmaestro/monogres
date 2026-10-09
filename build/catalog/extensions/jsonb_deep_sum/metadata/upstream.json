@@ -1,0 +1,11 @@
+{
+  "forge": {
+    "description": "Sum over jsonb rows",
+    "homepage": null,
+    "kind": "github",
+    "license": "MIT",
+    "readme": {},
+    "topics": [],
+    "url": "https://github.com/furstenheim/jsonb_deep_sum"
+  }
+}

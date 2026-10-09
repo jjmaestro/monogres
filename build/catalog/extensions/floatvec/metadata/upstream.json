@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "Postgres functions for arithmetic on numeric arrays",
+    "homepage": null,
+    "kind": "github",
+    "license": "MIT",
+    "readme": {
+      "v1.1.1": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/pjungwir/floatvec"
+  }
+}

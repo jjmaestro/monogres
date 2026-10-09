@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "ip4r current and new development",
+    "homepage": null,
+    "kind": "github",
+    "license": "PostgreSQL",
+    "readme": {
+      "2.4.3": "README.ip4r"
+    },
+    "topics": [],
+    "url": "https://github.com/RhodiumToad/ip4r"
+  }
+}

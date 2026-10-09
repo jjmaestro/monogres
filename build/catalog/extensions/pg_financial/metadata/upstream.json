@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "PostgreSQL extension with functions and aggregates for financial calculations",
+    "homepage": null,
+    "kind": "github",
+    "license": "PostgreSQL",
+    "readme": {
+      "v1.0.1": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/intgr/pg_financial"
+  }
+}

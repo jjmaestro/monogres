@@ -1,0 +1,8 @@
+{
+  "comment": "Reorganize tables in PostgreSQL databases with minimal locks",
+  "default_version": "REPACK_VERSION",
+  "module_pathname": "$libdir/pg_repack",
+  "relocatable": false,
+  "superuser": true,
+  "trusted": false
+}

@@ -38,7 +38,10 @@ let
       enable = true;
       settings.configPath = ".typos.toml";
       # Upstream text as shipped, typos and all.
-      excludes = [ "^\\.typos\\.toml$" "^build/catalog/extensions/[^/]+/metadata/" ];
+      excludes = [
+        "^\\.typos\\.toml$"
+        "^build/catalog/(extensions/)?[^/]+/(metadata/|about\\.json$)"
+      ];
     };
 
     commitizen.enable = true;

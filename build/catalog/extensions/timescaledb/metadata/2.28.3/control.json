@@ -1,0 +1,8 @@
+{
+  "comment": "Enables scalable inserts and complex queries for time-series data",
+  "default_version": "@PROJECT_VERSION_MOD@",
+  "module_pathname": "$libdir/timescaledb-@PROJECT_VERSION_MOD@",
+  "relocatable": false,
+  "superuser": true,
+  "trusted": true
+}

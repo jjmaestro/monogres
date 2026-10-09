@@ -1,0 +1,20 @@
+{
+  "forge": {
+    "description": "Partition management extension for PostgreSQL",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "v5.5.0": "README.md"
+    },
+    "topics": [
+      "background-worker",
+      "partitioning",
+      "pg-partition-manager",
+      "plpgsql",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/pgpartman/pg_partman"
+  }
+}

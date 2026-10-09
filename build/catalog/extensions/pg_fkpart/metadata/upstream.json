@@ -1,0 +1,16 @@
+{
+  "forge": {
+    "description": "PostgreSQL extension to partition tables following a foreign key",
+    "homepage": null,
+    "kind": "github",
+    "license": "GPL-2.0",
+    "readme": {
+      "1.7.0": "README.md"
+    },
+    "topics": [
+      "partitioning",
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/lemoineat/pg_fkpart"
+  }
+}

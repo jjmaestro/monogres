@@ -1,0 +1,18 @@
+{
+  "forge": {
+    "description": "Framework for building trusted language extensions for PostgreSQL",
+    "homepage": null,
+    "kind": "github",
+    "license": "Apache-2.0",
+    "readme": {
+      "v1.5.2": "README.md"
+    },
+    "topics": [
+      "postgres",
+      "postgres-extension",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/aws/pg_tle"
+  }
+}

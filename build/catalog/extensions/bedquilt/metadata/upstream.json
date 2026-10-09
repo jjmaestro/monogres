@@ -1,0 +1,18 @@
+{
+  "forge": {
+    "description": "A JSON document store on PostgreSQL",
+    "homepage": "http://bedquiltdb.github.io",
+    "kind": "github",
+    "license": "MIT",
+    "readme": {
+      "v2.1.0": "README.md"
+    },
+    "topics": [
+      "database",
+      "nosql",
+      "plpgsql",
+      "sql"
+    ],
+    "url": "https://github.com/BedquiltDB/bedquilt-core"
+  }
+}

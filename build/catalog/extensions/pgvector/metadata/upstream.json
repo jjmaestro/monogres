@@ -1,0 +1,16 @@
+{
+  "forge": {
+    "description": "Open-source vector similarity search for Postgres",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "v0.8.2": "README.md"
+    },
+    "topics": [
+      "approximate-nearest-neighbor-search",
+      "nearest-neighbor-search"
+    ],
+    "url": "https://github.com/pgvector/pgvector"
+  }
+}

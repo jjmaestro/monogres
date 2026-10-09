@@ -1,0 +1,24 @@
+{
+  "forge": {
+    "description": "PostgreSQL Audit Extension",
+    "homepage": "http://pgaudit.org/",
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "16.1": "README.md",
+      "17.1": "README.md",
+      "18.0": "README.md"
+    },
+    "topics": [
+      "audit",
+      "audit-log",
+      "auditor",
+      "database",
+      "extension",
+      "pgaudit",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "url": "https://github.com/pgaudit/pgaudit"
+  }
+}

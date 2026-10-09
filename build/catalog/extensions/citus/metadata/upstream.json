@@ -1,0 +1,26 @@
+{
+  "forge": {
+    "description": "Distributed PostgreSQL as an extension",
+    "homepage": "https://www.citusdata.com",
+    "kind": "github",
+    "license": "AGPL-3.0",
+    "readme": {
+      "v14.1.0": "README.md"
+    },
+    "topics": [
+      "citus",
+      "citus-extension",
+      "database",
+      "database-cluster",
+      "distributed-database",
+      "multi-tenant",
+      "postgres",
+      "postgresql",
+      "relational-database",
+      "scale",
+      "sharding",
+      "sql"
+    ],
+    "url": "https://github.com/citusdata/citus"
+  }
+}

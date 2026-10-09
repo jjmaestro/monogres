@@ -1,0 +1,22 @@
+{
+  "forge": {
+    "description": "PostgreSQL Unit Testing Suite",
+    "homepage": "https://pgtap.org",
+    "kind": "github",
+    "license": null,
+    "readme": {
+      "v1.3.4": "README.md"
+    },
+    "topics": [
+      "pgsql",
+      "pgtap",
+      "psql",
+      "tap",
+      "testing",
+      "testing-framework",
+      "testing-library",
+      "unit-testing"
+    ],
+    "url": "https://github.com/theory/pgtap"
+  }
+}

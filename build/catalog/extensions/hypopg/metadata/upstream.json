@@ -1,0 +1,21 @@
+{
+  "forge": {
+    "description": "Hypothetical Indexes for PostgreSQL",
+    "homepage": "https://hypopg.readthedocs.io",
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "1.4.3": "README.md"
+    },
+    "topics": [
+      "c",
+      "database",
+      "extension",
+      "hypothetical-indexes",
+      "index",
+      "indexing",
+      "postgresql"
+    ],
+    "url": "https://github.com/HypoPG/hypopg"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "forge": {
+    "description": "PostGIS spatial database extension to PostgreSQL [mirror]",
+    "homepage": "https://postgis.net",
+    "kind": "github",
+    "license": "GPL-2.0",
+    "readme": {
+      "3.5.7": "README.md"
+    },
+    "topics": [
+      "c",
+      "geospatial",
+      "gis",
+      "plpgsql",
+      "postgis",
+      "postgresql"
+    ],
+    "url": "https://github.com/postgis/postgis"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": null,
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "REL_1_0_1": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/pgexperts/unnest_ordinality"
+  }
+}

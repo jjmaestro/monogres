@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "[DEPRECATED] pgAgent - A job scheduler for PostgreSQL",
+    "homepage": "https://www.pgadmin.org/",
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "pgagent-4.2.3": "README"
+    },
+    "topics": [],
+    "url": "https://github.com/pgadmin-org/pgagent"
+  }
+}

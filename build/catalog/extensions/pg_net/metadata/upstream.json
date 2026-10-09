@@ -1,0 +1,20 @@
+{
+  "forge": {
+    "description": "A PostgreSQL extension that enables asynchronous (non-blocking) HTTP/HTTPS requests with SQL",
+    "homepage": "https://supabase.github.io/pg_net",
+    "kind": "github",
+    "license": "Apache-2.0",
+    "readme": {
+      "v0.20.5": "README.md"
+    },
+    "topics": [
+      "http-client",
+      "postgres",
+      "postgresql",
+      "postgresql-extension",
+      "sql",
+      "supabase"
+    ],
+    "url": "https://github.com/supabase/pg_net"
+  }
+}

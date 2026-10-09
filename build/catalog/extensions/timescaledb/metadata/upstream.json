@@ -1,0 +1,27 @@
+{
+  "forge": {
+    "description": "A time-series database for high-performance real-time analytics packaged as a Postgres extension",
+    "homepage": "https://www.tigerdata.com/",
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "2.28.3": "README.md"
+    },
+    "topics": [
+      "analytics",
+      "database",
+      "financial-analysis",
+      "historian",
+      "iot",
+      "postgres",
+      "postgresql",
+      "sql",
+      "tigerdata",
+      "time-series",
+      "time-series-database",
+      "timescaledb",
+      "tsdb"
+    ],
+    "url": "https://github.com/timescale/timescaledb"
+  }
+}

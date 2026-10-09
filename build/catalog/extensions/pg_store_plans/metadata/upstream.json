@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "Store execution plans like pg_stat_statements does for queries.",
+    "homepage": "http://ossc-db.github.io/pg_store_plans/",
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "1.10": null
+    },
+    "topics": [],
+    "url": "https://github.com/ossc-db/pg_store_plans"
+  }
+}

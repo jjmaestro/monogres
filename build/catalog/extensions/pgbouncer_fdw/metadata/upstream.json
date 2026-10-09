@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "PostgreSQL Foreign Data Wrapper to Connect to pgbouncer",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "v1.4.0": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/CrunchyData/pgbouncer_fdw"
+  }
+}

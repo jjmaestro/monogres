@@ -1,0 +1,19 @@
+{
+  "forge": {
+    "description": "Scalable, fast, and disk-friendly vector search in Postgres, the successor of pgvecto.rs.",
+    "homepage": "https://docs.vectorchord.ai/vectorchord/getting-started/overview.html",
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "1.1.1": "README.md"
+    },
+    "topics": [
+      "artificial-intelligence",
+      "llmops",
+      "postgresql",
+      "vector-database",
+      "vector-search"
+    ],
+    "url": "https://github.com/supervc-stack/VectorChord"
+  }
+}

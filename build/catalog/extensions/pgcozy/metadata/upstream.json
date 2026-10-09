@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "shared buffer snapshot and prewarm extension",
+    "homepage": null,
+    "kind": "github",
+    "license": null,
+    "readme": {
+      "1f3603631b69244eca49204938e8f7c65985fbae": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/vventirozos/pgcozy"
+  }
+}

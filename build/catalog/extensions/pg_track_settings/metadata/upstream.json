@@ -1,0 +1,17 @@
+{
+  "forge": {
+    "description": "Small extension to keep track of postgresql settings modification",
+    "homepage": null,
+    "kind": "github",
+    "license": "PostgreSQL",
+    "readme": {
+      "2.1.2": "README.md"
+    },
+    "topics": [
+      "extension",
+      "monitoring",
+      "postgresql"
+    ],
+    "url": "https://github.com/rjuju/pg_track_settings"
+  }
+}

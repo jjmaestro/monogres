@@ -1,0 +1,15 @@
+{
+  "forge": {
+    "description": "A lightweight message queue. Like AWS SQS and RSMQ but on Postgres.",
+    "homepage": "https://pgmq.github.io/pgmq/",
+    "kind": "github",
+    "license": "PostgreSQL",
+    "readme": {
+      "v1.12.0": "README.md"
+    },
+    "topics": [
+      "message-queue"
+    ],
+    "url": "https://github.com/pgmq/pgmq"
+  }
+}

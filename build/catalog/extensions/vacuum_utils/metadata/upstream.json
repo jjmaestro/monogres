@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": null,
+    "homepage": null,
+    "kind": "github",
+    "license": null,
+    "readme": {
+      "0.1.0": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/asotolongo/vacuum_utils"
+  }
+}

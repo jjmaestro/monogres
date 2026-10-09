@@ -1,0 +1,21 @@
+{
+  "forge": {
+    "description": "Modern cryptography for PostgreSQL using libsodium.",
+    "homepage": null,
+    "kind": "github",
+    "license": "NOASSERTION",
+    "readme": {
+      "v3.1.9": "README.md"
+    },
+    "topics": [
+      "cryptography",
+      "decryption",
+      "encryption",
+      "library",
+      "libsodium",
+      "postgresql",
+      "sql"
+    ],
+    "url": "https://github.com/michelp/pgsodium"
+  }
+}

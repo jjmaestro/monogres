@@ -1,0 +1,13 @@
+{
+  "forge": {
+    "description": "HTTP client for PostgreSQL, retrieve a web page from inside the database.",
+    "homepage": null,
+    "kind": "github",
+    "license": "MIT",
+    "readme": {
+      "v1.7.2": "README.md"
+    },
+    "topics": [],
+    "url": "https://github.com/pramsey/pgsql-http"
+  }
+}
