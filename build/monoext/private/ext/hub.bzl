@@ -138,7 +138,7 @@ def _pgrx_build_bzl(build_repo, crates):
 
     return Star.file(header = _HEADER, *parts)
 
-def _root_all_bzl(entries, archs, contrib_entries = None):
+def _root_all_bzl(entries, archs, contrib_entries = None, about = None):
     """Render all.bzl: loads + the base and contrib CFGS/REPOS/EXTENSIONS maps.
 
     Each `ExtExternalEntry` already carries pre-expanded `targets` and `sources`
@@ -226,6 +226,12 @@ def _root_all_bzl(entries, archs, contrib_entries = None):
         "CFGS_CONTRIB = %s" % Star.igen(cfgs_contrib),
         "REPOS_CONTRIB = %s" % Star.igen(repos_contrib),
         "CONTRIB_EXTENSIONS = sorted(CFGS_CONTRIB.keys())",
+        # What the catalog's `about.json` files say, for a reader rather than
+        # for the build: the flavor's own, each external extension's by name,
+        # and each contrib entry's (from the flavor's `contrib` block).
+        "ABOUT_FLAVOR = %s" % Star.igen((about or {}).get("flavor", {})),
+        "ABOUT = %s" % Star.igen((about or {}).get("extensions", {})),
+        "ABOUT_CONTRIB = %s" % Star.igen((about or {}).get("contrib", {})),
     ]
 
     return Star.file(header = _HEADER, *(loads + defs))
@@ -281,6 +287,7 @@ def _impl(rctx):
         external_entries,
         contrib_entries = contrib_entries,
         archs = archs,
+        about = json.decode(rctx.attr.about),
     ))
 
     # The committed test introspections, as a catalog-derived
@@ -343,6 +350,10 @@ _ATTRS = dict(
     # for the committed test introspects, derived from the catalog. Re-exposed
     # as `introspect.bzl`'s `TEST_INTROSPECTIONS`.
     ext_introspect_manifest = attr.string(default = "{}"),
+    # `{"flavor": about, "extensions": {name: about}, "contrib": {name: about}}`
+    # (JSON) from `//monoext/private:about.bzl`. Re-exposed as `all.bzl`'s
+    # `ABOUT_FLAVOR`, `ABOUT` and `ABOUT_CONTRIB`.
+    about = attr.string(default = "{}"),
     # The test-introspect attrs (filled by `introspect.introspect_payload`,
     # pointing at the base hub). The extensions hub renders the contrib suites
     # alongside the extension builds.
