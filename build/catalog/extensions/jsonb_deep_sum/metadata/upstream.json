@@ -1,11 +1,12 @@
 {
-  "forge": {
-    "description": "Sum over jsonb rows",
-    "homepage": null,
-    "kind": "github",
-    "license": "MIT",
-    "readme": {},
-    "topics": [],
-    "url": "https://github.com/furstenheim/jsonb_deep_sum"
+  "latest": {
+    "forge": {
+      "description": "Sum over jsonb rows",
+      "kind": "github",
+      "license": "MIT",
+      "topics": [],
+      "url": "https://github.com/furstenheim/jsonb_deep_sum"
+    },
+    "version": "0.0.2"
   }
 }

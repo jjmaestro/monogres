@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "Postgres extension to define ranges of IP addresses",
-    "homepage": null,
-    "kind": "github",
-    "license": "MIT",
-    "readme": {
-      "9d62352afda4b84be01d2fb3375805a04a64995f": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Postgres extension to define ranges of IP addresses",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/pjungwir/inetrange"
     },
-    "topics": [],
-    "url": "https://github.com/pjungwir/inetrange"
+    "version": "1.0.2"
   }
 }

@@ -1,13 +1,16 @@
 {
-  "forge": {
-    "description": "Noset is a PostgreSQL Extension that allows blocking specific users to change a set of user-context variables.",
-    "kind": "gitlab",
-    "license": "agpl-3.0",
-    "readme": {
-      "v0.2.0": "README.md",
-      "v0.3.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Noset is a PostgreSQL Extension that allows blocking specific users to change a set of user-context variables.",
+      "kind": "gitlab",
+      "license": "agpl-3.0",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://gitlab.com/ongresinc/extensions/noset"
     },
-    "topics": [],
-    "url": "https://gitlab.com/ongresinc/extensions/noset"
+    "version": "0.3.0"
+  },
+  "versions": {
+    "0.2.0": {}
   }
 }

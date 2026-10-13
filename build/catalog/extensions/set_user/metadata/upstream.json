@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension allowing privilege escalation with enhanced logging and control",
-    "homepage": null,
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "REL4_2_0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension allowing privilege escalation with enhanced logging and control",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/pgaudit/set_user"
     },
-    "topics": [],
-    "url": "https://github.com/pgaudit/set_user"
+    "version": "4.2.0"
   }
 }

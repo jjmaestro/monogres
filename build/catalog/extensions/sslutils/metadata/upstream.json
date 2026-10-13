@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "A Postgres extension for managing SSL certificates through SQL.",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v1.4": "README.sslutils"
+  "latest": {
+    "forge": {
+      "description": "A Postgres extension for managing SSL certificates through SQL.",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.sslutils",
+      "topics": [],
+      "url": "https://github.com/EnterpriseDB/sslutils"
     },
-    "topics": [],
-    "url": "https://github.com/EnterpriseDB/sslutils"
+    "version": "1.4"
   }
 }

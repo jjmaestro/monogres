@@ -1,18 +1,18 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension for BM25 relevance-ranked full-text search. Postgres OSS licensed.",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v1.4.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension for BM25 relevance-ranked full-text search. Postgres OSS licensed.",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "bm25",
+        "c-extension",
+        "full-text-search",
+        "postgresql"
+      ],
+      "url": "https://github.com/timescale/pg_textsearch"
     },
-    "topics": [
-      "bm25",
-      "c-extension",
-      "full-text-search",
-      "postgresql"
-    ],
-    "url": "https://github.com/timescale/pg_textsearch"
+    "version": "1.4.0"
   }
 }

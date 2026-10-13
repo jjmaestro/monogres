@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "IVM (Incremental View Maintenance) implementation as a PostgreSQL extension",
-    "homepage": null,
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "v1.15": "README.md"
+  "latest": {
+    "forge": {
+      "description": "IVM (Incremental View Maintenance) implementation as a PostgreSQL extension",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/sraoss/pg_ivm"
     },
-    "topics": [],
-    "url": "https://github.com/sraoss/pg_ivm"
+    "version": "1.15"
   }
 }

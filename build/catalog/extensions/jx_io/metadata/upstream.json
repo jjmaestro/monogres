@@ -1,13 +1,12 @@
 {
-  "forge": {
-    "description": "Extension to export and import json and xml from/to postgres",
-    "homepage": null,
-    "kind": "github",
-    "license": null,
-    "readme": {
-      "v0.1.1": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Extension to export and import json and xml from/to postgres",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/asotolongo/jx_io"
     },
-    "topics": [],
-    "url": "https://github.com/asotolongo/jx_io"
+    "version": "0.1.1"
   }
 }

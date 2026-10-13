@@ -1,22 +1,21 @@
 {
-  "description": "JSON output plugin for changeset extraction",
-  "long_description": "JSON output plugin for changeset extraction",
-  "homepage": "https://github.com/eulerto/wal2json",
-  "license": "BSD-3-Clause",
-  "keywords": [
-    "cdc",
-    "json",
-    "plugin",
-    "postgres",
-    "replication"
-  ],
-  "repository": {
-    "url": "https://github.com/eulerto/wal2json"
-  },
-  "versions": {
-    "2.6.0": {
-      "ref": "wal2json_2_6",
-      "readme": "https://raw.githubusercontent.com/eulerto/wal2json/wal2json_2_6/README.md"
-    }
+  "latest": {
+    "version": "2.6.0",
+    "description": "JSON output plugin for changeset extraction",
+    "long_description": "JSON output plugin for changeset extraction",
+    "homepage": "https://github.com/eulerto/wal2json",
+    "license": "BSD-3-Clause",
+    "keywords": [
+      "cdc",
+      "json",
+      "plugin",
+      "postgres",
+      "replication"
+    ],
+    "repository": {
+      "url": "https://github.com/eulerto/wal2json"
+    },
+    "ref": "wal2json_2_6",
+    "readme": "https://raw.githubusercontent.com/eulerto/wal2json/wal2json_2_6/README.md"
   }
 }

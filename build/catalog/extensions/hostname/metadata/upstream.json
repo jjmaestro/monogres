@@ -1,13 +1,12 @@
 {
-  "forge": {
-    "description": "Function to get the PostgreSQL server host name",
-    "homepage": null,
-    "kind": "github",
-    "license": null,
-    "readme": {
-      "v1.0.4": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Function to get the PostgreSQL server host name",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/theory/pg-hostname"
     },
-    "topics": [],
-    "url": "https://github.com/theory/pg-hostname"
+    "version": "1.0.4"
   }
 }

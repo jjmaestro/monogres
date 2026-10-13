@@ -1,20 +1,20 @@
 {
-  "forge": {
-    "description": "Short unique id generator for PostgreSQL, using hashids",
-    "homepage": null,
-    "kind": "github",
-    "license": "MIT",
-    "readme": {
-      "v1.2.1": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Short unique id generator for PostgreSQL, using hashids",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [
+        "database",
+        "hashids",
+        "pg-hashids",
+        "postgres",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/iCyberon/pg_hashids"
     },
-    "topics": [
-      "database",
-      "hashids",
-      "pg-hashids",
-      "postgres",
-      "postgresql",
-      "postgresql-extension"
-    ],
-    "url": "https://github.com/iCyberon/pg_hashids"
+    "version": "1.2.1"
   }
 }

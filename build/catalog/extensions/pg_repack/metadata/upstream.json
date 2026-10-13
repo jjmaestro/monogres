@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "Reorganize tables in PostgreSQL databases with minimal locks",
-    "homepage": null,
-    "kind": "github",
-    "license": "BSD-3-Clause",
-    "readme": {
-      "ver_1.5.3": "README.rst"
+  "latest": {
+    "forge": {
+      "description": "Reorganize tables in PostgreSQL databases with minimal locks",
+      "kind": "github",
+      "license": "BSD-3-Clause",
+      "readme": "README.rst",
+      "topics": [],
+      "url": "https://github.com/reorg/pg_repack"
     },
-    "topics": [],
-    "url": "https://github.com/reorg/pg_repack"
+    "version": "1.5.3"
   }
 }

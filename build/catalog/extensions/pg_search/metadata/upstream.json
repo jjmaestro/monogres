@@ -1,34 +1,35 @@
 {
-  "forge": {
-    "description": "One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.",
-    "homepage": "https://paradedb.com",
-    "kind": "github",
-    "license": "AGPL-3.0",
-    "readme": {
-      "v0.24.3": "README.md"
+  "latest": {
+    "forge": {
+      "description": "One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.",
+      "homepage": "https://paradedb.com",
+      "kind": "github",
+      "license": "AGPL-3.0",
+      "readme": "README.md",
+      "topics": [
+        "aggregations",
+        "analytics",
+        "bm25",
+        "columnar-storage",
+        "distributed-search",
+        "full-text-search",
+        "htap",
+        "hybrid-search",
+        "mpp",
+        "olap",
+        "postgresql",
+        "postgresql-extension",
+        "real-time-analytics",
+        "rust",
+        "search-engine",
+        "semantic-search",
+        "similarity-search",
+        "sparse-vector",
+        "vector-database",
+        "vector-search"
+      ],
+      "url": "https://github.com/paradedb/paradedb"
     },
-    "topics": [
-      "aggregations",
-      "analytics",
-      "bm25",
-      "columnar-storage",
-      "distributed-search",
-      "full-text-search",
-      "htap",
-      "hybrid-search",
-      "mpp",
-      "olap",
-      "postgresql",
-      "postgresql-extension",
-      "real-time-analytics",
-      "rust",
-      "search-engine",
-      "semantic-search",
-      "similarity-search",
-      "sparse-vector",
-      "vector-database",
-      "vector-search"
-    ],
-    "url": "https://github.com/paradedb/paradedb"
+    "version": "0.24.3"
   }
 }

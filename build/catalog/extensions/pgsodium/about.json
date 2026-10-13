@@ -1,32 +1,31 @@
 {
-  "description": "Postgres extension for libsodium functions",
-  "long_description": "Modern cryptography for PostgreSQL using libsodium.",
-  "homepage": "https://github.com/michelp/pgsodium",
-  "license": "PostgreSQL",
-  "maintainers": [
-    "Michel Pelletier <pelletier.michel@gmail.com>"
-  ],
-  "keywords": [
-    "sodium",
-    "crypto",
-    "cryptography",
-    "encryption",
-    "random",
-    "asymmetric encryption",
-    "public key",
-    "decryption",
-    "library",
-    "libsodium",
-    "postgresql",
-    "sql"
-  ],
-  "repository": {
-    "url": "https://github.com/michelp/pgsodium"
-  },
-  "versions": {
-    "3.1.9": {
-      "ref": "v3.1.9",
-      "readme": "https://raw.githubusercontent.com/michelp/pgsodium/v3.1.9/README.md"
-    }
+  "latest": {
+    "version": "3.1.9",
+    "description": "Postgres extension for libsodium functions",
+    "long_description": "Modern cryptography for PostgreSQL using libsodium.",
+    "homepage": "https://github.com/michelp/pgsodium",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Michel Pelletier <pelletier.michel@gmail.com>"
+    ],
+    "keywords": [
+      "sodium",
+      "crypto",
+      "cryptography",
+      "encryption",
+      "random",
+      "asymmetric encryption",
+      "public key",
+      "decryption",
+      "library",
+      "libsodium",
+      "postgresql",
+      "sql"
+    ],
+    "repository": {
+      "url": "https://github.com/michelp/pgsodium"
+    },
+    "ref": "v3.1.9",
+    "readme": "https://raw.githubusercontent.com/michelp/pgsodium/v3.1.9/README.md"
   }
 }

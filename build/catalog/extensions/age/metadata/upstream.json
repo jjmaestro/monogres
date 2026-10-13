@@ -1,24 +1,27 @@
 {
-  "forge": {
-    "description": "Graph database optimized for fast analysis and real-time data processing. It is provided as an extension to PostgreSQL.",
-    "homepage": "https://age.apache.org",
-    "kind": "github",
-    "license": "Apache-2.0",
-    "readme": {
-      "PG16/v1.6.0-rc0": "README.md",
-      "PG17/v1.7.0-rc0": "README.md",
-      "PG18/v1.8.0-rc0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Graph database optimized for fast analysis and real-time data processing. It is provided as an extension to PostgreSQL.",
+      "homepage": "https://age.apache.org",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [
+        "age-database",
+        "agensgraph",
+        "analytics",
+        "graph-database",
+        "graphdb",
+        "multi-model-dbms",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/apache/age"
     },
-    "topics": [
-      "age-database",
-      "agensgraph",
-      "analytics",
-      "graph-database",
-      "graphdb",
-      "multi-model-dbms",
-      "postgresql",
-      "postgresql-extension"
-    ],
-    "url": "https://github.com/apache/age"
+    "version": "1.8.0"
+  },
+  "versions": {
+    "1.6.0": {},
+    "1.7.0": {}
   }
 }

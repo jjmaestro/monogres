@@ -1,13 +1,12 @@
 {
-  "forge": {
-    "description": null,
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v2.0": "README.md"
+  "latest": {
+    "forge": {
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/HexaCluster/pg_dbms_job"
     },
-    "topics": [],
-    "url": "https://github.com/HexaCluster/pg_dbms_job"
+    "version": "2.0"
   }
 }

@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension implementing Skip32 and XTEA encryption for int and bigint types",
-    "homepage": null,
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "2a06bbf609ae02e16e0e32d62453141cada57906": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension implementing Skip32 and XTEA encryption for int and bigint types",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/dverite/cryptint"
     },
-    "topics": [],
-    "url": "https://github.com/dverite/cryptint"
+    "version": "1.0.1"
   }
 }

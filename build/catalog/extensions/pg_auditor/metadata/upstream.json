@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension to log each DML statement and flashback transactions",
-    "homepage": null,
-    "kind": "github",
-    "license": "BSD-3-Clause",
-    "readme": {
-      "7c2edff7a09c5882bfc8f1f8aa8f8d5d7e3b0c41": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension to log each DML statement and flashback transactions",
+      "kind": "github",
+      "license": "BSD-3-Clause",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/kouber/pg_auditor"
     },
-    "topics": [],
-    "url": "https://github.com/kouber/pg_auditor"
+    "version": "0.3.0"
   }
 }

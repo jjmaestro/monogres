@@ -1,23 +1,22 @@
 {
-  "description": "Extension to export and import json and xml from/to postgres",
-  "long_description": "Extension to export and import json and xml from/to postgres",
-  "homepage": "http://anthonysotolongo.wordpress.com",
-  "license": "PostgreSQL",
-  "maintainers": [
-    "Anthony <asotolongo@gmail.com>"
-  ],
-  "keywords": [
-    "json",
-    "xml",
-    "datatype"
-  ],
-  "repository": {
-    "url": "https://github.com/asotolongo/jx_io"
-  },
-  "versions": {
-    "0.1.1": {
-      "ref": "v0.1.1",
-      "readme": "https://raw.githubusercontent.com/asotolongo/jx_io/v0.1.1/README.md"
-    }
+  "latest": {
+    "version": "0.1.1",
+    "description": "Extension to export and import json and xml from/to postgres",
+    "long_description": "Extension to export and import json and xml from/to postgres",
+    "homepage": "http://anthonysotolongo.wordpress.com",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Anthony <asotolongo@gmail.com>"
+    ],
+    "keywords": [
+      "json",
+      "xml",
+      "datatype"
+    ],
+    "repository": {
+      "url": "https://github.com/asotolongo/jx_io"
+    },
+    "ref": "v0.1.1",
+    "readme": "https://raw.githubusercontent.com/asotolongo/jx_io/v0.1.1/README.md"
   }
 }

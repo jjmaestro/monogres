@@ -1,13 +1,14 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension adding HyperLogLog data structures as a native data type",
-    "homepage": "http://blog.aggregateknowledge.com/2013/02/04/open-source-release-postgresql-hll/",
-    "kind": "github",
-    "license": "Apache-2.0",
-    "readme": {
-      "v2.21": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension adding HyperLogLog data structures as a native data type",
+      "homepage": "http://blog.aggregateknowledge.com/2013/02/04/open-source-release-postgresql-hll/",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/citusdata/postgresql-hll"
     },
-    "topics": [],
-    "url": "https://github.com/citusdata/postgresql-hll"
+    "version": "2.21.0"
   }
 }

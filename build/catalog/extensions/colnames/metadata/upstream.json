@@ -1,13 +1,14 @@
 {
-  "forge": {
-    "description": "Lists the column names in a PostgreSQL RECORD value",
-    "homepage": "http://pgxn.org/extension/colnames",
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "v1.7.1": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Lists the column names in a PostgreSQL RECORD value",
+      "homepage": "http://pgxn.org/extension/colnames",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/theory/colnames"
     },
-    "topics": [],
-    "url": "https://github.com/theory/colnames"
+    "version": "1.7.1"
   }
 }

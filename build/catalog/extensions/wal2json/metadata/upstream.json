@@ -1,19 +1,19 @@
 {
-  "forge": {
-    "description": "JSON output plugin for changeset extraction",
-    "homepage": null,
-    "kind": "github",
-    "license": "BSD-3-Clause",
-    "readme": {
-      "wal2json_2_6": "README.md"
+  "latest": {
+    "forge": {
+      "description": "JSON output plugin for changeset extraction",
+      "kind": "github",
+      "license": "BSD-3-Clause",
+      "readme": "README.md",
+      "topics": [
+        "cdc",
+        "json",
+        "plugin",
+        "postgres",
+        "replication"
+      ],
+      "url": "https://github.com/eulerto/wal2json"
     },
-    "topics": [
-      "cdc",
-      "json",
-      "plugin",
-      "postgres",
-      "replication"
-    ],
-    "url": "https://github.com/eulerto/wal2json"
+    "version": "2.6.0"
   }
 }

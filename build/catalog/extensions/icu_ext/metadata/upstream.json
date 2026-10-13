@@ -1,17 +1,17 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension (in C) to expose functionality from the ICU library",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v1.11.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension (in C) to expose functionality from the ICU library",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "icu-library",
+        "postgresql-extension",
+        "unicode"
+      ],
+      "url": "https://github.com/dverite/icu_ext"
     },
-    "topics": [
-      "icu-library",
-      "postgresql-extension",
-      "unicode"
-    ],
-    "url": "https://github.com/dverite/icu_ext"
+    "version": "1.11.0"
   }
 }

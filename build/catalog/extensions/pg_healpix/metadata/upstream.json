@@ -1,12 +1,13 @@
 {
-  "forge": {
-    "description": "Fork from https://github.com/segasai/pg_healpix",
-    "kind": "gitlab",
-    "license": "gpl-2.0+",
-    "readme": {
-      "v0.1.0": "README"
+  "latest": {
+    "forge": {
+      "description": "Fork from https://github.com/segasai/pg_healpix",
+      "kind": "gitlab",
+      "license": "gpl-2.0+",
+      "readme": "README",
+      "topics": [],
+      "url": "https://gitlab.com/ongresinc/pg_healpix"
     },
-    "topics": [],
-    "url": "https://gitlab.com/ongresinc/pg_healpix"
+    "version": "0.1.0"
   }
 }

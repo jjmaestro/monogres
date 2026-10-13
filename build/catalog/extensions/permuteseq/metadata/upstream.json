@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension for scalable pseudo-random permutations of sequences",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v1.2.2": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension for scalable pseudo-random permutations of sequences",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/dverite/permuteseq"
     },
-    "topics": [],
-    "url": "https://github.com/dverite/permuteseq"
+    "version": "1.2.2"
   }
 }

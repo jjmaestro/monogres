@@ -1,20 +1,21 @@
 {
-  "forge": {
-    "description": "Repository contains pgRouting library. Development branch is \"develop\", stable branch is \"master\"",
-    "homepage": "https://pgrouting.org",
-    "kind": "github",
-    "license": "GPL-2.0",
-    "readme": {
-      "v4.0.1": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Repository contains pgRouting library. Development branch is \"develop\", stable branch is \"master\"",
+      "homepage": "https://pgrouting.org",
+      "kind": "github",
+      "license": "GPL-2.0",
+      "readme": "README.md",
+      "topics": [
+        "network-analysis",
+        "osgeo",
+        "postgis",
+        "postgresql-extension",
+        "routing",
+        "spatial-analysis"
+      ],
+      "url": "https://github.com/pgRouting/pgrouting"
     },
-    "topics": [
-      "network-analysis",
-      "osgeo",
-      "postgis",
-      "postgresql-extension",
-      "routing",
-      "spatial-analysis"
-    ],
-    "url": "https://github.com/pgRouting/pgrouting"
+    "version": "4.0.1"
   }
 }

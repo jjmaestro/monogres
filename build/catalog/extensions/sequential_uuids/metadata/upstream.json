@@ -1,13 +1,14 @@
 {
-  "forge": {
-    "description": "generator of sequential UUIDs",
-    "homepage": "https://blog.2ndquadrant.com/sequential-uuid-generators/",
-    "kind": "github",
-    "license": "MIT",
-    "readme": {
-      "v1.0.3": "README.md"
+  "latest": {
+    "forge": {
+      "description": "generator of sequential UUIDs",
+      "homepage": "https://blog.2ndquadrant.com/sequential-uuid-generators/",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/tvondra/sequential-uuids"
     },
-    "topics": [],
-    "url": "https://github.com/tvondra/sequential-uuids"
+    "version": "1.0.3"
   }
 }

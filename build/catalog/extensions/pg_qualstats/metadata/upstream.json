@@ -1,19 +1,19 @@
 {
-  "forge": {
-    "description": "A PostgreSQL extension for collecting statistics about predicates, helping find what indices are missing",
-    "homepage": null,
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "2.1.4": "README.md"
+  "latest": {
+    "forge": {
+      "description": "A PostgreSQL extension for collecting statistics about predicates, helping find what indices are missing",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "c",
+        "extension",
+        "postgresql",
+        "predicate",
+        "statistics"
+      ],
+      "url": "https://github.com/powa-team/pg_qualstats"
     },
-    "topics": [
-      "c",
-      "extension",
-      "postgresql",
-      "predicate",
-      "statistics"
-    ],
-    "url": "https://github.com/powa-team/pg_qualstats"
+    "version": "2.1.4"
   }
 }

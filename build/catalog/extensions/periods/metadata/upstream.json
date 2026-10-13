@@ -1,20 +1,20 @@
 {
-  "forge": {
-    "description": "PERIODs and SYSTEM VERSIONING for PostgreSQL",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v1.2.3": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PERIODs and SYSTEM VERSIONING for PostgreSQL",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "extension",
+        "periods",
+        "postgresql",
+        "proof-of-concept",
+        "sql-standards",
+        "system-versioning"
+      ],
+      "url": "https://github.com/xocolatl/periods"
     },
-    "topics": [
-      "extension",
-      "periods",
-      "postgresql",
-      "proof-of-concept",
-      "sql-standards",
-      "system-versioning"
-    ],
-    "url": "https://github.com/xocolatl/periods"
+    "version": "1.2.3"
   }
 }

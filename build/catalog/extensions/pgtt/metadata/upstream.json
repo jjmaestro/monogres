@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension to create, manage and use Oracle-style Global Temporary Tables and the others RDBMS",
-    "homepage": null,
-    "kind": "github",
-    "license": "ISC",
-    "readme": {
-      "v4.6": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension to create, manage and use Oracle-style Global Temporary Tables and the others RDBMS",
+      "kind": "github",
+      "license": "ISC",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/darold/pgtt"
     },
-    "topics": [],
-    "url": "https://github.com/darold/pgtt"
+    "version": "4.6"
   }
 }

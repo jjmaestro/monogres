@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL Foreign Data Wrapper to Connect to pgbouncer",
-    "homepage": null,
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "v1.4.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL Foreign Data Wrapper to Connect to pgbouncer",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/CrunchyData/pgbouncer_fdw"
     },
-    "topics": [],
-    "url": "https://github.com/CrunchyData/pgbouncer_fdw"
+    "version": "1.4.0"
   }
 }

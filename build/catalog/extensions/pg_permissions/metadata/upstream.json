@@ -1,16 +1,16 @@
 {
-  "forge": {
-    "description": "A simple set of views to see ALL permissions in a PostgreSQL database",
-    "homepage": null,
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "REL_1_4_1": "README.md"
+  "latest": {
+    "forge": {
+      "description": "A simple set of views to see ALL permissions in a PostgreSQL database",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/cybertec-postgresql/pg_permissions"
     },
-    "topics": [
-      "postgresql",
-      "postgresql-extension"
-    ],
-    "url": "https://github.com/cybertec-postgresql/pg_permissions"
+    "version": "1.4.1"
   }
 }

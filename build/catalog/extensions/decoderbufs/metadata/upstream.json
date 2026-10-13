@@ -1,17 +1,18 @@
 {
-  "forge": {
-    "description": "A PostgreSQL logical decoder output plugin to deliver data as Protocol Buffers, used by Debezium (http://debezium.io). Please log issues at https://github.com/debezium/dbz/issues.",
-    "homepage": "https://debezium.io",
-    "kind": "github",
-    "license": "MIT",
-    "readme": {
-      "v3.6.0.Final": "README.md"
+  "latest": {
+    "forge": {
+      "description": "A PostgreSQL logical decoder output plugin to deliver data as Protocol Buffers, used by Debezium (http://debezium.io). Please log issues at https://github.com/debezium/dbz/issues.",
+      "homepage": "https://debezium.io",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [
+        "change-data-capture",
+        "debezium",
+        "postgresql"
+      ],
+      "url": "https://github.com/debezium/postgres-decoderbufs"
     },
-    "topics": [
-      "change-data-capture",
-      "debezium",
-      "postgresql"
-    ],
-    "url": "https://github.com/debezium/postgres-decoderbufs"
+    "version": "3.6.0"
   }
 }

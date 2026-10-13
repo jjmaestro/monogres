@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL extension to generate SHA256-CRYPT and SHA512-CRYPT password hashes",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "09cc46affa270f79d0402eb0c4ce140588118309": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension to generate SHA256-CRYPT and SHA512-CRYPT password hashes",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/dverite/postgres-shacrypt"
     },
-    "topics": [],
-    "url": "https://github.com/dverite/postgres-shacrypt"
+    "version": "1.1"
   }
 }

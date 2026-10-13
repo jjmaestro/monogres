@@ -1,18 +1,18 @@
 {
-  "forge": {
-    "description": "Run periodic jobs in PostgreSQL",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v1.6.7": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Run periodic jobs in PostgreSQL",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "cron",
+        "periodic-jobs",
+        "postgresql",
+        "scheduler"
+      ],
+      "url": "https://github.com/citusdata/pg_cron"
     },
-    "topics": [
-      "cron",
-      "periodic-jobs",
-      "postgresql",
-      "scheduler"
-    ],
-    "url": "https://github.com/citusdata/pg_cron"
+    "version": "1.6.7"
   }
 }

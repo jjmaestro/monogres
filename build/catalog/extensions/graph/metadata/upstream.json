@@ -1,26 +1,27 @@
 {
-  "forge": {
-    "description": "Open-source graph database superpowers for your existing Postgres data.",
-    "homepage": "https://www.polygres.com",
-    "kind": "github",
-    "license": "NOASSERTION",
-    "readme": {
-      "v1.0.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Open-source graph database superpowers for your existing Postgres data.",
+      "homepage": "https://www.polygres.com",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-agents-framework",
+        "graph",
+        "graph-database",
+        "pgrx",
+        "postgres",
+        "postgresql-database",
+        "postgresql-extension",
+        "relationship-graph",
+        "rust",
+        "traversal"
+      ],
+      "url": "https://github.com/Evokoa/pgGraph"
     },
-    "topics": [
-      "ai",
-      "ai-agents",
-      "ai-agents-framework",
-      "graph",
-      "graph-database",
-      "pgrx",
-      "postgres",
-      "postgresql-database",
-      "postgresql-extension",
-      "relationship-graph",
-      "rust",
-      "traversal"
-    ],
-    "url": "https://github.com/Evokoa/pgGraph"
+    "version": "1.0.0"
   }
 }

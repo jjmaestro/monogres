@@ -1,24 +1,25 @@
 {
-  "forge": {
-    "description": "Scalable, Low-latency and Hybrid-enabled Vector Search in Postgres. Revolutionize Vector Search, not Database.",
-    "homepage": "https://docs.vectorchord.ai/getting-started/overview.html",
-    "kind": "github",
-    "license": "Apache-2.0",
-    "readme": {
-      "v0.4.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Scalable, Low-latency and Hybrid-enabled Vector Search in Postgres. Revolutionize Vector Search, not Database.",
+      "homepage": "https://docs.vectorchord.ai/getting-started/overview.html",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [
+        "chatgpt",
+        "faiss",
+        "gpt",
+        "hacktoberfest",
+        "llm",
+        "nearest-neighbor-search",
+        "postgres",
+        "rust",
+        "vector",
+        "vector-database"
+      ],
+      "url": "https://github.com/tensorchord/pgvecto.rs"
     },
-    "topics": [
-      "chatgpt",
-      "faiss",
-      "gpt",
-      "hacktoberfest",
-      "llm",
-      "nearest-neighbor-search",
-      "postgres",
-      "rust",
-      "vector",
-      "vector-database"
-    ],
-    "url": "https://github.com/tensorchord/pgvecto.rs"
+    "version": "0.4.0"
   }
 }

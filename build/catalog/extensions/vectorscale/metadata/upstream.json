@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "Postgres extension for vector search (DiskANN), complements pgvector for performance and scale. Postgres OSS licensed.",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "0.9.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "Postgres extension for vector search (DiskANN), complements pgvector for performance and scale. Postgres OSS licensed.",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/timescale/pgvectorscale"
     },
-    "topics": [],
-    "url": "https://github.com/timescale/pgvectorscale"
+    "version": "0.9.0"
   }
 }

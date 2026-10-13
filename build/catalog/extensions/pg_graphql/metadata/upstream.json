@@ -1,20 +1,21 @@
 {
-  "forge": {
-    "description": "GraphQL support for PostgreSQL",
-    "homepage": "https://supabase.github.io/pg_graphql",
-    "kind": "github",
-    "license": "Apache-2.0",
-    "readme": {
-      "v1.6.1": "README.md"
+  "latest": {
+    "forge": {
+      "description": "GraphQL support for PostgreSQL",
+      "homepage": "https://supabase.github.io/pg_graphql",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [
+        "api",
+        "graphql",
+        "graphql-server",
+        "postgres",
+        "postgresql",
+        "sql"
+      ],
+      "url": "https://github.com/supabase/pg_graphql"
     },
-    "topics": [
-      "api",
-      "graphql",
-      "graphql-server",
-      "postgres",
-      "postgresql",
-      "sql"
-    ],
-    "url": "https://github.com/supabase/pg_graphql"
+    "version": "1.6.1"
   }
 }

@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "xxHash functions for PostgreSQL",
-    "homepage": null,
-    "kind": "github",
-    "license": "Apache-2.0",
-    "readme": {
-      "3fb24f08afc2ebf804b99fea58f2eeef24cef6f2": "README.md"
+  "latest": {
+    "forge": {
+      "description": "xxHash functions for PostgreSQL",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/fabriziomello/pg_xxhash"
     },
-    "topics": [],
-    "url": "https://github.com/fabriziomello/pg_xxhash"
+    "version": "0.1"
   }
 }

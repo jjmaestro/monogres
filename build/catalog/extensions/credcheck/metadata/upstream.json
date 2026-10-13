@@ -1,13 +1,13 @@
 {
-  "forge": {
-    "description": "PostgreSQL plain credential checker",
-    "homepage": null,
-    "kind": "github",
-    "license": "PostgreSQL",
-    "readme": {
-      "v5.0": "README.md"
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL plain credential checker",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/HexaCluster/credcheck"
     },
-    "topics": [],
-    "url": "https://github.com/HexaCluster/credcheck"
+    "version": "5.0"
   }
 }
