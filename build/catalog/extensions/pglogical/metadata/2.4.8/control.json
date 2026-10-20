@@ -1,10 +1,21 @@
 {
-  "__REQUIRES__": "",
-  "comment": "PostgreSQL Logical Replication",
-  "default_version": "__PGLOGICAL_VERSION__",
-  "module_pathname": "$libdir/pglogical",
-  "relocatable": false,
-  "schema": "pglogical",
-  "superuser": true,
-  "trusted": false
+  "pglogical": {
+    "__REQUIRES__": "",
+    "comment": "PostgreSQL Logical Replication",
+    "default_version": "__PGLOGICAL_VERSION__",
+    "module_pathname": "$libdir/pglogical",
+    "relocatable": false,
+    "schema": "pglogical",
+    "superuser": true,
+    "trusted": false
+  },
+  "pglogical_origin": {
+    "comment": "Dummy extension for compatibility when upgrading from Postgres 9.4",
+    "default_version": "1.0.0",
+    "module_pathname": "$libdir/pglogical",
+    "relocatable": false,
+    "schema": "pglogical_origin",
+    "superuser": true,
+    "trusted": false
+  }
 }

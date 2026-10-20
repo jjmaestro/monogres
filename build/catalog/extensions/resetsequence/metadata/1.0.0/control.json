@@ -1,8 +1,10 @@
 {
-  "comment": "functions to reset sequences to values contained in tables",
-  "default_version": "1.0.0",
-  "module_pathname": "$libdir/resetsequence",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "resetsequence": {
+    "comment": "functions to reset sequences to values contained in tables",
+    "default_version": "1.0.0",
+    "module_pathname": "$libdir/resetsequence",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -1,7 +1,9 @@
 {
-  "comment": "pg_hashids",
-  "default_version": "1.2.1",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "pg_hashids": {
+    "comment": "pg_hashids",
+    "default_version": "1.2.1",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -1,8 +1,10 @@
 {
-  "comment": "credcheck - postgresql plain text credential checker",
-  "default_version": "5.0.0",
-  "module_pathname": "$libdir/credcheck",
-  "relocatable": false,
-  "superuser": true,
-  "trusted": false
+  "credcheck": {
+    "comment": "credcheck - postgresql plain text credential checker",
+    "default_version": "5.0.0",
+    "module_pathname": "$libdir/credcheck",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
 }

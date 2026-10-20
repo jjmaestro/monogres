@@ -1,8 +1,10 @@
 {
-  "comment": "Async HTTP",
-  "default_version": "@EXTVERSION@",
-  "module_pathname": "$libdir/pg_net",
-  "relocatable": false,
-  "superuser": true,
-  "trusted": false
+  "pg_net": {
+    "comment": "Async HTTP",
+    "default_version": "@EXTVERSION@",
+    "module_pathname": "$libdir/pg_net",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
 }

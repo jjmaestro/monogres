@@ -37,11 +37,13 @@
     "ref": "v2.0.3",
     "readme": "https://raw.githubusercontent.com/vibhorkum/pg_background/v2.0.3/README.md",
     "control": {
-      "default_version": "2.0",
-      "module_pathname": "$libdir/pg_background",
-      "superuser": true,
-      "trusted": false,
-      "relocatable": true
+      "pg_background": {
+        "default_version": "2.0",
+        "module_pathname": "$libdir/pg_background",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
     }
   }
 }

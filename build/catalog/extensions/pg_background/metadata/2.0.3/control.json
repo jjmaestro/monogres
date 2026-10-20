@@ -1,8 +1,10 @@
 {
-  "comment": "Run SQL queries in the background",
-  "default_version": "2.0",
-  "module_pathname": "$libdir/pg_background",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "pg_background": {
+    "comment": "Run SQL queries in the background",
+    "default_version": "2.0",
+    "module_pathname": "$libdir/pg_background",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

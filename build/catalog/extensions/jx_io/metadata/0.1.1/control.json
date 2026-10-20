@@ -1,8 +1,10 @@
 {
-  "comment": "Extension to export and import json and xml from/to postgres ",
-  "default_version": "0.1.1",
-  "relocatable": false,
-  "schema": "jx_io",
-  "superuser": false,
-  "trusted": false
+  "jx_io": {
+    "comment": "Extension to export and import json and xml from/to postgres ",
+    "default_version": "0.1.1",
+    "relocatable": false,
+    "schema": "jx_io",
+    "superuser": false,
+    "trusted": false
+  }
 }

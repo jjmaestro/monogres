@@ -1,9 +1,11 @@
 {
-  "comment": "AGE database extension",
-  "default_version": "1.7.0",
-  "module_pathname": "$libdir/age",
-  "relocatable": false,
-  "schema": "ag_catalog",
-  "superuser": true,
-  "trusted": false
+  "age": {
+    "comment": "AGE database extension",
+    "default_version": "1.7.0",
+    "module_pathname": "$libdir/age",
+    "relocatable": false,
+    "schema": "ag_catalog",
+    "superuser": true,
+    "trusted": false
+  }
 }

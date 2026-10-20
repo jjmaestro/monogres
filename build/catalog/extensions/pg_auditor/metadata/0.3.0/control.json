@@ -1,11 +1,13 @@
 {
-  "comment": "Audit data changes and provide flashback ability",
-  "default_version": "0.3",
-  "relocatable": false,
-  "requires": [
-    "hstore"
-  ],
-  "schema": "auditor",
-  "superuser": true,
-  "trusted": false
+  "pg_auditor": {
+    "comment": "Audit data changes and provide flashback ability",
+    "default_version": "0.3",
+    "relocatable": false,
+    "requires": [
+      "hstore"
+    ],
+    "schema": "auditor",
+    "superuser": true,
+    "trusted": false
+  }
 }

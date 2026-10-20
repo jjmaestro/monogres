@@ -1,9 +1,11 @@
 {
-  "comment": "Table partitioning by foreign key utility",
-  "default_version": "1.7",
-  "module_pathname": "$libdir/pg_fkpart",
-  "relocatable": false,
-  "schema": "pgfkpart",
-  "superuser": true,
-  "trusted": false
+  "pg_fkpart": {
+    "comment": "Table partitioning by foreign key utility",
+    "default_version": "1.7",
+    "module_pathname": "$libdir/pg_fkpart",
+    "relocatable": false,
+    "schema": "pgfkpart",
+    "superuser": true,
+    "trusted": false
+  }
 }

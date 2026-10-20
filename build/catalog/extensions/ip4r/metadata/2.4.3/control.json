@@ -1,8 +1,10 @@
 {
-  "comment": "data types and operators for storing, indexing, and manipulating IPv4 and IPv6 addresses and ranges",
-  "default_version": "2.4",
-  "module_pathname": "$libdir/ip4r",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "ip4r": {
+    "comment": "data types and operators for storing, indexing, and manipulating IPv4 and IPv6 addresses and ranges",
+    "default_version": "2.4",
+    "module_pathname": "$libdir/ip4r",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -1,9 +1,11 @@
 {
-  "comment": "Trusted Language Extensions for PostgreSQL",
-  "default_version": "EXTVERSION",
-  "module_pathname": "$libdir/EXTNAME",
-  "relocatable": false,
-  "schema": "SCHEMA",
-  "superuser": true,
-  "trusted": false
+  "pg_tle": {
+    "comment": "Trusted Language Extensions for PostgreSQL",
+    "default_version": "EXTVERSION",
+    "module_pathname": "$libdir/EXTNAME",
+    "relocatable": false,
+    "schema": "SCHEMA",
+    "superuser": true,
+    "trusted": false
+  }
 }

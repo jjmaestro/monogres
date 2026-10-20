@@ -1,9 +1,11 @@
 {
-  "comment": "vectors: Vector database plugin for Postgres, written in Rust, specifically designed for LLM",
-  "default_version": "@CARGO_VERSION@",
-  "module_pathname": "$libdir/vectors",
-  "relocatable": false,
-  "schema": "vectors",
-  "superuser": true,
-  "trusted": false
+  "vectors": {
+    "comment": "vectors: Vector database plugin for Postgres, written in Rust, specifically designed for LLM",
+    "default_version": "@CARGO_VERSION@",
+    "module_pathname": "$libdir/vectors",
+    "relocatable": false,
+    "schema": "vectors",
+    "superuser": true,
+    "trusted": false
+  }
 }

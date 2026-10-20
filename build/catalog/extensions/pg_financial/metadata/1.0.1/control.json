@@ -1,8 +1,10 @@
 {
-  "comment": "Financial aggregate functions",
-  "default_version": "1.0.1",
-  "module_pathname": "$libdir/financial",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "financial": {
+    "comment": "Financial aggregate functions",
+    "default_version": "1.0.1",
+    "module_pathname": "$libdir/financial",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

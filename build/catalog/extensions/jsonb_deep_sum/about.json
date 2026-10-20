@@ -15,10 +15,12 @@
       "url": "https://github.com/furstenheim/jsonb_deep_sum"
     },
     "control": {
-      "default_version": "0.0.2",
-      "superuser": true,
-      "trusted": false,
-      "relocatable": false
+      "jsonb_deep_sum": {
+        "default_version": "0.0.2",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
     }
   }
 }

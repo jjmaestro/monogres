@@ -1,8 +1,10 @@
 {
-  "comment": "A PostgreSQL job scheduler",
-  "default_version": "${MAJOR_VERSION}.${MINOR_VERSION}",
-  "relocatable": false,
-  "schema": "pgagent",
-  "superuser": false,
-  "trusted": false
+  "pgagent": {
+    "comment": "A PostgreSQL job scheduler",
+    "default_version": "${MAJOR_VERSION}.${MINOR_VERSION}",
+    "relocatable": false,
+    "schema": "pgagent",
+    "superuser": false,
+    "trusted": false
+  }
 }

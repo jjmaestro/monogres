@@ -1,8 +1,10 @@
 {
-  "comment": "Encryption functions for int and bigint values",
-  "default_version": "1.0.0",
-  "module_pathname": "$libdir/cryptint",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "cryptint": {
+    "comment": "Encryption functions for int and bigint values",
+    "default_version": "1.0.0",
+    "module_pathname": "$libdir/cryptint",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

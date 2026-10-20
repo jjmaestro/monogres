@@ -1,11 +1,13 @@
 {
-  "comment": "extended check for plpgsql functions",
-  "default_version": "2.10",
-  "module_pathname": "$libdir/plpgsql_check",
-  "relocatable": false,
-  "requires": [
-    "plpgsql"
-  ],
-  "superuser": true,
-  "trusted": false
+  "plpgsql_check": {
+    "comment": "extended check for plpgsql functions",
+    "default_version": "2.10",
+    "module_pathname": "$libdir/plpgsql_check",
+    "relocatable": false,
+    "requires": [
+      "plpgsql"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
 }

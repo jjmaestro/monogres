@@ -1,8 +1,10 @@
 {
-  "comment": "type for storing hyperloglog data",
-  "default_version": "2.21",
-  "module_pathname": "$libdir/hll",
-  "relocatable": false,
-  "superuser": true,
-  "trusted": false
+  "hll": {
+    "comment": "type for storing hyperloglog data",
+    "default_version": "2.21",
+    "module_pathname": "$libdir/hll",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
 }

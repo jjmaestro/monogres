@@ -1,8 +1,10 @@
 {
-  "comment": "cluster database read only",
-  "default_version": "1.0.6",
-  "module_pathname": "$libdir/pg_readonly",
-  "relocatable": false,
-  "superuser": true,
-  "trusted": false
+  "pg_readonly": {
+    "comment": "cluster database read only",
+    "default_version": "1.0.6",
+    "module_pathname": "$libdir/pg_readonly",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
 }

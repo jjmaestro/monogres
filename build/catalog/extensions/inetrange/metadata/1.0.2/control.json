@@ -1,8 +1,10 @@
 {
-  "comment": "Range type for inet",
-  "default_version": "1.0.2",
-  "module_pathname": "$libdir/inetrange",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "inetrange": {
+    "comment": "Range type for inet",
+    "default_version": "1.0.2",
+    "module_pathname": "$libdir/inetrange",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -1,7 +1,9 @@
 {
-  "comment": "Module for blocking SET variables for non-super users.",
-  "default_version": "0.3.0",
-  "relocatable": false,
-  "superuser": true,
-  "trusted": false
+  "noset": {
+    "comment": "Module for blocking SET variables for non-super users.",
+    "default_version": "0.3.0",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
 }

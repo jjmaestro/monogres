@@ -19,15 +19,17 @@
     "ref": "v4.0.1",
     "readme": "https://raw.githubusercontent.com/pgRouting/pgrouting/v4.0.1/README.md",
     "control": {
-      "default_version": "4.0.1",
-      "module_pathname": "$libdir/libpgrouting-4.0",
-      "requires": [
-        "plpgsql",
-        "postgis"
-      ],
-      "superuser": true,
-      "trusted": false,
-      "relocatable": true
+      "pgrouting": {
+        "default_version": "4.0.1",
+        "module_pathname": "$libdir/libpgrouting-4.0",
+        "requires": [
+          "plpgsql",
+          "postgis"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
     }
   }
 }

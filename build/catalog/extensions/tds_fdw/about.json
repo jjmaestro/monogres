@@ -30,11 +30,13 @@
     "ref": "v2.0.5",
     "readme": "https://raw.githubusercontent.com/tds-fdw/tds_fdw/v2.0.5/README.md",
     "control": {
-      "default_version": "2.0.5",
-      "module_pathname": "$libdir/tds_fdw",
-      "superuser": true,
-      "trusted": false,
-      "relocatable": true
+      "tds_fdw": {
+        "default_version": "2.0.5",
+        "module_pathname": "$libdir/tds_fdw",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
     }
   }
 }

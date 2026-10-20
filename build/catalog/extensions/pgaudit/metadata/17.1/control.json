@@ -1,8 +1,10 @@
 {
-  "comment": "provides auditing functionality",
-  "default_version": "17.1",
-  "module_pathname": "$libdir/pgaudit",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "pgaudit": {
+    "comment": "provides auditing functionality",
+    "default_version": "17.1",
+    "module_pathname": "$libdir/pgaudit",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -20,11 +20,13 @@
     "ref": "09cc46affa270f79d0402eb0c4ce140588118309",
     "readme": "https://raw.githubusercontent.com/dverite/postgres-shacrypt/09cc46affa270f79d0402eb0c4ce140588118309/README.md",
     "control": {
-      "default_version": "1.1",
-      "module_pathname": "$libdir/shacrypt",
-      "superuser": true,
-      "trusted": false,
-      "relocatable": true
+      "shacrypt": {
+        "default_version": "1.1",
+        "module_pathname": "$libdir/shacrypt",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
     }
   }
 }

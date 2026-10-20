@@ -1,8 +1,10 @@
 {
-  "comment": "Access ICU functions",
-  "default_version": "1.11",
-  "module_pathname": "$libdir/icu_ext",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "icu_ext": {
+    "comment": "Access ICU functions",
+    "default_version": "1.11",
+    "module_pathname": "$libdir/icu_ext",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

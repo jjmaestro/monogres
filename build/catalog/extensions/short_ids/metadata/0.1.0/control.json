@@ -1,7 +1,9 @@
 {
-  "comment": "Extension to generate short, textual, unique id strings",
-  "default_version": "0.1.0",
-  "relocatable": false,
-  "superuser": false,
-  "trusted": false
+  "short_ids": {
+    "comment": "Extension to generate short, textual, unique id strings",
+    "default_version": "0.1.0",
+    "relocatable": false,
+    "superuser": false,
+    "trusted": false
+  }
 }

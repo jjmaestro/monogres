@@ -1,10 +1,12 @@
 {
-  "comment": "Extension for querying PgBouncer stats from normal SQL views & running pgbouncer commands from normal SQL functions",
-  "default_version": "1.4.0",
-  "relocatable": false,
-  "requires": [
-    "dblink"
-  ],
-  "superuser": true,
-  "trusted": false
+  "pgbouncer_fdw": {
+    "comment": "Extension for querying PgBouncer stats from normal SQL views & running pgbouncer commands from normal SQL functions",
+    "default_version": "1.4.0",
+    "relocatable": false,
+    "requires": [
+      "dblink"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
 }

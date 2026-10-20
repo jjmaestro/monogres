@@ -1,8 +1,10 @@
 {
-  "comment": "Track settings changes",
-  "default_version": "2.1.2",
-  "module_pathname": "$libdir/pg_track_settings",
-  "relocatable": false,
-  "superuser": false,
-  "trusted": false
+  "pg_track_settings": {
+    "comment": "Track settings changes",
+    "default_version": "2.1.2",
+    "module_pathname": "$libdir/pg_track_settings",
+    "relocatable": false,
+    "superuser": false,
+    "trusted": false
+  }
 }

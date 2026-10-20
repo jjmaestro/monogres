@@ -16,10 +16,12 @@
       "url": "https://pgxn.org/dist/short_ids"
     },
     "control": {
-      "default_version": "0.1.0",
-      "superuser": false,
-      "trusted": false,
-      "relocatable": false
+      "short_ids": {
+        "default_version": "0.1.0",
+        "superuser": false,
+        "trusted": false,
+        "relocatable": false
+      }
     }
   }
 }

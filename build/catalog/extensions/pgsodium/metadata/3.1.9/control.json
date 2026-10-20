@@ -1,8 +1,10 @@
 {
-  "comment": "Postgres extension for libsodium functions",
-  "default_version": "3.1.9",
-  "relocatable": false,
-  "schema": "pgsodium",
-  "superuser": true,
-  "trusted": false
+  "pgsodium": {
+    "comment": "Postgres extension for libsodium functions",
+    "default_version": "3.1.9",
+    "relocatable": false,
+    "schema": "pgsodium",
+    "superuser": true,
+    "trusted": false
+  }
 }

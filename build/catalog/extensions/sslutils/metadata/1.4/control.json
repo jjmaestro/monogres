@@ -1,8 +1,10 @@
 {
-  "comment": "functions to generate ssl certificate on the PostgreSQL/EDB Postgres Advanced Server used by the Postgres Enterprise Manager Server & Agents for communication",
-  "default_version": "1.3",
-  "module_pathname": "$libdir/sslutils",
-  "relocatable": false,
-  "superuser": true,
-  "trusted": false
+  "sslutils": {
+    "comment": "functions to generate ssl certificate on the PostgreSQL/EDB Postgres Advanced Server used by the Postgres Enterprise Manager Server & Agents for communication",
+    "default_version": "1.3",
+    "module_pathname": "$libdir/sslutils",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
 }

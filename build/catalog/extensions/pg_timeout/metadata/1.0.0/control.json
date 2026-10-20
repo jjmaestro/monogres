@@ -1,8 +1,10 @@
 {
-  "comment": "pg_timeout extension",
-  "default_version": "1.0",
-  "module_pathname": "$libdir/pg_timeout",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "pg_timeout": {
+    "comment": "pg_timeout extension",
+    "default_version": "1.0",
+    "module_pathname": "$libdir/pg_timeout",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

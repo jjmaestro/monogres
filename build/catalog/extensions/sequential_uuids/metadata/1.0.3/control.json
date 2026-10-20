@@ -1,8 +1,10 @@
 {
-  "comment": "generator of sequential UUIDs",
-  "default_version": "1.0.3",
-  "module_pathname": "$libdir/sequential_uuids",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "sequential_uuids": {
+    "comment": "generator of sequential UUIDs",
+    "default_version": "1.0.3",
+    "module_pathname": "$libdir/sequential_uuids",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

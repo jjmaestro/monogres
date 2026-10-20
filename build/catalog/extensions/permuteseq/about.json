@@ -19,11 +19,13 @@
     "ref": "v1.2.2",
     "readme": "https://raw.githubusercontent.com/dverite/permuteseq/v1.2.2/README.md",
     "control": {
-      "default_version": "1.2",
-      "module_pathname": "$libdir/permuteseq",
-      "superuser": true,
-      "trusted": false,
-      "relocatable": true
+      "permuteseq": {
+        "default_version": "1.2",
+        "module_pathname": "$libdir/permuteseq",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
     }
   }
 }

@@ -1,8 +1,10 @@
 {
-  "comment": "Get the server host name",
-  "default_version": "1.0.0",
-  "module_pathname": "hostname",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "hostname": {
+    "comment": "Get the server host name",
+    "default_version": "1.0.0",
+    "module_pathname": "hostname",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -1,7 +1,9 @@
 {
-  "comment": "PL/sh procedural language",
-  "default_version": "2",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "plsh": {
+    "comment": "PL/sh procedural language",
+    "default_version": "2",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -1,10 +1,12 @@
 {
-  "comment": "diskann access method for vector search",
-  "default_version": "@CARGO_VERSION@",
-  "relocatable": false,
-  "requires": [
-    "vector"
-  ],
-  "superuser": true,
-  "trusted": false
+  "vectorscale": {
+    "comment": "diskann access method for vector search",
+    "default_version": "@CARGO_VERSION@",
+    "relocatable": false,
+    "requires": [
+      "vector"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -11,13 +11,15 @@
     "ref": "v1.4.0",
     "readme": "https://raw.githubusercontent.com/CrunchyData/pgbouncer_fdw/v1.4.0/README.md",
     "control": {
-      "default_version": "1.4.0",
-      "requires": [
-        "dblink"
-      ],
-      "superuser": true,
-      "trusted": false,
-      "relocatable": false
+      "pgbouncer_fdw": {
+        "default_version": "1.4.0",
+        "requires": [
+          "dblink"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
     }
   }
 }

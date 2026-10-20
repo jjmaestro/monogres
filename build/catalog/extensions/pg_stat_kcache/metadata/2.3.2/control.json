@@ -1,11 +1,13 @@
 {
-  "comment": "Kernel statistics gathering",
-  "default_version": "2.3.2",
-  "module_pathname": "$libdir/pg_stat_kcache",
-  "relocatable": true,
-  "requires": [
-    "pg_stat_statements"
-  ],
-  "superuser": true,
-  "trusted": false
+  "pg_stat_kcache": {
+    "comment": "Kernel statistics gathering",
+    "default_version": "2.3.2",
+    "module_pathname": "$libdir/pg_stat_kcache",
+    "relocatable": true,
+    "requires": [
+      "pg_stat_statements"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
 }

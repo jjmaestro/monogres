@@ -1,11 +1,13 @@
 {
-  "comment": "vchord: Vector database plugin for Postgres, written in Rust, specifically designed for LLM",
-  "default_version": "1.1.1",
-  "module_pathname": "vchord",
-  "relocatable": true,
-  "requires": [
-    "vector"
-  ],
-  "superuser": true,
-  "trusted": false
+  "vchord": {
+    "comment": "vchord: Vector database plugin for Postgres, written in Rust, specifically designed for LLM",
+    "default_version": "1.1.1",
+    "module_pathname": "vchord",
+    "relocatable": true,
+    "requires": [
+      "vector"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
 }

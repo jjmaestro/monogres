@@ -1,8 +1,10 @@
 {
-  "comment": "xxHash functions for PostgreSQL",
-  "default_version": "0.1",
-  "module_pathname": "$libdir/pg_xxhash",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "pg_xxhash": {
+    "comment": "xxHash functions for PostgreSQL",
+    "default_version": "0.1",
+    "module_pathname": "$libdir/pg_xxhash",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

@@ -1,13 +1,15 @@
 {
-  "comment": "A json document store",
-  "default_version": "{{VERSION}}",
-  "module_pathname": "$libdir/bedquilt",
-  "relocatable": true,
-  "requires": [
-    "plpgsql",
-    "pgcrypto",
-    "plpython3u"
-  ],
-  "superuser": true,
-  "trusted": false
+  "bedquilt": {
+    "comment": "A json document store",
+    "default_version": "{{VERSION}}",
+    "module_pathname": "$libdir/bedquilt",
+    "relocatable": true,
+    "requires": [
+      "plpgsql",
+      "pgcrypto",
+      "plpython3u"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
 }

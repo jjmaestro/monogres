@@ -1,8 +1,10 @@
 {
-  "comment": "temporal tables",
-  "default_version": "1.2.2",
-  "module_pathname": "$libdir/temporal_tables",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "temporal_tables": {
+    "comment": "temporal tables",
+    "default_version": "1.2.2",
+    "module_pathname": "$libdir/temporal_tables",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

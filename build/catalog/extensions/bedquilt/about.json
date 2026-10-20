@@ -27,16 +27,18 @@
     "ref": "v2.1.0",
     "readme": "https://raw.githubusercontent.com/BedquiltDB/bedquilt-core/v2.1.0/README.md",
     "control": {
-      "default_version": "{{VERSION}}",
-      "module_pathname": "$libdir/bedquilt",
-      "requires": [
-        "plpgsql",
-        "pgcrypto",
-        "plpython3u"
-      ],
-      "superuser": true,
-      "trusted": false,
-      "relocatable": true
+      "bedquilt": {
+        "default_version": "{{VERSION}}",
+        "module_pathname": "$libdir/bedquilt",
+        "requires": [
+          "plpgsql",
+          "pgcrypto",
+          "plpython3u"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
     }
   }
 }

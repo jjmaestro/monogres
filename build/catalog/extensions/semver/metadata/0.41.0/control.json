@@ -1,8 +1,10 @@
 {
-  "comment": "Semantic version data type",
-  "default_version": "0.41.0",
-  "module_pathname": "semver",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "semver": {
+    "comment": "Semantic version data type",
+    "default_version": "0.41.0",
+    "module_pathname": "semver",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

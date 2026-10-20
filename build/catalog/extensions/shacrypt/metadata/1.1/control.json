@@ -1,8 +1,10 @@
 {
-  "comment": "Implements SHA256-CRYPT and SHA512-CRYPT password encryption schemes",
-  "default_version": "1.1",
-  "module_pathname": "$libdir/shacrypt",
-  "relocatable": true,
-  "superuser": true,
-  "trusted": false
+  "shacrypt": {
+    "comment": "Implements SHA256-CRYPT and SHA512-CRYPT password encryption schemes",
+    "default_version": "1.1",
+    "module_pathname": "$libdir/shacrypt",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
 }

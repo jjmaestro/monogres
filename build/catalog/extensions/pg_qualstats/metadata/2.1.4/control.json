@@ -1,8 +1,10 @@
 {
-  "comment": "An extension collecting statistics about quals",
-  "default_version": "2.1.4",
-  "module_pathname": "$libdir/pg_qualstats",
-  "relocatable": false,
-  "superuser": true,
-  "trusted": false
+  "pg_qualstats": {
+    "comment": "An extension collecting statistics about quals",
+    "default_version": "2.1.4",
+    "module_pathname": "$libdir/pg_qualstats",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
 }
