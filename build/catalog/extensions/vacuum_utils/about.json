@@ -16,6 +16,12 @@
       "url": "https://github.com/asotolongo/vacuum_utils"
     },
     "ref": "0.1.0",
-    "readme": "https://raw.githubusercontent.com/asotolongo/vacuum_utils/0.1.0/README.md"
+    "readme": "https://raw.githubusercontent.com/asotolongo/vacuum_utils/0.1.0/README.md",
+    "control": {
+      "default_version": "0.1.0",
+      "superuser": false,
+      "trusted": false,
+      "relocatable": true
+    }
   }
 }

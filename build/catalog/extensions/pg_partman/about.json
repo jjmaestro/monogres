@@ -26,6 +26,15 @@
       "url": "https://github.com/pgpartman/pg_partman"
     },
     "ref": "v5.5.0",
-    "readme": "https://raw.githubusercontent.com/pgpartman/pg_partman/v5.5.0/README.md"
+    "readme": "https://raw.githubusercontent.com/pgpartman/pg_partman/v5.5.0/README.md",
+    "control": {
+      "default_version": "5.5.0",
+      "requires": [
+        "plpgsql"
+      ],
+      "superuser": false,
+      "trusted": false,
+      "relocatable": false
+    }
   }
 }

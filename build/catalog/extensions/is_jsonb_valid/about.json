@@ -16,6 +16,12 @@
       "url": "https://github.com/furstenheim/is_jsonb_valid"
     },
     "ref": "1f536758ae066a22378ecbbdb2ca3ba27a5ac6ce",
-    "readme": "https://raw.githubusercontent.com/furstenheim/is_jsonb_valid/1f536758ae066a22378ecbbdb2ca3ba27a5ac6ce/README.md"
+    "readme": "https://raw.githubusercontent.com/furstenheim/is_jsonb_valid/1f536758ae066a22378ecbbdb2ca3ba27a5ac6ce/README.md",
+    "control": {
+      "default_version": "0.1.4",
+      "superuser": true,
+      "trusted": false,
+      "relocatable": false
+    }
   }
 }

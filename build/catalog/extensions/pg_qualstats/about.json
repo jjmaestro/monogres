@@ -19,6 +19,13 @@
       "url": "https://github.com/powa-team/pg_qualstats"
     },
     "ref": "2.1.4",
-    "readme": "https://raw.githubusercontent.com/powa-team/pg_qualstats/2.1.4/README.md"
+    "readme": "https://raw.githubusercontent.com/powa-team/pg_qualstats/2.1.4/README.md",
+    "control": {
+      "default_version": "2.1.4",
+      "module_pathname": "$libdir/pg_qualstats",
+      "superuser": true,
+      "trusted": false,
+      "relocatable": false
+    }
   }
 }

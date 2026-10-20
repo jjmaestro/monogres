@@ -17,6 +17,13 @@
       "url": "https://github.com/asotolongo/jx_io"
     },
     "ref": "v0.1.1",
-    "readme": "https://raw.githubusercontent.com/asotolongo/jx_io/v0.1.1/README.md"
+    "readme": "https://raw.githubusercontent.com/asotolongo/jx_io/v0.1.1/README.md",
+    "control": {
+      "default_version": "0.1.1",
+      "superuser": false,
+      "trusted": false,
+      "relocatable": false,
+      "schema": "jx_io"
+    }
   }
 }

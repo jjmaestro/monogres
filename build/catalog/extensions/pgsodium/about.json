@@ -26,6 +26,13 @@
       "url": "https://github.com/michelp/pgsodium"
     },
     "ref": "v3.1.9",
-    "readme": "https://raw.githubusercontent.com/michelp/pgsodium/v3.1.9/README.md"
+    "readme": "https://raw.githubusercontent.com/michelp/pgsodium/v3.1.9/README.md",
+    "control": {
+      "default_version": "3.1.9",
+      "superuser": true,
+      "trusted": false,
+      "relocatable": false,
+      "schema": "pgsodium"
+    }
   }
 }
