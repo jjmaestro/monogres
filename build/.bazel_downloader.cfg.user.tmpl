@@ -33,3 +33,7 @@ rewrite (ftpmirror.gnu.org)/(.*) https://mirrors.kernel.org/$2
 # down, but registry fetches do not.
 rewrite ([^/]+)/(.*) http://host.docker.internal:8080/$1/$2
 rewrite ([^/]+)/(.*) https://$1/$2
+
+# Debian's snapshot fallback, as in .bazel_downloader.cfg: after the proxy and
+# the pinned snapshot-cloudflare.debian.org URL, try snapshot.debian.org.
+rewrite snapshot-cloudflare\.debian\.org/(.*) https://snapshot.debian.org/$1
