@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "3.6.0",
+    "version": "3.7.1",
     "description": "Logical decoding plugin that delivers WAL stream changes using a Protocol Buffer format",
     "long_description": "A PostgreSQL logical decoder output plugin to deliver data as Protocol Buffers, used by Debezium (http://debezium.io). Please log issues at https://github.com/debezium/dbz/issues.",
     "homepage": "https://debezium.io",
@@ -13,8 +13,8 @@
     "repository": {
       "url": "https://github.com/debezium/postgres-decoderbufs"
     },
-    "ref": "v3.6.0.Final",
-    "readme": "https://raw.githubusercontent.com/debezium/postgres-decoderbufs/v3.6.0.Final/README.md",
+    "ref": "v3.7.1.Final",
+    "readme": "https://raw.githubusercontent.com/debezium/postgres-decoderbufs/v3.7.1.Final/README.md",
     "control": {
       "decoderbufs": {
         "default_version": "0.1.0",

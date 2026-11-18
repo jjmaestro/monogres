@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "2.10.3",
+    "version": "2.10.16",
     "description": "extended check for plpgsql functions",
     "long_description": "plpgsql_check is a linter tool (does source code static analyze) for the PostgreSQL language plpgsql (the native language for PostgreSQL store procedures).",
     "homepage": "https://groups.google.com/forum/#!forum/postgresql-extensions-hacking",
@@ -26,8 +26,8 @@
     "repository": {
       "url": "https://github.com/okbob/plpgsql_check"
     },
-    "ref": "v2.10.3",
-    "readme": "https://raw.githubusercontent.com/okbob/plpgsql_check/v2.10.3/README.md",
+    "ref": "v2.10.16",
+    "readme": "https://raw.githubusercontent.com/okbob/plpgsql_check/v2.10.16/README.md",
     "control": {
       "plpgsql_check": {
         "default_version": "2.10",

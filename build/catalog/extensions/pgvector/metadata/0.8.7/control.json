@@ -1,0 +1,10 @@
+{
+  "vector": {
+    "comment": "vector data type and ivfflat and hnsw access methods",
+    "default_version": "0.8.7",
+    "module_pathname": "$libdir/vector",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

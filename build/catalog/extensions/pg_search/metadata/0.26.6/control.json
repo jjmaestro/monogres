@@ -1,0 +1,14 @@
+{
+  "pg_search": {
+    "comment": "pg_search: One Postgres for your application data, full-text search, vector retrieval, and aggregations",
+    "default_version": "@CARGO_VERSION@",
+    "module_pathname": "$libdir/pg_search",
+    "relocatable": false,
+    "requires": [
+      "vector"
+    ],
+    "schema": "paradedb",
+    "superuser": false,
+    "trusted": false
+  }
+}

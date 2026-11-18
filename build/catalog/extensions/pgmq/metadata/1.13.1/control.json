@@ -1,0 +1,11 @@
+{
+  "pgmq": {
+    "comment": "A lightweight message queue. Like AWS SQS and RSMQ but on Postgres.",
+    "default_version": "1.13.1",
+    "module_pathname": "$libdir/pgmq",
+    "relocatable": false,
+    "schema": "pgmq",
+    "superuser": false,
+    "trusted": false
+  }
+}

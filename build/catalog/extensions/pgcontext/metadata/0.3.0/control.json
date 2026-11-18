@@ -1,0 +1,11 @@
+{
+  "pgcontext": {
+    "comment": "Qdrant-like retrieval inside Postgres",
+    "default_version": "0.3.0",
+    "module_pathname": "$libdir/pgcontext",
+    "relocatable": false,
+    "schema": "pgcontext",
+    "superuser": true,
+    "trusted": false
+  }
+}

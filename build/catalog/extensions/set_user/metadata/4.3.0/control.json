@@ -1,0 +1,10 @@
+{
+  "set_user": {
+    "comment": "similar to SET ROLE but with added logging",
+    "default_version": "4.3.0",
+    "module_pathname": "$libdir/set_user",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "citus": {
+    "comment": "Citus distributed database",
+    "default_version": "14.3-1",
+    "module_pathname": "$libdir/citus",
+    "relocatable": false,
+    "schema": "pg_catalog",
+    "superuser": true,
+    "trusted": false
+  },
+  "citus_columnar": {
+    "comment": "Citus Columnar extension",
+    "default_version": "14.3-1",
+    "module_pathname": "$libdir/citus_columnar",
+    "relocatable": false,
+    "schema": "pg_catalog",
+    "superuser": true,
+    "trusted": false
+  }
+}

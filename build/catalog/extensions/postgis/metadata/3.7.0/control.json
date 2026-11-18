@@ -1,0 +1,42 @@
+{
+  "postgis": {
+    "comment": "PostGIS geometry and geography spatial types and functions",
+    "default_version": "@EXTVERSION@",
+    "module_pathname": "@MODULEPATH@",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  },
+  "postgis_raster": {
+    "comment": "PostGIS raster types and functions",
+    "default_version": "@EXTVERSION@",
+    "module_pathname": "@MODULEPATH@",
+    "relocatable": false,
+    "requires": [
+      "postgis"
+    ],
+    "superuser": true,
+    "trusted": false
+  },
+  "postgis_sfcgal": {
+    "comment": "PostGIS SFCGAL functions",
+    "default_version": "@EXTVERSION@",
+    "relocatable": true,
+    "requires": [
+      "postgis"
+    ],
+    "superuser": true,
+    "trusted": false
+  },
+  "postgis_topology": {
+    "comment": "PostGIS topology spatial types and functions",
+    "default_version": "@EXTVERSION@",
+    "relocatable": false,
+    "requires": [
+      "postgis"
+    ],
+    "schema": "topology",
+    "superuser": true,
+    "trusted": false
+  }
+}

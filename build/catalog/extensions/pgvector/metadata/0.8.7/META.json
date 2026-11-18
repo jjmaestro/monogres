@@ -1,0 +1,49 @@
+{
+  "abstract": "Open-source vector similarity search for Postgres",
+  "description": "Supports L2 distance, inner product, and cosine distance",
+  "generated_by": "Andrew Kane",
+  "license": {
+    "PostgreSQL": "https://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "Andrew Kane <andrew@ankane.org>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "vector",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "13.0.0"
+      }
+    }
+  },
+  "provides": {
+    "vector": {
+      "abstract": "Open-source vector similarity search for Postgres",
+      "docfile": "README.md",
+      "file": "sql/vector.sql",
+      "version": "0.8.7"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/pgvector/pgvector/issues"
+    },
+    "homepage": "https://github.com/pgvector/pgvector",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/pgvector/pgvector.git",
+      "web": "https://github.com/pgvector/pgvector"
+    }
+  },
+  "tags": [
+    "vectors",
+    "datatype",
+    "nearest neighbor search",
+    "approximate nearest neighbors"
+  ],
+  "version": "0.8.7"
+}

@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "0.41.0",
+    "version": "0.43.0",
     "description": "Semantic version data type",
     "long_description": "A semantic version data type for PostgreSQL",
     "homepage": "https://github.com/theory/pg-semver",
@@ -20,11 +20,11 @@
     "repository": {
       "url": "https://github.com/theory/pg-semver"
     },
-    "ref": "v0.41.0",
-    "readme": "https://raw.githubusercontent.com/theory/pg-semver/v0.41.0/README.md",
+    "ref": "v0.43.0",
+    "readme": "https://raw.githubusercontent.com/theory/pg-semver/v0.43.0/README.md",
     "control": {
       "semver": {
-        "default_version": "0.41.0",
+        "default_version": "0.43.0",
         "module_pathname": "semver",
         "superuser": true,
         "trusted": false,

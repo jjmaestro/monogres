@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Qdrant-like retrieval inside Postgres",
     "long_description": "A full AI search engine, built into Postgres.",
     "homepage": "https://github.com/evokoa/pgcontext",
@@ -19,11 +19,11 @@
     "repository": {
       "url": "https://github.com/Evokoa/pgContext"
     },
-    "ref": "v0.2.0",
-    "readme": "https://raw.githubusercontent.com/Evokoa/pgContext/v0.2.0/README.md",
+    "ref": "v0.3.0",
+    "readme": "https://raw.githubusercontent.com/Evokoa/pgContext/v0.3.0/README.md",
     "control": {
       "pgcontext": {
-        "default_version": "0.2.0",
+        "default_version": "0.3.0",
         "module_pathname": "$libdir/pgcontext",
         "superuser": true,
         "trusted": false,

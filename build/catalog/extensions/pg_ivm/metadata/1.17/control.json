@@ -1,0 +1,11 @@
+{
+  "pg_ivm": {
+    "comment": "incremental view maintenance on PostgreSQL",
+    "default_version": "1.17",
+    "module_pathname": "$libdir/pg_ivm",
+    "relocatable": false,
+    "schema": "pg_catalog",
+    "superuser": true,
+    "trusted": false
+  }
+}
