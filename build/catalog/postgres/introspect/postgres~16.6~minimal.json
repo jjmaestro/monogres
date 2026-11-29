@@ -717,7 +717,7 @@
         },
         {
             "name": "extra_version",
-            "value": "minimal",
+            "value": " (PostgreSQL Minimal)",
             "section": "user",
             "machine": "any",
             "type": "string",

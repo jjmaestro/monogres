@@ -116,6 +116,50 @@ build_entries_option_sets_coverage_test = unittest.make(
     _build_entries_option_sets_coverage_test_impl,
 )
 
+def _build_entries_version_label_test_impl(ctx):
+    """Every target's `extra_version` is the rendered label, test build too."""
+    env = unittest.begin(ctx)
+
+    entries = _Base._build_entries(
+        _base_data(["18.1"]),
+        versions_deps = {},
+        hub_name = "pg",
+    )
+    entry = _BaseSchema.BaseEntry.decode(entries["18.1"])
+    labels = {t.option_set: t.build_options["extra_version"] for t in entry.targets}
+    asserts.equals(env, {
+        "barebones": " (PostgreSQL Barebones)",
+        "full": " (PostgreSQL Full)",
+        "minimal": " (PostgreSQL Minimal)",
+        "regular": " (PostgreSQL Regular)",
+    }, labels)
+    for target in entry.targets:
+        asserts.equals(
+            env,
+            target.build_options["extra_version"],
+            target.test_build_options["extra_version"],
+        )
+
+    entries = _Base._build_entries(
+        _base_data(["18.1"]),
+        versions_deps = {},
+        hub_name = "pg",
+        version_label_template = " ({flavor} {version} {option_set}, Acme)",
+    )
+    entry = _BaseSchema.BaseEntry.decode(entries["18.1"])
+    full = [t for t in entry.targets if t.option_set == "full"][0]
+    asserts.equals(
+        env,
+        " (PostgreSQL 18.1 Full, Acme)",
+        full.build_options["extra_version"],
+    )
+
+    return unittest.end(env)
+
+build_entries_version_label_test = unittest.make(
+    _build_entries_version_label_test_impl,
+)
+
 def _build_entries_bakes_qualified_deps_test_impl(ctx):
     """A version with buildtime deps → every target carries pre-qualified alias labels."""
     env = unittest.begin(ctx)
@@ -386,6 +430,7 @@ TEST_SUITE_TESTS = dict(
     build_entries_multiple_versions = build_entries_multiple_versions_test,
     build_entries_one_version_no_deps = build_entries_one_version_no_deps_test,
     build_entries_option_sets_coverage = build_entries_option_sets_coverage_test,
+    build_entries_version_label = build_entries_version_label_test,
     filter_version_deps = filter_version_deps_test,
     filter_version_deps_nothing_excluded = (
         filter_version_deps_nothing_excluded_test

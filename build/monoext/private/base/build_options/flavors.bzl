@@ -1,11 +1,14 @@
 """
 Flavor registry for build_options.
 
-Maps a flavor name (`metadata.flavor` in `repo.json`) to its `(OPTION_SETS,
-build_options, build_system, pg_base_version, test)` tuple. `base.bzl` looks up
-the right entry once it has parsed the catalog metadata and dispatches all
-per-version-per-set option computation through it, so `base.bzl` itself stays
-flavor-agnostic.
+Maps a flavor name (`metadata.flavor` in `repo.json`) to its `(display_name,
+OPTION_SETS, build_options, build_system, pg_base_version, test)` tuple.
+`base.bzl` looks up the right entry once it has parsed the catalog metadata and
+dispatches all per-version-per-set option computation through it, so `base.bzl`
+itself stays flavor-agnostic.
+
+`display_name` is the flavor's name for humans, which `version_label.bzl`
+renders into the label a build appends to its PostgreSQL version.
 
 `build_system` is a callable `(version) -> "meson" | "make"` that selects which
 build wrapper renders the per-(version, option_set) BUILD file: `"meson"` (uses
@@ -52,6 +55,7 @@ load(
 
 FLAVORS = {
     "babelfish": struct(
+        display_name = "Babelfish for PostgreSQL",
         OPTION_SETS = _babelfish_OPTION_SETS,
         PREFIX_DISTRO = _babelfish_PREFIX_DISTRO,
         build_options = _babelfish_build_options,
@@ -60,6 +64,7 @@ FLAVORS = {
         test = True,
     ),
     "ivorysql": struct(
+        display_name = "IvorySQL",
         OPTION_SETS = _ivory_OPTION_SETS,
         PREFIX_DISTRO = _ivory_PREFIX_DISTRO,
         build_options = _ivory_build_options,
@@ -68,6 +73,7 @@ FLAVORS = {
         test = True,
     ),
     "openhalo": struct(
+        display_name = "openHalo",
         OPTION_SETS = _openhalo_OPTION_SETS,
         PREFIX_DISTRO = _openhalo_PREFIX_DISTRO,
         build_options = _openhalo_build_options,
@@ -76,6 +82,7 @@ FLAVORS = {
         test = True,
     ),
     "postgres": struct(
+        display_name = "PostgreSQL",
         OPTION_SETS = _pg_OPTION_SETS,
         PREFIX_DISTRO = _pg_PREFIX_DISTRO,
         build_options = _pg_build_options,

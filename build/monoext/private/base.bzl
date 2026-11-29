@@ -34,6 +34,11 @@ load(
     "FLAVORS",
 )
 load("//monoext/private/base/build_options:helpers.bzl", _Helpers = "helpers")
+load(
+    "//monoext/private/base/build_options:version_label.bzl",
+    "DEFAULT_TEMPLATE",
+    "version_label",
+)
 load("//monoext/private/pkgs:schema.bzl", _PkgsSchema = "schema")
 load("//monoext/private/test:introspect.bzl", "introspect_payload")
 
@@ -311,7 +316,12 @@ def create_base_src(ctx, hub_name, base_label):
         extra_sources = extra_sources,
     )
 
-def _build_entries(base_data, versions_deps, hub_name, layered_deps = {}):
+def _build_entries(
+        base_data,
+        versions_deps,
+        hub_name,
+        layered_deps = {},
+        version_label_template = DEFAULT_TEMPLATE):
     """Build JSON-encoded `BaseEntry` values for base_repo, one per base version.
 
     Args:
@@ -324,6 +334,8 @@ def _build_entries(base_data, versions_deps, hub_name, layered_deps = {}):
         layered_deps: `{version: {entry name: DepsInfo}}` -- the runtime deps of
             the entries carved out of the install tree into layers of their own.
             See `BaseEntry.new`.
+        version_label_template: The template of the label each build appends to
+            its PostgreSQL version (`extra_version`); see `version_label.bzl`.
 
     Returns:
         Dict of `{version: json_encoded_entry}`.
@@ -378,6 +390,16 @@ def _build_entries(base_data, versions_deps, hub_name, layered_deps = {}):
                 version,
                 option_set,
                 build_options_metadata,
+            )
+
+            # What `psql`, `server_version` and `version()` show after the
+            # version number: `18.7 (PostgreSQL Full)`.
+            options["extra_version"] = version_label(
+                version_label_template,
+                flavor = flavor_mod.display_name,
+                option_set = option_set,
+                version = version,
+                pg_base_version = pg_base_version,
             )
 
             # Test-enabled sibling options: production options plus the
@@ -442,7 +464,8 @@ def create_base(
         pkgs_result,
         archs,
         build_repo = "monogres",
-        layered_deps = {}):
+        layered_deps = {},
+        version_label_template = DEFAULT_TEMPLATE):
     """Create the base hub repo with build targets and introspect data.
 
     Must be called from a module extension context.
@@ -457,11 +480,19 @@ def create_base(
             the entries this hub's install tree is carved into layers for. The
             base image ships none of them; the uncarved test build needs all of
             them. See `BaseEntry.new`.
+        version_label_template: The template of the label each build appends to
+            its PostgreSQL version; see `version_label.bzl`.
     """
     flavor = base_data.flavor
     versions_deps = pkgs_result.versions_deps.get(flavor, {})
 
-    entries = _build_entries(base_data, versions_deps, hub_name, layered_deps)
+    entries = _build_entries(
+        base_data,
+        versions_deps,
+        hub_name,
+        layered_deps,
+        version_label_template = version_label_template,
+    )
 
     # `introspect_payload` supplies `option_sets` + the test-introspect attrs;
     # the base hub renders the core/pl/module suites alongside the build

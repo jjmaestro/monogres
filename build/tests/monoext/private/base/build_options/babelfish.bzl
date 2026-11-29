@@ -29,7 +29,7 @@ _EMPTY_METADATA = {}
 # --- option-set coverage ---------------------------------------------------
 
 def _barebones_set_test_impl(ctx):
-    """`barebones` is minimal: only defaults + extra_version. No uuid."""
+    """`barebones` is minimal: only defaults. No uuid."""
     env = unittest.begin(ctx)
 
     options, auto_features = build_options("4.0", "barebones", _EMPTY_METADATA)
@@ -41,8 +41,8 @@ def _barebones_set_test_impl(ctx):
     asserts.equals(env, "false", options["rpath"])
     asserts.equals(env, "/usr/share/zoneinfo", options["system_tzdata"])
 
-    # extra_version tags the set name
-    asserts.equals(env, "barebones", options["extra_version"])
+    # no option set labels the version: base.bzl renders that label
+    asserts.false(env, "extra_version" in options)
 
     # prefix_distro is injected
     asserts.equals(env, "/babelfish/4.0", options["prefix_distro"])
@@ -62,7 +62,6 @@ def _minimal_set_test_impl(ctx):
     options, auto_features = build_options("4.0", "minimal", _EMPTY_METADATA)
 
     asserts.equals(env, "disabled", auto_features)
-    asserts.equals(env, "minimal", options["extra_version"])
     asserts.equals(env, "enabled", options["nls"])
     asserts.equals(env, "enabled", options["readline"])
     asserts.equals(env, "openssl", options["ssl"])
@@ -82,7 +81,6 @@ def _regular_set_test_impl(ctx):
     options, auto_features = build_options("4.0", "regular", _EMPTY_METADATA)
 
     asserts.equals(env, "disabled", auto_features)
-    asserts.equals(env, "regular", options["extra_version"])
     asserts.equals(env, "true", options["contrib"])
     asserts.equals(env, "enabled", options["icu"])
     asserts.equals(env, "enabled", options["llvm"])
@@ -105,7 +103,6 @@ def _full_set_auto_features_enabled_test_impl(ctx):
     options, auto_features = build_options("4.0", "full", _EMPTY_METADATA)
 
     asserts.equals(env, "enabled", auto_features)
-    asserts.equals(env, "full", options["extra_version"])
 
     # DISABLED_UNLESS_EXPLICITLY_ENABLED:
     asserts.equals(env, "disabled", options["docs"])

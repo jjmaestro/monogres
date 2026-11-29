@@ -862,7 +862,7 @@
         },
         {
             "name": "extra_version",
-            "value": "full",
+            "value": " (PostgreSQL Full)",
             "section": "user",
             "machine": "any",
             "type": "string",

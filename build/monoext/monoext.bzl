@@ -35,6 +35,7 @@ load("//monoext/private:ext.bzl", "create_ext", "create_ext_src")
 load("//monoext/private:pkgs.bzl", "create_pkgs")
 load("//monoext/private:repo_names.bzl", "repo_names")
 load("//monoext/private/apt:apt_lock.bzl", "SNAPSHOT", _AptLock = "apt_lock")
+load("//monoext/private/base/build_options:version_label.bzl", "DEFAULT_TEMPLATE")
 load("//platforms:targets.bzl", "ARCHS")
 
 def _layered_deps(ext_data, pkgs_result):
@@ -77,7 +78,8 @@ def create_monogres(
         deb_lock = None,
         build_repo = "monogres",
         crates_declared = None,
-        data_declared = None):
+        data_declared = None,
+        version_label_template = DEFAULT_TEMPLATE):
     """Creates the full monogres repo ecosystem.
 
     This is the public API for creating monogres-managed repos. It can be called
@@ -101,6 +103,9 @@ def create_monogres(
             when omitted.
         data_declared: The build data repos' `{repo_name: files}`, mutated in
             place and shared the same way, for the same reason.
+        version_label_template: The template of the label each PostgreSQL build
+            appends to its version (`psql (18.7 (PostgreSQL Full))`). See
+            `version_label.bzl`.
 
     Returns:
         List of created repo names (for `root_module_direct_deps`).
@@ -162,6 +167,7 @@ def create_monogres(
         archs = ARCHS,
         build_repo = build_repo,
         layered_deps = layered_deps,
+        version_label_template = version_label_template,
     )
 
     repos = [name, pkgs_name]
@@ -190,9 +196,30 @@ def create_monogres(
 
     return repos
 
+def _version_label_template(ctx):
+    """The `version_label` template: the root module's, else monogres's.
+
+    One for every hub, because the hubs of one module graph are declared by
+    different modules -- monogres declares `ivory`, `openhalo` and `babelfish`
+    itself -- and a product built on monogres labels all of them. So it is not
+    an attribute of the `monogres` tag: it would have to be the same on every
+    module's tag of the same name, which a dependency cannot know.
+    """
+    template = None
+    for module in ctx.modules:
+        tags = module.tags.version_label
+        if len(tags) > 1:
+            fail("module %r: at most one monoext.version_label" % module.name)
+        if tags and module.is_root:
+            return tags[0].template
+        if tags and template == None:
+            template = tags[0].template
+    return template if template != None else DEFAULT_TEMPLATE
+
 def _monoext_impl(ctx):
     direct_deps = []
     seen = {}
+    version_label_template = _version_label_template(ctx)
 
     # The crate pool, shared by every hub this evaluation creates: a crate
     # release is the same artifact whichever flavor pins it. The build data
@@ -226,6 +253,7 @@ def _monoext_impl(ctx):
                 build_repo = tag.build_repo,
                 crates_declared = crates_declared,
                 data_declared = data_declared,
+                version_label_template = version_label_template,
             )
 
     return ctx.extension_metadata(
@@ -244,9 +272,26 @@ _monogres_tag = tag_class(
     ),
 )
 
+_version_label_tag = tag_class(
+    doc = """The label every PostgreSQL build appends to its version.
+
+    What `psql` prints on connecting, `SHOW server_version` and `version()`
+    report after the number: `18.7 (PostgreSQL Full)` by default. A
+    `str.format` template with `{flavor}`, `{option_set}`, `{version}` and
+    `{pg_base_version}`; see `//monoext/private/base/build_options:version_label.bzl`.
+    The root module's wins, e.g.
+
+        monoext.version_label(template = " ({flavor} {option_set}, Acme)")
+    """,
+    attrs = dict(
+        template = attr.string(mandatory = True),
+    ),
+)
+
 monoext = module_extension(
     implementation = _monoext_impl,
     tag_classes = dict(
         monogres = _monogres_tag,
+        version_label = _version_label_tag,
     ),
 )

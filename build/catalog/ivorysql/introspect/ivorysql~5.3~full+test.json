@@ -862,7 +862,7 @@
         },
         {
             "name": "extra_version",
-            "value": "full",
+            "value": " (IvorySQL Full)",
             "section": "user",
             "machine": "any",
             "type": "string",

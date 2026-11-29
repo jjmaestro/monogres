@@ -60,7 +60,9 @@ _DISABLED_UNLESS_EXPLICITLY_ENABLED = [
     # --- developer options ---
 ]
 
-# Predefined option sets
+# Predefined option sets. None sets `extra_version`: the label a build appends
+# to its version names more than the option set, and `base.bzl` renders it from
+# `version_label.bzl` for every flavor.
 _OPTION_SETS_MINIMAL = [
     "nls",
     "readline",
@@ -82,17 +84,11 @@ _OPTION_SETS_REGULAR = _OPTION_SETS_MINIMAL + [
 # buildifier: leave-alone, do not sort
 _OPTION_SETS = dict(
     barebones = [
-        ("extra_version", "barebones"),
         None,
     ],
-    minimal = [
-        ("extra_version", "minimal"),
-    ] + _OPTION_SETS_MINIMAL,
-    regular = [
-        ("extra_version", "regular"),
-    ] + _OPTION_SETS_REGULAR,
+    minimal = _OPTION_SETS_MINIMAL,
+    regular = _OPTION_SETS_REGULAR,
     full = [
-        ("extra_version", "full"),
         "all",
         "bonjour",
         "selinux",  # in 16.0 it's not 'auto' so it has to be enabled explicitly

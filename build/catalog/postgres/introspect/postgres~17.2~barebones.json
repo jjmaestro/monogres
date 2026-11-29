@@ -725,7 +725,7 @@
         },
         {
             "name": "extra_version",
-            "value": "barebones",
+            "value": " (PostgreSQL Barebones)",
             "section": "user",
             "machine": "any",
             "type": "string",

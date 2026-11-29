@@ -862,7 +862,7 @@
         },
         {
             "name": "extra_version",
-            "value": "regular",
+            "value": " (PostgreSQL Regular)",
             "section": "user",
             "machine": "any",
             "type": "string",

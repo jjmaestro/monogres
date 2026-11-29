@@ -717,7 +717,7 @@
         },
         {
             "name": "extra_version",
-            "value": "barebones",
+            "value": " (IvorySQL Barebones)",
             "section": "user",
             "machine": "any",
             "type": "string",

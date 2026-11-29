@@ -725,7 +725,7 @@
         },
         {
             "name": "extra_version",
-            "value": "minimal",
+            "value": " (IvorySQL Minimal)",
             "section": "user",
             "machine": "any",
             "type": "string",

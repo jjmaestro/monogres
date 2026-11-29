@@ -3,6 +3,7 @@ load(":configure_args.bzl", configure_args_suite = "test_suite")
 load(":ivory.bzl", ivory_suite = "test_suite")
 load(":openhalo.bzl", openhalo_suite = "test_suite")
 load(":pg.bzl", pg_suite = "test_suite")
+load(":version_label.bzl", version_label_suite = "test_suite")
 
 babelfish_suite()
 
@@ -13,3 +14,5 @@ ivory_suite()
 openhalo_suite()
 
 pg_suite()
+
+version_label_suite()
