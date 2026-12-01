@@ -1,0 +1,28 @@
+{
+  "latest": {
+    "version": "2.1.8",
+    "description": "show query plans of all currently running SQL statements",
+    "long_description": "Show query plans of all currently running SQL statements",
+    "homepage": "https://www.cybertec-postgresql.com/en/products/pg-show-plans/",
+    "license": "PostgreSQL",
+    "keywords": [
+      "oss",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/cybertec-postgresql/pg_show_plans"
+    },
+    "ref": "v2.1.8",
+    "readme": "https://raw.githubusercontent.com/cybertec-postgresql/pg_show_plans/v2.1.8/README.md",
+    "control": {
+      "pg_show_plans": {
+        "default_version": "2.1",
+        "module_pathname": "$libdir/pg_show_plans",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

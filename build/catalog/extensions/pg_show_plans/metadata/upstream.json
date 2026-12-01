@@ -1,0 +1,18 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Show query plans of all currently running SQL statements",
+      "homepage": "https://www.cybertec-postgresql.com/en/products/pg-show-plans/",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "oss",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/cybertec-postgresql/pg_show_plans"
+    },
+    "version": "2.1.8"
+  }
+}

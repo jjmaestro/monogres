@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "cybertec-postgresql",
+      "name": "pg_show_plans",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.1.8": {
+      "sha256": "709ef4f8ebf0173494a5c746a303da4714d743a27bd09c4a4773f84bfebd38a4"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.1.8": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_show_plans"
+        ],
+        "preload": [
+          "pg_show_plans"
+        ]
+      },
+      "test_overrides": {
+        "regress": {
+          "preload": [
+            "pg_show_plans"
+          ]
+        }
+      }
+    }
+  }
+}
