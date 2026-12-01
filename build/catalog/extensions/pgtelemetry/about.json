@@ -1,0 +1,35 @@
+{
+  "latest": {
+    "version": "1.7",
+    "description": "Useful monitoring and metrics views for PostgreSQL",
+    "long_description": "Useful monitoring views for PostgreSQL, packaged as an extension",
+    "homepage": "http://big-elephants.com/pg-telemetry/",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "adjustgmbh"
+    ],
+    "keywords": [
+      "monitoring",
+      "adjust-pg-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/adjust/pg-telemetry"
+    },
+    "ref": "cac3d192a119f25dc1964b13624e49b5a5a6a27c",
+    "readme": "https://raw.githubusercontent.com/adjust/pg-telemetry/cac3d192a119f25dc1964b13624e49b5a5a6a27c/README.md",
+    "control": {
+      "pgtelemetry": {
+        "directory": "extension",
+        "default_version": "1.7",
+        "requires": [
+          "pg_stat_statements",
+          "plpgsql"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "pgtelemetry"
+      }
+    }
+  }
+}

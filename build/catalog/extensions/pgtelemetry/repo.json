@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{commit}",
+      "gh_org": "adjust",
+      "name": "pg-telemetry",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{commit}",
+      "url": "https://github.com/{gh_org}/{name}/archive/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.7": {
+      "commit": "cac3d192a119f25dc1964b13624e49b5a5a6a27c",
+      "sha256": "b649abc2ca6b62e30e6bb02385c7a217833444852dce700bb1e7d596504deab3"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.7": ">=10"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pgtelemetry"
+        ],
+        "preload": [
+          "pg_stat_statements"
+        ],
+        "cascade": true
+      },
+      "test_overrides": {
+        "regress": {
+          "temp_config": "extras/regression/postgresql.conf"
+        }
+      }
+    }
+  }
+}

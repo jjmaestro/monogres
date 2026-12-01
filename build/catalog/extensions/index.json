@@ -142,6 +142,7 @@
     "pgsodium",
     "pgsql_http",
     "pgtap",
+    "pgtelemetry",
     "pgtt",
     "pgvector",
     "plpgsql_check",

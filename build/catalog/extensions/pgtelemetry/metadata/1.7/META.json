@@ -1,0 +1,47 @@
+{
+  "abstract": "Useful monitoring and metrics views for PostgreSQL",
+  "description": "pgtelemetry is a suite of views, functions and tables which gather and produce a variety of useful metrics for monitoring health of clusters including locks, state of queries, query plans, object size, replication health, and WAL telemetry.",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "adjustgmbh"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgtelemetry",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "11.0.0",
+        "pg_stat_statements": 0,
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "pgtelemetry": {
+      "abstract": "Useful monitoring and metrics for PostgreSQL",
+      "docfile": "doc/pgtelemetry.html",
+      "file": "extension/pgtelemetry-HEAD.sql",
+      "version": "1.6.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/adjust/pg-telemetry/issues"
+    },
+    "homepage": "http://big-elephants.com/pg-telemetry/",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/adjust/pg-telemetry.git",
+      "web": "http://github.com/adjust/pg-telemetry"
+    }
+  },
+  "tags": [
+    "monitoring"
+  ],
+  "version": "1.6.0"
+}

@@ -1,0 +1,14 @@
+{
+  "pgtelemetry": {
+    "default_version": "1.7",
+    "directory": "extension",
+    "relocatable": false,
+    "requires": [
+      "pg_stat_statements",
+      "plpgsql"
+    ],
+    "schema": "pgtelemetry",
+    "superuser": true,
+    "trusted": false
+  }
+}
