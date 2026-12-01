@@ -120,6 +120,7 @@
     "pg_repack",
     "pg_search",
     "pg_show_plans",
+    "pg_squeeze",
     "pg_stat_kcache",
     "pg_stat_monitor",
     "pg_store_plans",

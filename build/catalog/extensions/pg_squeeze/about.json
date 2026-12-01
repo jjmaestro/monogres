@@ -1,0 +1,29 @@
+{
+  "latest": {
+    "version": "1.9.6",
+    "description": "A tool to remove unused space from a relation.",
+    "long_description": "A PostgreSQL extension for automatic bloat cleanup",
+    "homepage": "https://github.com/cybertec-postgresql/pg_squeeze",
+    "license": "PostgreSQL",
+    "keywords": [
+      "oss",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/cybertec-postgresql/pg_squeeze"
+    },
+    "ref": "REL1_9_6",
+    "readme": "https://raw.githubusercontent.com/cybertec-postgresql/pg_squeeze/REL1_9_6/README.md",
+    "control": {
+      "pg_squeeze": {
+        "default_version": "1.9",
+        "module_pathname": "$libdir/pg_squeeze",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "squeeze"
+      }
+    }
+  }
+}
