@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "postgrespro",
+      "name": "pg_wait_sampling",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.1.11": {
+      "sha256": "7ecd40b02292cfa1ff43efe27c9742fc107f8b51ff8522f0f021067f8d5e8d95"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.1.11": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_wait_sampling"
+        ],
+        "preload": [
+          "pg_wait_sampling"
+        ]
+      },
+      "test_overrides": {
+        "regress": {
+          "temp_config": "conf.add"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "latest": {
+    "version": "1.1.11",
+    "description": "sampling based statistics of wait events",
+    "long_description": "Sampling based statistics of wait events",
+    "homepage": "https://github.com/postgrespro/pg_wait_sampling",
+    "license": "PostgreSQL",
+    "keywords": [
+      "history",
+      "postgres",
+      "profile",
+      "sampling",
+      "waits"
+    ],
+    "repository": {
+      "url": "https://github.com/postgrespro/pg_wait_sampling"
+    },
+    "ref": "v1.1.11",
+    "readme": "https://raw.githubusercontent.com/postgrespro/pg_wait_sampling/v1.1.11/README.md",
+    "control": {
+      "pg_wait_sampling": {
+        "default_version": "1.1",
+        "module_pathname": "$libdir/pg_wait_sampling",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

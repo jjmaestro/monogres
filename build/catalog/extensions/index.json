@@ -126,6 +126,7 @@
     "pg_timeout",
     "pg_tle",
     "pg_track_settings",
+    "pg_wait_sampling",
     "pg_xxhash",
     "pgagent",
     "pgaudit",

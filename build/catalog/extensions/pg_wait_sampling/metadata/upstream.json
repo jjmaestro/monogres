@@ -1,0 +1,19 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Sampling based statistics of wait events",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "history",
+        "postgres",
+        "profile",
+        "sampling",
+        "waits"
+      ],
+      "url": "https://github.com/postgrespro/pg_wait_sampling"
+    },
+    "version": "1.1.11"
+  }
+}
