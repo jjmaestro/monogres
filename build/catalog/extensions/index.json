@@ -118,6 +118,7 @@
     "pg_qualstats",
     "pg_readonly",
     "pg_repack",
+    "pg_rewrite",
     "pg_search",
     "pg_show_plans",
     "pg_squeeze",

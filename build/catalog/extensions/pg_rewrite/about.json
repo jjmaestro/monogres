@@ -1,0 +1,28 @@
+{
+  "latest": {
+    "version": "2.2.0",
+    "description": "Tool for maintenance that requires table rewriting.",
+    "long_description": "Perform maintenance tasks which require a table to be rewritten (i.e. the table data to be copied to a new storage) and which are expected to limit the access to the table as little as possible",
+    "homepage": "https://github.com/cybertec-postgresql/pg_rewrite",
+    "license": "PostgreSQL",
+    "keywords": [
+      "oss",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/cybertec-postgresql/pg_rewrite"
+    },
+    "ref": "REL2_2",
+    "readme": "https://raw.githubusercontent.com/cybertec-postgresql/pg_rewrite/REL2_2/README.md",
+    "control": {
+      "pg_rewrite": {
+        "default_version": "2.2",
+        "module_pathname": "$libdir/pg_rewrite",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

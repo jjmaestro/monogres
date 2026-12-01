@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "REL{upstream_version}",
+      "gh_org": "cybertec-postgresql",
+      "name": "pg_rewrite",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{tag}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.2.0": {
+      "upstream_version": "2_2",
+      "sha256": "760393bc46350ccc9d369a17bdf84ac5e3b8637e788dc4385eb67d73a76267e6"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.2.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_rewrite"
+        ],
+        "preload": [
+          "pg_rewrite"
+        ]
+      },
+      "test_overrides": {
+        "regress": {
+          "exclude": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Perform maintenance tasks which require a table to be rewritten (i.e. the table data to be copied to a new storage) and which are expected to limit the access to the table as little as possible",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "oss",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/cybertec-postgresql/pg_rewrite"
+    },
+    "version": "2.2.0"
+  }
+}
