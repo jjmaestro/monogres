@@ -1,0 +1,19 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Official place for contributing to pgfincore | another remote exists at http://git.postgresql.org/gitweb/?p=pgfincore.git;a=summary",
+      "homepage": "http://villemain.org/projects/pgfincore",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "database",
+        "postgres",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/klando/pgfincore"
+    },
+    "version": "1.4.0"
+  }
+}

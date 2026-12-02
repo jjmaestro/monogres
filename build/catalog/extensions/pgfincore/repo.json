@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{version}",
+      "gh_org": "klando",
+      "name": "pgfincore",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.4.0": {
+      "sha256": "859fe740a792608ae9b53f0f3ae71bf8b50e9729005235e94b23fbd938d77eac"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.4.0": ">=16"
+      }
+    },
+    "patches": [
+      {
+        "label": "//catalog/extensions/pgfincore/patches:0001-1.4.0-define-gnu-source.patch",
+        "spec": ">=1.4.0/*"
+      }
+    ]
+  }
+}

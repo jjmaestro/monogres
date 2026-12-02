@@ -1,0 +1,30 @@
+{
+  "latest": {
+    "version": "1.4.0",
+    "description": "examine and manage the os buffer cache",
+    "long_description": "Official place for contributing to pgfincore | another remote exists at http://git.postgresql.org/gitweb/?p=pgfincore.git;a=summary",
+    "homepage": "http://villemain.org/projects/pgfincore",
+    "license": "BSD-3-Clause",
+    "keywords": [
+      "database",
+      "postgres",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/klando/pgfincore"
+    },
+    "ref": "1.4.0",
+    "readme": "https://raw.githubusercontent.com/klando/pgfincore/1.4.0/README.md",
+    "control": {
+      "pgfincore": {
+        "directory": "pgfincore",
+        "default_version": "1.4",
+        "module_pathname": "$libdir/pgfincore",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

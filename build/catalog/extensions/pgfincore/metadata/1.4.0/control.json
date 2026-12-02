@@ -1,0 +1,11 @@
+{
+  "pgfincore": {
+    "comment": "examine and manage the os buffer cache",
+    "default_version": "1.4",
+    "directory": "pgfincore",
+    "module_pathname": "$libdir/pgfincore",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

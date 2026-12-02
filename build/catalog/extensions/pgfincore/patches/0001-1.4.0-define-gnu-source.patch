@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 20:11:31 +0000
+Subject: [PATCH] patch: define _GNU_SOURCE instead of _XOPEN_SOURCE 600
+
+pgfincore.c opens with `#define _XOPEN_SOURCE 600`. On glibc an
+explicit _XOPEN_SOURCE switches off _DEFAULT_SOURCE, which hides
+mincore() (sys/mman.h) and preadv()/pwritev() (sys/uio.h, called from
+PostgreSQL's port/pg_iovec.h). Distribution builds never notice because
+their PostgreSQL passes -D_GNU_SOURCE in CPPFLAGS; a PostgreSQL built
+without it fails with 'call to undeclared function mincore'.
+
+Define _GNU_SOURCE instead: it implies _XOPEN_SOURCE 700 (so
+posix_fadvise stays declared) and _DEFAULT_SOURCE.
+---
+ pgfincore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pgfincore.c b/pgfincore.c
+index 283013d..0167c1b 100644
+--- a/pgfincore.c
++++ b/pgfincore.c
+@@ -5,7 +5,7 @@
+ */
+ 
+ /* POSIX stuff */
+-#define _XOPEN_SOURCE 600 /* fadvise */
++#define _GNU_SOURCE /* posix_fadvise, mincore; preadv/pwritev in pg_iovec.h */
+ 
+ #include <fcntl.h>  /* fadvise */
+ #include <stdlib.h> /* exit, calloc, free */
+-- 
+2.47.3
+
