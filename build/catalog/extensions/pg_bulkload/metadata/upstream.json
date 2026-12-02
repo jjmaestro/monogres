@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "forge": {
+      "description": "High speed data loading utility for PostgreSQL",
+      "homepage": "http://ossc-db.github.io/pg_bulkload/index.html",
+      "kind": "github",
+      "license": "BSD-3-Clause",
+      "readme": "README.md",
+      "topics": [
+        "bulk-loader",
+        "postgresql"
+      ],
+      "url": "https://github.com/ossc-db/pg_bulkload"
+    },
+    "version": "3.1.23"
+  }
+}

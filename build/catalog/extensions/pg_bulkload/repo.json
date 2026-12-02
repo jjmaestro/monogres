@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "VERSION{upstream_version}",
+      "gh_org": "ossc-db",
+      "name": "pg_bulkload",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{tag}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "3.1.23": {
+      "upstream_version": "3_1_23",
+      "sha256": "c92e304b110628584fdd7a7373b0bf2d8f7232f5a6c1be0dd0cc28e0190ec80d"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "3.1.23": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_bulkload"
+        ]
+      }
+    }
+  }
+}

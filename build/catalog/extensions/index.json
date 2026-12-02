@@ -103,6 +103,7 @@
     "permuteseq",
     "pg_auditor",
     "pg_background",
+    "pg_bulkload",
     "pg_cron",
     "pg_dbms_job",
     "pg_financial",

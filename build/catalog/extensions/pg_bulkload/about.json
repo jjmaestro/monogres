@@ -1,0 +1,27 @@
+{
+  "latest": {
+    "version": "3.1.23",
+    "description": "pg_bulkload is a high speed data loading utility for PostgreSQL",
+    "long_description": "High speed data loading utility for PostgreSQL",
+    "homepage": "http://ossc-db.github.io/pg_bulkload/index.html",
+    "license": "BSD-3-Clause",
+    "keywords": [
+      "bulk-loader",
+      "postgresql"
+    ],
+    "repository": {
+      "url": "https://github.com/ossc-db/pg_bulkload"
+    },
+    "ref": "VERSION3_1_23",
+    "readme": "https://raw.githubusercontent.com/ossc-db/pg_bulkload/VERSION3_1_23/README.md",
+    "control": {
+      "pg_bulkload": {
+        "default_version": "3.1.23",
+        "module_pathname": "$libdir/pg_bulkload",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}
