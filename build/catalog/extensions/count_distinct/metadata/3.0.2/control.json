@@ -1,0 +1,9 @@
+{
+  "count_distinct": {
+    "comment": "An alternative to COUNT(DISTINCT ...) aggregate, usable with HashAggregate",
+    "default_version": "3.0.2",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

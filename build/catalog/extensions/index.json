@@ -81,6 +81,7 @@
     "bedquilt",
     "citus",
     "colnames",
+    "count_distinct",
     "credcheck",
     "cryptint",
     "db_info",

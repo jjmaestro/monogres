@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "3.0.2",
+    "description": "An alternative to COUNT(DISTINCT ...) aggregate, usable with HashAggregate",
+    "long_description": "An extension with alternative to COUNT(DISTINCT ...) aggregate in PostgreSQL.",
+    "homepage": "https://github.com/tvondra/count_distinct",
+    "license": "BSD-2-Clause",
+    "maintainers": [
+      "Tomas Vondra <tv@fuzzy.cz>",
+      "Alexey Bashtanov <bashtanov@imap.cc>"
+    ],
+    "keywords": [
+      "count",
+      "distinct",
+      "aggregate"
+    ],
+    "repository": {
+      "url": "https://github.com/tvondra/count_distinct"
+    },
+    "ref": "v3.0.2",
+    "readme": "https://raw.githubusercontent.com/tvondra/count_distinct/v3.0.2/README.md",
+    "control": {
+      "count_distinct": {
+        "default_version": "3.0.2",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

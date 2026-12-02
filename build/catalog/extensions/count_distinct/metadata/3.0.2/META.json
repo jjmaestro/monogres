@@ -1,0 +1,42 @@
+{
+  "abstract": "Aggregate for computing number of distinct values using a sorted set.",
+  "description": "The regular COUNT(DISTINCT ...) always performs a regular sort internally, which results in bad performance if there's a lot of duplicate values. This extension implements custom count_distinct aggregate function that uses an optimized sorted set to achieve the same purpose. The extension currently supports only data types passed by value",
+  "license": "bsd",
+  "maintainer": [
+    "Tomas Vondra <tv@fuzzy.cz>",
+    "Alexey Bashtanov <bashtanov@imap.cc>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "count_distinct",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.6.0"
+      }
+    }
+  },
+  "provides": {
+    "count_distinct": {
+      "docfile": "README.md",
+      "file": "sql/count_distinct--3.0.2.sql",
+      "version": "3.0.2"
+    }
+  },
+  "release_status": "testing",
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tvondra/count_distinct.git",
+      "web": "http://github.com/tvondra/count_distinct"
+    }
+  },
+  "tags": [
+    "count",
+    "distinct",
+    "aggregate"
+  ],
+  "version": "3.0.2"
+}

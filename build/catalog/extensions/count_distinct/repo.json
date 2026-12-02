@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "tvondra",
+      "name": "count_distinct",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "3.0.2": {
+      "sha256": "d6761925a71bad8093b95be3b8e53b1cacf685617aa1185eba8f54f40adb728d"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "3.0.2": ">=16"
+      }
+    }
+  }
+}
