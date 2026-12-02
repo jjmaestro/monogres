@@ -188,6 +188,7 @@
     "timescaledb",
     "timescaledb_toolkit",
     "topn",
+    "unit",
     "unnest_ordinality",
     "url_encode",
     "vacuum_utils",

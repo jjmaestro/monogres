@@ -1,0 +1,16 @@
+{
+  "latest": {
+    "forge": {
+      "description": "SI Units for PostgreSQL",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [
+        "extension",
+        "postgresql",
+        "si-units"
+      ],
+      "url": "https://github.com/df7cb/postgresql-unit"
+    },
+    "version": "7.10"
+  }
+}
