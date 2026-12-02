@@ -76,6 +76,7 @@
   ],
   "extensions": [
     "age",
+    "aggs_for_arrays",
     "bedquilt",
     "citus",
     "colnames",

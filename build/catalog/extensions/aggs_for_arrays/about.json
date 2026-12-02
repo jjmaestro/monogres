@@ -1,0 +1,32 @@
+{
+  "latest": {
+    "version": "1.3.3",
+    "description": "Various functions for computing statistics on arrays of numbers",
+    "long_description": "A Postgres extension in C to compute statistics on arrays of numbers",
+    "homepage": "https://github.com/pjungwir/aggs_for_arrays",
+    "license": "MIT",
+    "maintainers": [
+      "Paul A. Jungwirth <pj@illuminatedcomputing.com>"
+    ],
+    "keywords": [
+      "math",
+      "arithmetic",
+      "arrays",
+      "vectors"
+    ],
+    "repository": {
+      "url": "https://github.com/pjungwir/aggs_for_arrays"
+    },
+    "ref": "v1.3.3",
+    "readme": "https://raw.githubusercontent.com/pjungwir/aggs_for_arrays/v1.3.3/README.md",
+    "control": {
+      "aggs_for_arrays": {
+        "default_version": "1.3.3",
+        "module_pathname": "$libdir/aggs_for_arrays",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

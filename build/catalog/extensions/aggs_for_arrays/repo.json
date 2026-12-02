@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "pjungwir",
+      "name": "aggs_for_arrays",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.3.3": {
+      "sha256": "9e85650a166c4f5a64ced989e9fc166cebfe715b06f3aa0d974bdba92dd632db"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.3.3": ">=16"
+      }
+    }
+  }
+}

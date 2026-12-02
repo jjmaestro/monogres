@@ -1,0 +1,33 @@
+{
+  "abstract": "Functions to compute statistics on arrays of numbers",
+  "generated_by": "Paul A. Jungwirth",
+  "license": "mit",
+  "maintainer": "Paul A. Jungwirth <pj@illuminatedcomputing.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "aggs_for_arrays",
+  "provides": {
+    "aggs_for_arrays": {
+      "abstract": "Functions to compute statistics on arrays of numbers",
+      "docfile": "README.md",
+      "file": "aggs_for_arrays--1.3.3.sql",
+      "version": "1.3.3"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/pjungwir/aggs_for_arrays.git",
+      "web": "https://github.com/pjungwir/aggs_for_arrays"
+    }
+  },
+  "tags": [
+    "math",
+    "arithmetic",
+    "arrays",
+    "vectors"
+  ],
+  "version": "1.3.3"
+}
