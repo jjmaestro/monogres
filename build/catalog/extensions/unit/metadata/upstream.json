@@ -11,9 +11,6 @@
       ],
       "url": "https://github.com/df7cb/postgresql-unit"
     },
-    "version": "7.10.0"
-  },
-  "versions": {
-    "7.10": {}
+    "version": "7.11.0"
   }
 }

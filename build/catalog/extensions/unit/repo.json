@@ -2,34 +2,30 @@
   "version": 1,
   "sources": {
     "gh": {
+      "tag": "{upstream_version}",
       "gh_org": "df7cb",
       "name": "postgresql-unit",
-      "strip_prefix": "{name}-{tag_dir}",
-      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
     }
   },
   "versions": {
-    "7.10.0": {
-      "tag": "upstream/7.10",
-      "tag_dir": "upstream-7.10",
-      "sha256": "07a53f8ad0dea94b8b7a0b08a847cfaa4f46d4b9c94ef0416504f7a562c7726f"
-    },
-    "7.10": {
-      "tag": "upstream/7.10",
-      "tag_dir": "upstream-7.10",
-      "sha256": "07a53f8ad0dea94b8b7a0b08a847cfaa4f46d4b9c94ef0416504f7a562c7726f"
+    "7.11.0": {
+      "upstream_version": "7.11",
+      "sha256": "12230b29f304d7166d2029daee5edc32043c689b5b9c9ed7534e2e65b4bee54b"
     }
   },
   "metadata": {
     "patches": [
       {
-        "label": "//catalog/extensions/unit/patches:0001-7.10-flex-bison-make-variables.patch",
-        "spec": ">=7.10.0/*"
+        "label": "//catalog/extensions/unit/patches:0001-7.11-flex-bison-make-variables.patch",
+        "spec": ">=7.11.0/*"
       }
     ],
     "compatible_with": {
       "postgres": {
-        "7.10.0": ">=16"
+        "7.11.0": ">=16"
       }
     }
   }
