@@ -1,0 +1,37 @@
+{
+  "latest": {
+    "version": "1.2",
+    "description": "data type for jsonb inspection",
+    "long_description": "JsQuery – json query language with GIN indexing support",
+    "homepage": "https://github.com/postgrespro/jsquery",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Teodor Sigaev <teodor@sigaev.ru>",
+      "Alexander Korotkov <aekorotkov@gmail.com>",
+      "Oleg Bartunov <oleg@sai.msu.su>"
+    ],
+    "keywords": [
+      "JSON",
+      "index",
+      "search",
+      "gin",
+      "json-query",
+      "jsonb",
+      "query-language"
+    ],
+    "repository": {
+      "url": "https://github.com/postgrespro/jsquery"
+    },
+    "ref": "ver_1.2",
+    "readme": "https://raw.githubusercontent.com/postgrespro/jsquery/ver_1.2/README.md",
+    "control": {
+      "jsquery": {
+        "default_version": "1.1",
+        "module_pathname": "$libdir/jsquery",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

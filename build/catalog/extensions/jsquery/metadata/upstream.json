@@ -1,0 +1,19 @@
+{
+  "latest": {
+    "forge": {
+      "description": "JsQuery – json query language with GIN indexing support",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "gin",
+        "json",
+        "json-query",
+        "jsonb",
+        "query-language"
+      ],
+      "url": "https://github.com/postgrespro/jsquery"
+    },
+    "version": "1.2"
+  }
+}
