@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "segasai",
+      "name": "q3c",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.0.6": {
+      "sha256": "4014fae188afff93a27866a8d270e048f0241fa38c0cc2ca82b7dc32c7928bc0"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.0.6": ">=16"
+      }
+    }
+  }
+}

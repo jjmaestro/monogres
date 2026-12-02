@@ -1,0 +1,20 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension for spatial indexing on a sphere",
+      "kind": "github",
+      "license": "GPL-2.0",
+      "readme": "README.md",
+      "topics": [
+        "astronomy",
+        "coordinates",
+        "nearest-neighbors",
+        "postgresql",
+        "query",
+        "sphere"
+      ],
+      "url": "https://github.com/segasai/q3c"
+    },
+    "version": "2.0.6"
+  }
+}

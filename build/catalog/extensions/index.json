@@ -155,6 +155,7 @@
     "postgis",
     "pre_prepare",
     "prefix",
+    "q3c",
     "resetsequence",
     "rum",
     "safeupdate",

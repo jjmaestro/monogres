@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "2.0.6",
+    "description": "q3c sky indexing plugin",
+    "long_description": "PostgreSQL extension for spatial indexing on a sphere",
+    "homepage": "https://github.com/segasai/q3c",
+    "license": "GPL-2.0",
+    "keywords": [
+      "astronomy",
+      "coordinates",
+      "nearest-neighbors",
+      "postgresql",
+      "query",
+      "sphere"
+    ],
+    "repository": {
+      "url": "https://github.com/segasai/q3c"
+    },
+    "ref": "v2.0.6",
+    "readme": "https://raw.githubusercontent.com/segasai/q3c/v2.0.6/README.md",
+    "control": {
+      "q3c": {
+        "default_version": "2.0.6",
+        "module_pathname": "$libdir/q3c",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
