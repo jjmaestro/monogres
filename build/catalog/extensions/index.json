@@ -164,6 +164,7 @@
     "pre_prepare",
     "prefix",
     "q3c",
+    "quantile",
     "resetsequence",
     "roaringbitmap",
     "rum",

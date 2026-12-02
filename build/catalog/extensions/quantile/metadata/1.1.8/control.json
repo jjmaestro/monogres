@@ -1,0 +1,9 @@
+{
+  "quantile": {
+    "comment": "Provides quantile aggregate function.",
+    "default_version": "1.1.8",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "abstract": "Aggregate for computing various quantiles (median, quartiles etc.) efficiently.",
+  "description": "An extension written in C that allows you to evaluate various quantiles (with float and integer types) efficiently. It collects all the data in memory and allows you to compute multiple quantiles at the same time.",
+  "license": "bsd",
+  "maintainer": "Tomas Vondra <tv@fuzzy.cz>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "quantile",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "8.4.0"
+      }
+    }
+  },
+  "provides": {
+    "quantile": {
+      "docfile": "README.md",
+      "file": "sql/quantile--1.1.8.sql",
+      "version": "1.1.8"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tvondra/quantile.git",
+      "web": "http://github.com/tvondra/quantile"
+    }
+  },
+  "tags": [
+    "quantile",
+    "median",
+    "quartile",
+    "aggregate"
+  ],
+  "version": "1.1.8"
+}

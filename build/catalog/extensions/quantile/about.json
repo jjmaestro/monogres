@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "1.1.8",
+    "description": "Provides quantile aggregate function.",
+    "long_description": "an aggregation function for PostgreSQL",
+    "homepage": "https://github.com/tvondra/quantile",
+    "license": "BSD-2-Clause",
+    "maintainers": [
+      "Tomas Vondra <tv@fuzzy.cz>"
+    ],
+    "keywords": [
+      "quantile",
+      "median",
+      "quartile",
+      "aggregate"
+    ],
+    "repository": {
+      "url": "https://github.com/tvondra/quantile"
+    },
+    "ref": "v1.1.8",
+    "readme": "https://raw.githubusercontent.com/tvondra/quantile/v1.1.8/README.md",
+    "control": {
+      "quantile": {
+        "default_version": "1.1.8",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
