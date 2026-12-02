@@ -1,0 +1,21 @@
+{
+  "latest": {
+    "forge": {
+      "description": "set of functions and operators for executing similarity queries",
+      "kind": "github",
+      "license": "BSD-3-Clause",
+      "readme": "README.md",
+      "topics": [
+        "cosine",
+        "jaccard",
+        "jaro-winkler",
+        "levenshtein",
+        "postgres",
+        "similarity",
+        "soundex"
+      ],
+      "url": "https://github.com/eulerto/pg_similarity"
+    },
+    "version": "1.0"
+  }
+}

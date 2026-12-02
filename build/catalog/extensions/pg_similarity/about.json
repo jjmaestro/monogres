@@ -1,0 +1,32 @@
+{
+  "latest": {
+    "version": "1.0",
+    "description": "support similarity queries",
+    "long_description": "set of functions and operators for executing similarity queries",
+    "homepage": "https://github.com/eulerto/pg_similarity",
+    "license": "BSD-3-Clause",
+    "keywords": [
+      "cosine",
+      "jaccard",
+      "jaro-winkler",
+      "levenshtein",
+      "postgres",
+      "similarity",
+      "soundex"
+    ],
+    "repository": {
+      "url": "https://github.com/eulerto/pg_similarity"
+    },
+    "ref": "pg_similarity_1_0",
+    "readme": "https://raw.githubusercontent.com/eulerto/pg_similarity/pg_similarity_1_0/README.md",
+    "control": {
+      "pg_similarity": {
+        "default_version": "1.0",
+        "module_pathname": "$libdir/pg_similarity",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

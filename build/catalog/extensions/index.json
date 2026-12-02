@@ -122,6 +122,7 @@
     "pg_rewrite",
     "pg_search",
     "pg_show_plans",
+    "pg_similarity",
     "pg_squeeze",
     "pg_stat_kcache",
     "pg_stat_monitor",
