@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "A Postgres extension for exposing system metrics such as CPU, memory and disk information",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/EnterpriseDB/system_stats"
+    },
+    "version": "4.1"
+  }
+}

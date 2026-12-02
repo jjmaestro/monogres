@@ -1,0 +1,10 @@
+{
+  "system_stats": {
+    "comment": "EnterpriseDB system statistics for PostgreSQL",
+    "default_version": "4.0",
+    "module_pathname": "$libdir/system_stats",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

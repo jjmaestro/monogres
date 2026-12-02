@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "EnterpriseDB",
+      "name": "system_stats",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "4.1": {
+      "sha256": "e8eb80dc2446ba3f0ebdc0e87579ad92e889c4997cceb0ee8f071ee46aedcc42"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "4.1": ">=16"
+      }
+    }
+  }
+}

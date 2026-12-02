@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "4.1",
+    "description": "EnterpriseDB system statistics for PostgreSQL",
+    "long_description": "A Postgres extension for exposing system metrics such as CPU, memory and disk information",
+    "homepage": "https://github.com/EnterpriseDB/system_stats",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/EnterpriseDB/system_stats"
+    },
+    "ref": "v4.1",
+    "readme": "https://raw.githubusercontent.com/EnterpriseDB/system_stats/v4.1/README.md",
+    "control": {
+      "system_stats": {
+        "default_version": "4.0",
+        "module_pathname": "$libdir/system_stats",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
