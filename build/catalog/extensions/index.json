@@ -159,6 +159,7 @@
     "shacrypt",
     "short_ids",
     "sslutils",
+    "tdigest",
     "tds_fdw",
     "temporal_tables",
     "timescaledb",

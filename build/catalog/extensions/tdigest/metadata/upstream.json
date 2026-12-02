@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension for estimating percentiles using t-digest",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/tvondra/tdigest"
+    },
+    "version": "1.4.7"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "abstract": "Aggregate for an on-line accumulation of rank-based statistics such as quantiles and trimmed means.",
+  "description": "This PostgreSQL extension implements t-digest, a data structure for on-line accumulation of rank-based statistics such as quantiles and trimmed means. The algorithm is also very friendly to parallel programs.",
+  "license": "bsd",
+  "maintainer": [
+    "Tomas Vondra <tomas@vondra.me>",
+    "Nils Dijk <nils@citusdata.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "t-digest",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "13.0.0"
+      }
+    }
+  },
+  "provides": {
+    "tdigest": {
+      "docfile": "README.md",
+      "file": "tdigest--1.4.6--1.4.7.sql",
+      "version": "1.4.7"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tvondra/tdigest.git",
+      "web": "http://github.com/tvondra/tdigest"
+    }
+  },
+  "tags": [
+    "quantile",
+    "median",
+    "mean",
+    "aggregate"
+  ],
+  "version": "1.4.7"
+}
