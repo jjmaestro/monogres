@@ -1,0 +1,10 @@
+{
+  "pg_dirtyread": {
+    "comment": "Read dead but unvacuumed rows from table",
+    "default_version": "2",
+    "module_pathname": "$libdir/pg_dirtyread",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

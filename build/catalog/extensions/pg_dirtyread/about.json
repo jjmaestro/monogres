@@ -1,0 +1,29 @@
+{
+  "latest": {
+    "version": "2.8",
+    "description": "Read dead but unvacuumed rows from table",
+    "long_description": "Read dead but unvacuumed tuples from a PostgreSQL relation",
+    "homepage": "https://github.com/df7cb/pg_dirtyread",
+    "license": "BSD-3-Clause",
+    "keywords": [
+      "extension",
+      "pg-dirtyread",
+      "postgresql",
+      "uncommitted"
+    ],
+    "repository": {
+      "url": "https://github.com/df7cb/pg_dirtyread"
+    },
+    "ref": "upstream/2.8",
+    "readme": "https://raw.githubusercontent.com/df7cb/pg_dirtyread/upstream/2.8/README.md",
+    "control": {
+      "pg_dirtyread": {
+        "default_version": "2",
+        "module_pathname": "$libdir/pg_dirtyread",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

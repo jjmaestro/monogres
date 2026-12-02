@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "df7cb",
+      "name": "pg_dirtyread",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.8": {
+      "tag": "upstream/2.8",
+      "tag_dir": "upstream-2.8",
+      "sha256": "8bd8482c0db781b108cd36b86d7ba8cd448e3e760339ef0792507cab65364ed3"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.8": ">=16"
+      }
+    }
+  }
+}
