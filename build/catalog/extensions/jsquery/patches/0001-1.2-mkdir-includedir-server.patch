@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 20:15:40 +0000
+Subject: [PATCH] patch: create includedir_server before installing jsquery.h
+
+The installincludes rule copies jsquery.h into
+$(DESTDIR)$(includedir_server)/ with INSTALL_DATA alone. When that
+directory does not exist yet, as in a staged install into an empty
+DESTDIR, install-sh treats the trailing path as a file name and fails
+with 'mv: cannot move ... include/_inst.NNN_ to ... include/server/:
+Not a directory'.
+
+Create the directory first with $(MKDIR_P), as PGXS's own install
+rules do. Where it already exists nothing changes.
+---
+ Makefile | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Makefile b/Makefile
+index b11a9b1..ab3608f 100644
+--- a/Makefile
++++ b/Makefile
+@@ -42,4 +42,5 @@ maintainer-clean:
+ install: installincludes
+ 
+ installincludes:
++	$(MKDIR_P) '$(DESTDIR)$(includedir_server)'
+ 	$(INSTALL_DATA) $(addprefix $(srcdir)/, $(INCLUDES)) '$(DESTDIR)$(includedir_server)/'
+-- 
+2.47.3
+

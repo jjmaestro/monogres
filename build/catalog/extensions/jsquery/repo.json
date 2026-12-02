@@ -20,6 +20,12 @@
       "postgres": {
         "1.2": ">=16"
       }
-    }
+    },
+    "patches": [
+      {
+        "label": "//catalog/extensions/jsquery/patches:0001-1.2-mkdir-includedir-server.patch",
+        "spec": ">=1.2/*"
+      }
+    ]
   }
 }
