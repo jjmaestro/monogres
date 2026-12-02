@@ -1,0 +1,10 @@
+{
+  "roaringbitmap": {
+    "comment": "support for Roaring Bitmaps",
+    "default_version": "1.3",
+    "module_pathname": "$libdir/roaringbitmap",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,32 @@
+From 09f9536d49131a463a3bb6259ab22fb02e8208aa Mon Sep 17 00:00:00 2001
+From: Williams Abioye <williams.abioye@ongres.com>
+Date: Wed, 2 Dec 2026 12:48:21 +0100
+Subject: [PATCH] patch: compile with -std=gnu11 rather than -std=c11
+
+`-std=c11` selects strict ISO C, which defines `__STRICT_ANSI__`. glibc reads
+that as a request to expose the ISO C library only, and hides the POSIX and
+GNU declarations that are visible by default. PostgreSQL is configured for the
+GNU dialect and its server headers are written against it, so an extension
+compiled in strict mode sees a different libc than the server it is being
+built for: `clock_gettime`, `sigjmp_buf` and `pwritev` go undeclared and the
+build fails.
+
+`gnu11` is the same C11 language with those declarations restored, which is
+what PostgreSQL itself compiles with.
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+index b8898a9..9fe2e1e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -18,7 +18,7 @@ LOCAL_HDRS = roaring.h roaringbitmap.h roaring_buffer_reader.h \
+ # roaring64_bitmap_portable_deserialize_frozen(), so it is legitimately unused
+ # there and -Werror would otherwise fail the build. Keep the diagnostic visible
+ # rather than silencing it, so that dead code in our own files still shows up.
+-$(OBJS): override CFLAGS += -std=c11 -Wno-error=maybe-uninitialized \
++$(OBJS): override CFLAGS += -std=gnu11 -Wno-error=maybe-uninitialized \
+ 	-Wno-error=unused-function \
+ 	-Wno-declaration-after-statement -Wno-missing-prototypes -Wno-missing-variable-declarations
+ 

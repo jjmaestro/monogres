@@ -157,6 +157,7 @@
     "prefix",
     "q3c",
     "resetsequence",
+    "roaringbitmap",
     "rum",
     "safeupdate",
     "semver",

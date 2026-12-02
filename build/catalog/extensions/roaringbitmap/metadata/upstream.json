@@ -1,0 +1,19 @@
+{
+  "latest": {
+    "forge": {
+      "description": "RoaringBitmap extension for PostgreSQL",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [
+        "pg-roaringbitmap",
+        "postgres",
+        "postgresql",
+        "roaring-bitmaps",
+        "roaringbitmap-extension"
+      ],
+      "url": "https://github.com/ChenHuajun/pg_roaringbitmap"
+    },
+    "version": "1.3.0"
+  }
+}
