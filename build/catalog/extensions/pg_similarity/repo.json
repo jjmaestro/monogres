@@ -2,17 +2,18 @@
   "version": 1,
   "sources": {
     "gh": {
-      "tag": "pg_similarity_1_0",
+      "tag": "{commit}",
       "gh_org": "eulerto",
       "name": "pg_similarity",
       "filename": "{tag}",
-      "strip_prefix": "{name}-{tag}",
-      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+      "strip_prefix": "{name}-{commit}",
+      "url": "https://github.com/{gh_org}/{name}/archive/{filename}.tar.gz"
     }
   },
   "versions": {
     "1.0": {
-      "sha256": "0d74e5c6ba3dd753da8bb55293ebb0f05484eab342af5c2ee1fd03a1cd876276"
+      "commit": "3a3ac5f5aaadce22d0dc303475f73ba90dfcd7a6",
+      "sha256": "074416541330a5994ee91a60cd59df94a76d2a36879ee2322027ad4d54bf57c2"
     }
   },
   "metadata": {

@@ -17,8 +17,8 @@
     "repository": {
       "url": "https://github.com/eulerto/pg_similarity"
     },
-    "ref": "pg_similarity_1_0",
-    "readme": "https://raw.githubusercontent.com/eulerto/pg_similarity/pg_similarity_1_0/README.md",
+    "ref": "3a3ac5f5aaadce22d0dc303475f73ba90dfcd7a6",
+    "readme": "https://raw.githubusercontent.com/eulerto/pg_similarity/3a3ac5f5aaadce22d0dc303475f73ba90dfcd7a6/README.md",
     "control": {
       "pg_similarity": {
         "default_version": "1.0",
