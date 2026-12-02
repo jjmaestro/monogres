@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.2.11",
+    "description": "Prefix Range module for PostgreSQL",
+    "long_description": "Prefix Range module for PostgreSQL",
+    "homepage": "https://github.com/dimitri/prefix",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/dimitri/prefix"
+    },
+    "ref": "v1.2.11",
+    "readme": "https://raw.githubusercontent.com/dimitri/prefix/v1.2.11/README.md",
+    "control": {
+      "prefix": {
+        "default_version": "1.2.0",
+        "module_pathname": "$libdir/prefix",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

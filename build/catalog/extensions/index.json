@@ -153,6 +153,7 @@
     "plsh",
     "postgis",
     "pre_prepare",
+    "prefix",
     "resetsequence",
     "rum",
     "safeupdate",

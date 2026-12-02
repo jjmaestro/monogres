@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Prefix Range module for PostgreSQL",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/dimitri/prefix"
+    },
+    "version": "1.2.11"
+  }
+}
