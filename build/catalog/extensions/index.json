@@ -140,6 +140,7 @@
     "pglogical",
     "pgmq",
     "pgrouting",
+    "pgsentinel",
     "pgsodium",
     "pgsql_http",
     "pgtap",
