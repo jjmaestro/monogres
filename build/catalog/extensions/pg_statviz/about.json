@@ -1,0 +1,43 @@
+{
+  "latest": {
+    "version": "1.2.1",
+    "description": "stats visualization and time series analysis",
+    "long_description": "A minimalist extension and utility pair for time series analysis and visualization of PostgreSQL internal statistics.",
+    "homepage": "https://github.com/vyruss/pg_statviz",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Jimmy Angelakos <vyruss@hellug.gr>"
+    ],
+    "keywords": [
+      "data visualization",
+      "database management",
+      "database administration",
+      "dataviz",
+      "performance analysis",
+      "time series",
+      "time series analysis",
+      "database",
+      "hacktoberfest",
+      "open-source",
+      "opensource",
+      "postgres",
+      "postgresql",
+      "postgresql-database",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/vyruss/pg_statviz"
+    },
+    "ref": "v1.2.1",
+    "readme": "https://raw.githubusercontent.com/vyruss/pg_statviz/v1.2.1/README.md",
+    "control": {
+      "pg_statviz": {
+        "default_version": "1.2",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "pgstatviz"
+      }
+    }
+  }
+}

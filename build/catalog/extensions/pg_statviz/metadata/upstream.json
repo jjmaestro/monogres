@@ -1,0 +1,29 @@
+{
+  "latest": {
+    "forge": {
+      "description": "A minimalist extension and utility pair for time series analysis and visualization of PostgreSQL internal statistics.",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "data-visualization",
+        "database",
+        "database-administration",
+        "database-management",
+        "dataviz",
+        "hacktoberfest",
+        "open-source",
+        "opensource",
+        "performance-analysis",
+        "postgres",
+        "postgresql",
+        "postgresql-database",
+        "postgresql-extension",
+        "time-series",
+        "time-series-analysis"
+      ],
+      "url": "https://github.com/vyruss/pg_statviz"
+    },
+    "version": "1.2.1"
+  }
+}

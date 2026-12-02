@@ -144,6 +144,7 @@
     "pg_stat_kcache",
     "pg_stat_monitor",
     "pg_stat_plans",
+    "pg_statviz",
     "pg_store_plans",
     "pg_textsearch",
     "pg_timeout",
