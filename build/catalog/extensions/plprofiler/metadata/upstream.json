@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/bigsql/plprofiler"
+    },
+    "version": "4.2.5"
+  }
+}

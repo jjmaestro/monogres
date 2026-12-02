@@ -1,0 +1,10 @@
+{
+  "plprofiler": {
+    "comment": "server-side support for profiling PL/pgSQL functions",
+    "default_version": "4.2",
+    "module_pathname": "$libdir/plprofiler",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

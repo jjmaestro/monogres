@@ -157,6 +157,7 @@
     "pgtt",
     "pgvector",
     "plpgsql_check",
+    "plprofiler",
     "plsh",
     "postgis",
     "pre_prepare",

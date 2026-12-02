@@ -1,0 +1,22 @@
+{
+  "latest": {
+    "version": "4.2.5",
+    "description": "server-side support for profiling PL/pgSQL functions",
+    "homepage": "https://github.com/bigsql/plprofiler",
+    "license": "Artistic-1.0",
+    "repository": {
+      "url": "https://github.com/bigsql/plprofiler"
+    },
+    "ref": "REL4_2_5",
+    "readme": "https://raw.githubusercontent.com/bigsql/plprofiler/REL4_2_5/README.md",
+    "control": {
+      "plprofiler": {
+        "default_version": "4.2",
+        "module_pathname": "$libdir/plprofiler",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
