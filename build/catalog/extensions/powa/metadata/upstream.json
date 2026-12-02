@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "forge": {
+      "description": "powa-archivist: the powa PostgreSQL extension",
+      "homepage": "http://powa.readthedocs.io/",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "c",
+        "database",
+        "extension",
+        "optimization",
+        "performance",
+        "performance-analysis",
+        "postgresql",
+        "powa"
+      ],
+      "url": "https://github.com/powa-team/powa-archivist"
+    },
+    "version": "5.3.0"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "abstract": "An extension gathering pg_stat_statements and other plugins statistics",
+  "generated_by": "Julien Rouhaud",
+  "license": "postgresql",
+  "maintainer": "Julien Rouhaud <rjuju123@gmail.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "powa",
+  "provides": {
+    "powa": {
+      "abstract": "An extension gathering pg_stat_statements and other plugins statistics",
+      "docfile": "README.md",
+      "file": "powa.sql",
+      "version": "__VERSION__"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/powa-team/powa/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/powa-team/powa-archivist.git",
+      "web": "http://github.com/powa-team/powa-archivist/"
+    }
+  },
+  "tags": [
+    "monitoring",
+    "workload"
+  ],
+  "version": "__VERSION__"
+}
