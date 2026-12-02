@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "fboulnois",
+      "name": "pg_uuidv7",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.8.0": {
+      "sha256": "27e16672a9c57f764182f3a034f42827c7187a72df0f86744b9992b026804ea5"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.8.0": ">=16"
+      }
+    }
+  }
+}

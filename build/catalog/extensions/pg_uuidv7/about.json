@@ -1,0 +1,36 @@
+{
+  "latest": {
+    "version": "1.8.0",
+    "description": "pg_uuidv7: create UUIDv7 values in postgres",
+    "long_description": "A tiny Postgres extension to create version 7 UUIDs",
+    "homepage": "https://github.com/fboulnois/pg_uuidv7",
+    "license": "MPL-2.0",
+    "maintainers": [
+      "fboulnois <fboulnois@users.noreply.github.com>"
+    ],
+    "keywords": [
+      "uuid",
+      "uuid-generator",
+      "uuidv7",
+      "c",
+      "libpq",
+      "postgres",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/fboulnois/pg_uuidv7"
+    },
+    "ref": "v1.8.0",
+    "readme": "https://raw.githubusercontent.com/fboulnois/pg_uuidv7/v1.8.0/README.md",
+    "control": {
+      "pg_uuidv7": {
+        "default_version": "1.8",
+        "module_pathname": "$libdir/pg_uuidv7",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

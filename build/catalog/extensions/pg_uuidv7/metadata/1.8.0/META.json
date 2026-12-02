@@ -1,0 +1,35 @@
+{
+  "abstract": "Create UUIDv7 values in Postgres",
+  "license": "open_source",
+  "maintainer": "fboulnois <fboulnois@users.noreply.github.com>",
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_uuidv7",
+  "provides": {
+    "pg_uuidv7": {
+      "abstract": "Create UUIDv7 values in Postgres",
+      "docfile": "README.md",
+      "file": "sql/pg_uuidv7--1.8.sql",
+      "version": "1.8.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/fboulnois/pg_uuidv7/issues"
+    },
+    "homepage": "https://github.com/fboulnois/pg_uuidv7",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/fboulnois/pg_uuidv7.git",
+      "web": "https://github.com/fboulnois/pg_uuidv7"
+    }
+  },
+  "tags": [
+    "uuid",
+    "uuid-generator",
+    "uuidv7"
+  ],
+  "version": "1.8.0"
+}
