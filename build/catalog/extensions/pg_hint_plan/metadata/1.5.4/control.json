@@ -1,0 +1,10 @@
+{
+  "pg_hint_plan": {
+    "comment": "",
+    "default_version": "1.5.4",
+    "relocatable": false,
+    "schema": "hint_plan",
+    "superuser": true,
+    "trusted": false
+  }
+}

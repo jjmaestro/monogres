@@ -1,0 +1,10 @@
+{
+  "pg_hint_plan": {
+    "comment": "optimizer hints for PostgreSQL",
+    "default_version": "1.7.2",
+    "relocatable": false,
+    "schema": "hint_plan",
+    "superuser": true,
+    "trusted": false
+  }
+}

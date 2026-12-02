@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "REL{upstream_version}",
+      "gh_org": "ossc-db",
+      "name": "pg_hint_plan",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{tag}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.8.1": {
+      "upstream_version": "18_1_8_1",
+      "sha256": "a4fca485e54fe8e67f9104595ab254aee17cf766d0f261666f5079965d225f6a"
+    },
+    "1.7.2": {
+      "upstream_version": "17_1_7_2",
+      "sha256": "787977902e7f77d89a842b79ef8b4b70104aa583af2fae2b1d47010bcc1bc987"
+    },
+    "1.6.3": {
+      "upstream_version": "16_1_6_3",
+      "sha256": "2817707ac8ff742fa8e353fab45612258a30fb0929cbe6a77cbe5f639ad14667"
+    },
+    "1.5.4": {
+      "upstream_version": "15_1_5_4",
+      "sha256": "9240f0c80293a152b1b7a17d704ce69d438337a254509b738e0a26ba78928c78"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.8.1": ">=18",
+        "1.7.2": ">=17, <18",
+        "1.6.3": ">=16, <17",
+        "1.5.4": ">=15, <16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_hint_plan"
+        ]
+      },
+      "test_overrides": {
+        "regress": {
+          "encoding": "UTF8"
+        }
+      }
+    }
+  }
+}

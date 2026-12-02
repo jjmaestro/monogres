@@ -1,0 +1,62 @@
+{
+  "latest": {
+    "version": "1.8.1",
+    "description": "optimizer hints for PostgreSQL",
+    "long_description": "Extension adding support for optimizer hints in PostgreSQL",
+    "homepage": "https://github.com/ossc-db/pg_hint_plan",
+    "license": "BSD-3-Clause",
+    "maintainers": [
+      "Michael Paquier <michael@paquier.xyz>"
+    ],
+    "keywords": [
+      "sql",
+      "plan",
+      "performance",
+      "hint"
+    ],
+    "repository": {
+      "url": "https://github.com/ossc-db/pg_hint_plan"
+    },
+    "ref": "REL18_1_8_1",
+    "readme": "https://raw.githubusercontent.com/ossc-db/pg_hint_plan/REL18_1_8_1/README.md",
+    "control": {
+      "pg_hint_plan": {
+        "default_version": "1.8.1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "hint_plan"
+      }
+    }
+  },
+  "versions": {
+    "1.7.2": {
+      "ref": "REL17_1_7_2",
+      "readme": "https://raw.githubusercontent.com/ossc-db/pg_hint_plan/REL17_1_7_2/README.md",
+      "control": {
+        "pg_hint_plan": {
+          "default_version": "1.7.2"
+        }
+      }
+    },
+    "1.6.3": {
+      "description": "Query hints in SQL comments",
+      "ref": "REL16_1_6_3",
+      "readme": "https://raw.githubusercontent.com/ossc-db/pg_hint_plan/REL16_1_6_3/README.md",
+      "control": {
+        "pg_hint_plan": {
+          "default_version": "1.6.3"
+        }
+      }
+    },
+    "1.5.4": {
+      "ref": "REL15_1_5_4",
+      "readme": "https://raw.githubusercontent.com/ossc-db/pg_hint_plan/REL15_1_5_4/README.md",
+      "control": {
+        "pg_hint_plan": {
+          "default_version": "1.5.4"
+        }
+      }
+    }
+  }
+}

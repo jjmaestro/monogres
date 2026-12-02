@@ -1,0 +1,18 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Extension adding support for optimizer hints in PostgreSQL",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/ossc-db/pg_hint_plan"
+    },
+    "version": "1.8.1"
+  },
+  "versions": {
+    "1.5.4": {},
+    "1.6.3": {},
+    "1.7.2": {}
+  }
+}
