@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "TopN is an open source PostgreSQL extension that returns the top values in a database according to some criteria",
+      "kind": "github",
+      "license": "AGPL-3.0",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/citusdata/postgresql-topn"
+    },
+    "version": "2.7.1"
+  }
+}

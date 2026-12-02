@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "citusdata",
+      "name": "postgresql-topn",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.7.1": {
+      "sha256": "68b3badfa68419ae5329839b9bade31bb0dc77751bfdb9f06da1e2cc0860a17f"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.7.1": ">=16"
+      }
+    }
+  }
+}

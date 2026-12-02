@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "2.7.1",
+    "description": "type for top-n JSONB",
+    "long_description": "TopN is an open source PostgreSQL extension that returns the top values in a database according to some criteria",
+    "homepage": "https://github.com/citusdata/postgresql-topn",
+    "license": "AGPL-3.0",
+    "repository": {
+      "url": "https://github.com/citusdata/postgresql-topn"
+    },
+    "ref": "v2.7.1",
+    "readme": "https://raw.githubusercontent.com/citusdata/postgresql-topn/v2.7.1/README.md",
+    "control": {
+      "topn": {
+        "default_version": "2.7.1",
+        "module_pathname": "$libdir/topn",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

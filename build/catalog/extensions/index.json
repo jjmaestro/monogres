@@ -173,6 +173,7 @@
     "temporal_tables",
     "timescaledb",
     "timescaledb_toolkit",
+    "topn",
     "unnest_ordinality",
     "vacuum_utils",
     "vchord",
