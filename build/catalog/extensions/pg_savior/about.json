@@ -1,0 +1,38 @@
+{
+  "latest": {
+    "version": "0.1.0",
+    "description": "Prevent accidental data loss and risky schema changes",
+    "long_description": "A postgres extension to avoid accidental mistakes",
+    "homepage": "https://github.com/viggy28/pg_savior",
+    "license": "MIT",
+    "maintainers": [
+      "viggy28 <villan.lampard.epl@gmail.com>"
+    ],
+    "keywords": [
+      "delete",
+      "update",
+      "truncate",
+      "drop",
+      "ddl",
+      "guards",
+      "safety",
+      "operations",
+      "data loss",
+      "safe"
+    ],
+    "repository": {
+      "url": "https://github.com/viggy28/pg_savior"
+    },
+    "ref": "v0.1.0",
+    "readme": "https://raw.githubusercontent.com/viggy28/pg_savior/v0.1.0/README.md",
+    "control": {
+      "pg_savior": {
+        "default_version": "0.1.0",
+        "module_pathname": "$libdir/pg_savior",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "A postgres extension to avoid accidental mistakes",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/viggy28/pg_savior"
+    },
+    "version": "0.1.0"
+  }
+}

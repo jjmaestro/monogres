@@ -128,6 +128,7 @@
     "pg_readonly",
     "pg_repack",
     "pg_rewrite",
+    "pg_savior",
     "pg_search",
     "pg_show_plans",
     "pg_similarity",
