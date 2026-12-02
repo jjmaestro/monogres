@@ -15,8 +15,5 @@
       "url": "https://github.com/postgrespro/jsquery"
     },
     "version": "1.2.0"
-  },
-  "versions": {
-    "1.2": {}
   }
 }

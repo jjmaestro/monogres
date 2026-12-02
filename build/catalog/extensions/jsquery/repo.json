@@ -13,10 +13,6 @@
     "1.2.0": {
       "tag": "ver_1.2",
       "sha256": "a5cd7dbb475ba9974f832fa01d4867febd703d23a9284ef6b162cd1c2f8e6bc5"
-    },
-    "1.2": {
-      "tag": "ver_1.2",
-      "sha256": "a5cd7dbb475ba9974f832fa01d4867febd703d23a9284ef6b162cd1c2f8e6bc5"
     }
   },
   "metadata": {

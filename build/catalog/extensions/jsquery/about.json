@@ -33,8 +33,5 @@
         "relocatable": true
       }
     }
-  },
-  "versions": {
-    "1.2": {}
   }
 }
