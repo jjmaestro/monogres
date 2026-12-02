@@ -10,6 +10,10 @@
     }
   },
   "versions": {
+    "1.2.0": {
+      "tag": "ver_1.2",
+      "sha256": "a5cd7dbb475ba9974f832fa01d4867febd703d23a9284ef6b162cd1c2f8e6bc5"
+    },
     "1.2": {
       "tag": "ver_1.2",
       "sha256": "a5cd7dbb475ba9974f832fa01d4867febd703d23a9284ef6b162cd1c2f8e6bc5"
@@ -18,13 +22,13 @@
   "metadata": {
     "compatible_with": {
       "postgres": {
-        "1.2": ">=16"
+        "1.2.0": ">=16"
       }
     },
     "patches": [
       {
         "label": "//catalog/extensions/jsquery/patches:0001-1.2-mkdir-includedir-server.patch",
-        "spec": ">=1.2/*"
+        "spec": ">=1.2.0/*"
       }
     ]
   }

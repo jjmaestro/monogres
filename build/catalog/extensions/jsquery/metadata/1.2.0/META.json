@@ -1,0 +1,53 @@
+{
+  "abstract": "JSON Query Language with GIN indexing support",
+  "description": "JsQuery provides additional functionality for JSONB, such as a simple and effective way to search in nested objects and arrays, and more comparison operators with index support.  It does this by implementing a specialized search syntax, the @@ operator, and the jsquery type for search strings.",
+  "generated_by": "Josh Berkus",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "Teodor Sigaev <teodor@sigaev.ru>",
+    "Alexander Korotkov <aekorotkov@gmail.com>",
+    "Oleg Bartunov <oleg@sai.msu.su>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.1.1"
+  },
+  "name": "JsQuery",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "PostgreSQL": "10.0"
+      },
+      "requires": {
+        "PostgreSQL": "9.4"
+      }
+    }
+  },
+  "provides": {
+    "jsquery": {
+      "abstract": "JSON query language with GIN indexing support",
+      "docfile": "README.md",
+      "file": "sql/jsquery.sql",
+      "version": "1.1.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/postgrespro/jsquery/issues"
+    },
+    "homepage": "https://github.com/postgrespro/jsquery",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/postgrespro/jsquery.git",
+      "web": "https://github.com/postgrespro/jsquery"
+    }
+  },
+  "tags": [
+    "JSON",
+    "index",
+    "search"
+  ],
+  "version": "1.1.1"
+}
