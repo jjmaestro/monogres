@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "7.10",
+    "version": "7.10.0",
     "description": "SI units extension",
     "long_description": "SI Units for PostgreSQL",
     "homepage": "https://github.com/df7cb/postgresql-unit",
@@ -26,5 +26,8 @@
         "relocatable": false
       }
     }
+  },
+  "versions": {
+    "7.10": {}
   }
 }

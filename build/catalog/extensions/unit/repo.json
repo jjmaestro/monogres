@@ -9,6 +9,11 @@
     }
   },
   "versions": {
+    "7.10.0": {
+      "tag": "upstream/7.10",
+      "tag_dir": "upstream-7.10",
+      "sha256": "07a53f8ad0dea94b8b7a0b08a847cfaa4f46d4b9c94ef0416504f7a562c7726f"
+    },
     "7.10": {
       "tag": "upstream/7.10",
       "tag_dir": "upstream-7.10",
@@ -24,7 +29,7 @@
     ],
     "compatible_with": {
       "postgres": {
-        "7.10": ">=16"
+        "7.10.0": ">=16"
       }
     }
   }
