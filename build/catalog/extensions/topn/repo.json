@@ -20,6 +20,12 @@
       "postgres": {
         "2.7.1": ">=16"
       }
-    }
+    },
+    "patches": [
+      {
+        "label": "//catalog/extensions/topn/patches:0001-2.7.1-fix-hardcoded-cpp.patch",
+        "spec": ">=2.7.1/*"
+      }
+    ]
   }
 }

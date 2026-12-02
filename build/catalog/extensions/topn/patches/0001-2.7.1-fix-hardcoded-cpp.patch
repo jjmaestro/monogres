@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 17:37:22 +0000
+Subject: [PATCH] patch: preprocess the generated SQL with $(CPP)
+
+The Makefile builds the SQL upgrade scripts by piping them through the
+preprocessor, spelled as the literal command `cpp` (the default of SQLPP).
+That name is a GNU convention: it exists as a separate binary in a gcc
+installation, and need not exist at all elsewhere. A clang toolchain ships
+the preprocessor inside the compiler driver, so on a host with clang and no
+gcc the recipe dies with `cpp: not found`.
+
+PGXS already exports `CPP`, the preprocessor PostgreSQL's own configure
+resolved, so use it. Two flags come with the switch, because `$(CPP)` is
+routinely a compiler driver rather than a dedicated preprocessor: `-E` to
+stop after preprocessing, and `-x c` because the inputs are `.sql` files and
+a driver infers the language from the suffix. Both are accepted by a real
+`cpp` too, so the recipe works either way. SQLPP can still be overridden.
+---
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+index 0845d6c..8984909 100644
+--- a/Makefile
++++ b/Makefile
+@@ -13,7 +13,7 @@ REGRESS = add_agg union_agg char_tests null_tests add_union_tests copy_data cust
+ # be explicit about the default target
+ all:
+ 
+-SQLPP ?= cpp -undef -w -P -imacros $(shell $(PG_CONFIG) --includedir-server)/pg_config.h
++SQLPP ?= $(CPP) -x c -E -undef -w -P -imacros $(shell $(PG_CONFIG) --includedir-server)/pg_config.h
+ 
+ # generate the sql files
+ %.sql: update/%.sql
