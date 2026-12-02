@@ -83,6 +83,7 @@
     "cryptint",
     "db_info",
     "decoderbufs",
+    "extra_window_functions",
     "floatvec",
     "generate_date_series",
     "graph",

@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "2.0",
+    "description": "Extra window functions for PostgreSQL",
+    "long_description": "Extra Window Functions for PostgreSQL",
+    "homepage": "https://github.com/xocolatl/extra_window_functions",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/xocolatl/extra_window_functions"
+    },
+    "ref": "v2.0",
+    "readme": "https://raw.githubusercontent.com/xocolatl/extra_window_functions/v2.0/README.md",
+    "control": {
+      "extra_window_functions": {
+        "default_version": "2.0",
+        "module_pathname": "$libdir/extra_window_functions",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

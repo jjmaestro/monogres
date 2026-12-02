@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "xocolatl",
+      "name": "extra_window_functions",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.0": {
+      "sha256": "0d108ca1c09ba14eecb6178f2b486271eaabe42dc55ea168d90583a1a0e05e91"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.0": ">=16"
+      }
+    }
+  }
+}
