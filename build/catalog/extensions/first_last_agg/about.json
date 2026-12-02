@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "0.1.4",
+    "description": "first() and last() aggregate functions",
+    "long_description": "PostgreSQL extension providing first and last aggregate functions.",
+    "homepage": "https://github.com/wulczer/first_last_agg",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Jan Urbański <wulczer@wulczer.org>"
+    ],
+    "keywords": [
+      "first aggregate",
+      "last aggregate",
+      "aggregate function"
+    ],
+    "repository": {
+      "url": "https://github.com/wulczer/first_last_agg"
+    },
+    "ref": "v0.1.4",
+    "readme": "https://raw.githubusercontent.com/wulczer/first_last_agg/v0.1.4/README.md",
+    "control": {
+      "first_last_agg": {
+        "default_version": "0.1.4",
+        "module_pathname": "$libdir/first_last_agg",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

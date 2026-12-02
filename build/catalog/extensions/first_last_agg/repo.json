@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "wulczer",
+      "name": "first_last_agg",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.1.4": {
+      "sha256": "1bbaa08be24a94825c01e469a14ea3fe0a30379e4c0a71db351734697c45c8d3"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.1.4": ">=16"
+      }
+    }
+  }
+}

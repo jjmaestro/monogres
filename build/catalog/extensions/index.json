@@ -87,6 +87,7 @@
     "db_info",
     "decoderbufs",
     "extra_window_functions",
+    "first_last_agg",
     "floatvec",
     "generate_date_series",
     "graph",

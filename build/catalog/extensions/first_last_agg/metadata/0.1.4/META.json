@@ -1,0 +1,44 @@
+{
+  "abstract": "Provides first() and last() aggregate functions.",
+  "generated_by": "Jan Urbański",
+  "license": "postgresql",
+  "maintainer": [
+    "Jan Urbański <wulczer@wulczer.org>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "first_last_agg",
+  "prereqs": {
+    "build": {
+      "requires": {
+        "PostgreSQL": "9.0.0"
+      }
+    }
+  },
+  "provides": {
+    "first_last_agg": {
+      "docfile": "doc/first_last_agg.md",
+      "file": "sql/first_last_agg.sql",
+      "version": "0.1.4"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/wulczer/first_last_agg/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/wulczer/first_last_agg.git",
+      "web": "http://github.com/wulczer/first_last_agg/"
+    }
+  },
+  "tags": [
+    "first aggregate",
+    "last aggregate",
+    "aggregate function"
+  ],
+  "version": "0.1.4"
+}
