@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{commit}",
+      "gh_org": "pjungwir",
+      "name": "aggs_for_vecs",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{commit}",
+      "url": "https://github.com/{gh_org}/{name}/archive/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.4.1": {
+      "commit": "f6fae16ec1fbbfbb64254464609ecf481021e574",
+      "sha256": "dc084691d8bb5fec4d0bd6017d0ff6657f8411fe2a3630514c6a9ef2de4e54fd"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.4.1": ">=16"
+      }
+    }
+  }
+}

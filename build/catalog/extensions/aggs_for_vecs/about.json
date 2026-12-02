@@ -1,0 +1,34 @@
+{
+  "latest": {
+    "version": "1.4.1",
+    "description": "Various functions for computing statistics on vectors (arrays) of numbers",
+    "long_description": "Postgres C extension with aggregate functions for array inputs",
+    "homepage": "https://github.com/pjungwir/aggs_for_vecs",
+    "license": "MIT",
+    "maintainers": [
+      "Paul A. Jungwirth <pj@illuminatedcomputing.com>"
+    ],
+    "keywords": [
+      "math",
+      "arithmetic",
+      "arrays",
+      "vectors",
+      "aggregates",
+      "statistics"
+    ],
+    "repository": {
+      "url": "https://github.com/pjungwir/aggs_for_vecs"
+    },
+    "ref": "f6fae16ec1fbbfbb64254464609ecf481021e574",
+    "readme": "https://raw.githubusercontent.com/pjungwir/aggs_for_vecs/f6fae16ec1fbbfbb64254464609ecf481021e574/README.md",
+    "control": {
+      "aggs_for_vecs": {
+        "default_version": "1.4.1",
+        "module_pathname": "$libdir/aggs_for_vecs",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

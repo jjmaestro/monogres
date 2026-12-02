@@ -1,0 +1,35 @@
+{
+  "abstract": "Aggregate functions for vectors (arrays) of numbers",
+  "generated_by": "Paul A. Jungwirth",
+  "license": "mit",
+  "maintainer": "Paul A. Jungwirth <pj@illuminatedcomputing.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "aggs_for_vecs",
+  "provides": {
+    "aggs_for_vecs": {
+      "abstract": "Aggregate functions for vectors (arrays) of numbers",
+      "docfile": "README.md",
+      "file": "aggs_for_vecs--1.4.1.sql",
+      "version": "1.4.1"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/pjungwir/aggs_for_vecs.git",
+      "web": "https://github.com/pjungwir/aggs_for_vecs"
+    }
+  },
+  "tags": [
+    "math",
+    "arithmetic",
+    "arrays",
+    "vectors",
+    "aggregates",
+    "statistics"
+  ],
+  "version": "1.4.1"
+}

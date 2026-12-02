@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Postgres C extension with aggregate functions for array inputs",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/pjungwir/aggs_for_vecs"
+    },
+    "version": "1.4.1"
+  }
+}
