@@ -1,0 +1,24 @@
+{
+  "latest": {
+    "version": "1.6.1",
+    "description": "Incremental Processing by Crunchy Data",
+    "long_description": "Incremental Data Processing in PostgreSQL",
+    "homepage": "https://www.crunchydata.com/",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/CrunchyData/pg_incremental"
+    },
+    "ref": "v1.6.1",
+    "readme": "https://raw.githubusercontent.com/CrunchyData/pg_incremental/v1.6.1/README.md",
+    "control": {
+      "pg_incremental": {
+        "default_version": "1.6",
+        "module_pathname": "$libdir/pg_incremental",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "pg_catalog"
+      }
+    }
+  }
+}

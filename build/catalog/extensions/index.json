@@ -112,6 +112,7 @@
     "pg_hashids",
     "pg_healpix",
     "pg_hint_plan",
+    "pg_incremental",
     "pg_ivm",
     "pg_json_utils",
     "pg_jsonschema",
