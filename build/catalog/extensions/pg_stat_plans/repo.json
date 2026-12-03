@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "pganalyze",
+      "name": "pg_stat_plans",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.1.1": {
+      "tag": "v2.1.1",
+      "tag_dir": "2.1.1",
+      "sha256": "c5615f8ccd18e2b007c8332ebc962883fc42d101cebb5f229fb39293b047d1fa"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.1.1": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_stat_plans"
+        ],
+        "preload": [
+          "pg_stat_plans"
+        ]
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libzstd-dev",
+              "libssl-dev",
+              "pkgconf"
+            ]
+          },
+          "13": {
+            "*": [
+              "libzstd-dev",
+              "libssl-dev",
+              "pkgconf"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libzstd1"
+            ]
+          },
+          "13": {
+            "*": [
+              "libzstd1"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

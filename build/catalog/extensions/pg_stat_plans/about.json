@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "2.1.1",
+    "description": "track per-plan call counts, execution times and EXPLAIN texts",
+    "long_description": "Track per-plan call counts, execution times and EXPLAIN texts in Postgres",
+    "homepage": "https://github.com/pganalyze/pg_stat_plans",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/pganalyze/pg_stat_plans"
+    },
+    "ref": "v2.1.1",
+    "readme": "https://raw.githubusercontent.com/pganalyze/pg_stat_plans/v2.1.1/README.md",
+    "control": {
+      "pg_stat_plans": {
+        "default_version": "2.1",
+        "module_pathname": "$libdir/pg_stat_plans",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
