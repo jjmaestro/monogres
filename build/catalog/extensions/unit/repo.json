@@ -21,6 +21,10 @@
       {
         "label": "//catalog/extensions/unit/patches:0001-7.11-flex-bison-make-variables.patch",
         "spec": ">=7.11.0/*"
+      },
+      {
+        "label": "//catalog/extensions/unit/patches:0002-7.11-data-files-from-runtime-sharedir.patch",
+        "spec": ">=7.11.0/*"
       }
     ],
     "compatible_with": {

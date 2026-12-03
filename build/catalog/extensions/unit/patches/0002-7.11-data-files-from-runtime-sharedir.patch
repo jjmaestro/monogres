@@ -1,0 +1,67 @@
+From 4b97578f4228f043e265494b309e002b7db7e384 Mon Sep 17 00:00:00 2001
+From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 12:41:57 +0000
+Subject: [PATCH 2/2] patch: find the data files from the server's share
+ directory at run time
+
+unit--7.sql's unit_load() reads unit_prefixes.data and unit_units.data
+with COPY FROM '@MODULEDIR@/...', and the Makefile fills @MODULEDIR@ in
+with $(datadir)/$(datamoduledir) when it builds the script. That is the
+share directory of the PostgreSQL the extension was built against. When
+the build runs somewhere else than where the server runs (a sandboxed or
+remote build, a relocated installation), the path does not exist on the
+server and CREATE EXTENSION unit fails:
+
+  ERROR:  could not open file "/worker/build/.../share/extension/
+  unit_prefixes.data" for reading: No such file or directory
+
+Build the path when unit_load() runs instead, from the SHAREDIR the
+server reports in pg_config, which follows the installation the server
+runs from. The Makefile now also fills in @DATAMODULEDIR@ with
+$(datamoduledir), so the extension subdirectory still comes from PGXS.
+Where the build and the server share a directory, nothing changes.
+---
+ Makefile       | 2 +-
+ unit--7.sql.in | 6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 0ef9a01..69cd8e1 100644
+--- a/Makefile
++++ b/Makefile
+@@ -41,7 +41,7 @@ unitparse.tab.c unitparse.tab.h: unitparse.y
+ unitparse.tab.o: unit.h defined_units.h
+ 
+ %.sql: %.sql.in
+-	sed -e "s!@MODULEDIR@!$(datadir)/$(datamoduledir)!g" $< > $@
++	sed -e "s!@MODULEDIR@!$(datadir)/$(datamoduledir)!g" -e "s!@DATAMODULEDIR@!$(datamoduledir)!g" $< > $@
+ 
+ # unit definitions from GNU units
+ definitions.units.patched: definitions.units definitions.units.patch
+diff --git a/unit--7.sql.in b/unit--7.sql.in
+index 219c219..35a2155 100644
+--- a/unit--7.sql.in
++++ b/unit--7.sql.in
+@@ -75,7 +75,8 @@ CREATE FUNCTION unit_load()
+ 	AS $$BEGIN
+ DELETE FROM unit_prefixes WHERE dump IS NOT TRUE;
+ CREATE TEMP TABLE tmp_prefixes (LIKE unit_prefixes) ON COMMIT DROP;
+-COPY tmp_prefixes (prefix, factor, definition, dump) FROM '@MODULEDIR@/unit_prefixes.data';
++EXECUTE format('COPY tmp_prefixes (prefix, factor, definition, dump) FROM %L',
++	(SELECT setting FROM pg_config WHERE name = 'SHAREDIR') || '/@DATAMODULEDIR@/unit_prefixes.data');
+ INSERT INTO unit_prefixes
+ 	SELECT * FROM tmp_prefixes t WHERE NOT EXISTS
+ 		(SELECT prefix FROM unit_prefixes u WHERE u.prefix = t.prefix);
+@@ -83,7 +84,8 @@ DROP TABLE tmp_prefixes;
+ 
+ DELETE FROM unit_units WHERE dump IS NOT TRUE;
+ CREATE TEMP TABLE tmp_units (LIKE unit_units) ON COMMIT DROP;
+-COPY tmp_units (name, unit, shift, definition, dump) FROM '@MODULEDIR@/unit_units.data';
++EXECUTE format('COPY tmp_units (name, unit, shift, definition, dump) FROM %L',
++	(SELECT setting FROM pg_config WHERE name = 'SHAREDIR') || '/@DATAMODULEDIR@/unit_units.data');
+ INSERT INTO unit_units
+ 	SELECT * FROM tmp_units t WHERE NOT EXISTS
+ 		(SELECT name FROM unit_units u WHERE u.name = t.name);
+-- 
+2.47.3
+

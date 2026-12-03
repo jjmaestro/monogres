@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 246e5ee278f90d0c6cc7d5eab37ff655ae9848d8 Mon Sep 17 00:00:00 2001
 From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
 Date: Wed, 2 Dec 2026 20:06:35 +0000
-Subject: [PATCH] patch: run flex and bison through $(FLEX) and $(BISON)
+Subject: [PATCH 1/2] patch: run flex and bison through $(FLEX) and $(BISON)
 
 The Makefile generates the unit-string scanner and parser with the
 literal commands `flex` and `bison`. PGXS already carries both tools as
@@ -16,10 +16,10 @@ changes: PostgreSQL's configure found them there.
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Makefile b/Makefile
-index 888b75a..8e63112 100644
+index de7375d..0ef9a01 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -32,12 +32,12 @@ endif
+@@ -31,12 +31,12 @@ endif
  unit.o: unit.c unit.h defined_units.h float8out_unit.h
  
  unitparse.yy.c: unitparse.l
@@ -34,3 +34,6 @@ index 888b75a..8e63112 100644
  
  unitparse.tab.o: unit.h defined_units.h
  
+-- 
+2.47.3
+
