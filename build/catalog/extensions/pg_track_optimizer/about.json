@@ -1,0 +1,35 @@
+{
+  "latest": {
+    "version": "0.9.2",
+    "description": "Track planning decisions in comparison with execution reality",
+    "long_description": "Explore query plan and execution statistics to find signs of non-optimal optimization",
+    "homepage": "https://github.com/danolivo/pg_track_optimizer",
+    "license": "MIT",
+    "maintainers": [
+      "Andrei Lepikhov <lepihov@gmail.com>"
+    ],
+    "keywords": [
+      "optimizer",
+      "planner",
+      "cardinality",
+      "estimation",
+      "statistics",
+      "monitoring",
+      "performance"
+    ],
+    "repository": {
+      "url": "https://github.com/danolivo/pg_track_optimizer"
+    },
+    "ref": "v0.9.2",
+    "readme": "https://raw.githubusercontent.com/danolivo/pg_track_optimizer/v0.9.2/README.md",
+    "control": {
+      "pg_track_optimizer": {
+        "default_version": "0.9.2",
+        "module_pathname": "$libdir/pg_track_optimizer",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

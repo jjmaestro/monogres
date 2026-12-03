@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "danolivo",
+      "name": "pg_track_optimizer",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.9.2": {
+      "tag": "v0.9.2",
+      "tag_dir": "0.9.2",
+      "sha256": "8ff2ef756f9f2bf5b469067d0c94738389c91e11b5a78043169745b7b9beb870"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.9.2": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_track_optimizer"
+        ],
+        "preload": [
+          "pg_track_optimizer"
+        ]
+      }
+    }
+  }
+}
