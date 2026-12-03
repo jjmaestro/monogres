@@ -80,6 +80,7 @@
     "aggs_for_vecs",
     "bedquilt",
     "citus",
+    "collection",
     "colnames",
     "count_distinct",
     "credcheck",

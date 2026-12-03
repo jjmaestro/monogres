@@ -1,0 +1,32 @@
+{
+  "latest": {
+    "version": "2.1.3",
+    "description": "Collection is a memory optimized data type primarily used as a high performance data structure inside of plpglsql functions.",
+    "long_description": "A PostgreSQL extension to add a collection data type",
+    "homepage": "https://github.com/aws/pgcollection",
+    "license": "Apache-2.0",
+    "maintainers": [
+      "Jim Mlodgenski <jimmy76@gmail.com>"
+    ],
+    "keywords": [
+      "data type",
+      "compatibility",
+      "associative array",
+      "key value"
+    ],
+    "repository": {
+      "url": "https://github.com/aws/pgcollection"
+    },
+    "ref": "v2.1.3",
+    "readme": "https://raw.githubusercontent.com/aws/pgcollection/v2.1.3/README.md",
+    "control": {
+      "collection": {
+        "default_version": "2.1.3",
+        "module_pathname": "$libdir/collection",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

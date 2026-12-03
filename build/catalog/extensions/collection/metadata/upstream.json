@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "A PostgreSQL extension to add a collection data type",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/aws/pgcollection"
+    },
+    "version": "2.1.3"
+  }
+}
