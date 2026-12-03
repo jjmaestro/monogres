@@ -1,0 +1,12 @@
+{
+  "index_advisor": {
+    "comment": "Query index advisor",
+    "default_version": "0.2.1",
+    "relocatable": true,
+    "requires": [
+      "hypopg"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "0.2.1",
+    "description": "Query index advisor",
+    "long_description": "PostgreSQL Index Advisor",
+    "homepage": "https://supabase.com/docs/guides/database/extensions/index_advisor",
+    "license": "PostgreSQL",
+    "keywords": [
+      "extension",
+      "indexing",
+      "postgres",
+      "postgresql"
+    ],
+    "repository": {
+      "url": "https://github.com/supabase/index_advisor"
+    },
+    "ref": "v0.2.1",
+    "readme": "https://raw.githubusercontent.com/supabase/index_advisor/v0.2.1/README.md",
+    "control": {
+      "index_advisor": {
+        "default_version": "0.2.1",
+        "requires": [
+          "hypopg"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
