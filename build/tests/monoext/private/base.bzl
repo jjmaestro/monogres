@@ -128,10 +128,10 @@ def _build_entries_version_label_test_impl(ctx):
     entry = _BaseSchema.BaseEntry.decode(entries["18.1"])
     labels = {t.option_set: t.build_options["extra_version"] for t in entry.targets}
     asserts.equals(env, {
-        "barebones": " (PostgreSQL Barebones)",
-        "full": " (PostgreSQL Full)",
-        "minimal": " (PostgreSQL Minimal)",
-        "regular": " (PostgreSQL Regular)",
+        "barebones": " (PostgreSQL barebones)",
+        "full": " (PostgreSQL full)",
+        "minimal": " (PostgreSQL minimal)",
+        "regular": " (PostgreSQL regular)",
     }, labels)
     for target in entry.targets:
         asserts.equals(
@@ -144,13 +144,13 @@ def _build_entries_version_label_test_impl(ctx):
         _base_data(["18.1"]),
         versions_deps = {},
         hub_name = "pg",
-        version_label_template = " ({flavor} {version} {option_set}, Acme)",
+        version_label_template = " ({flavor} {version} {option_set}, Acme {flavor_name}-{option_set}+1)",
     )
     entry = _BaseSchema.BaseEntry.decode(entries["18.1"])
     full = [t for t in entry.targets if t.option_set == "full"][0]
     asserts.equals(
         env,
-        " (PostgreSQL 18.1 Full, Acme)",
+        " (PostgreSQL 18.1 full, Acme postgres-full+1)",
         full.build_options["extra_version"],
     )
 

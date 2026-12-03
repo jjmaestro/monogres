@@ -104,7 +104,7 @@ def create_monogres(
         data_declared: The build data repos' `{repo_name: files}`, mutated in
             place and shared the same way, for the same reason.
         version_label_template: The template of the label each PostgreSQL build
-            appends to its version (`psql (18.7 (PostgreSQL Full))`). See
+            appends to its version (`psql (18.7 (PostgreSQL full))`). See
             `version_label.bzl`.
 
     Returns:
@@ -276,9 +276,9 @@ _version_label_tag = tag_class(
     doc = """The label every PostgreSQL build appends to its version.
 
     What `psql` prints on connecting, `SHOW server_version` and `version()`
-    report after the number: `18.7 (PostgreSQL Full)` by default. A
-    `str.format` template with `{flavor}`, `{option_set}`, `{version}` and
-    `{pg_base_version}`; see `//monoext/private/base/build_options:version_label.bzl`.
+    report after the number: `18.7 (PostgreSQL full)` by default. A
+    `str.format` template with `{flavor}`, `{flavor_name}`, `{option_set}`,
+    `{version}` and `{pg_base_version}`; see `//monoext/private/base/build_options:version_label.bzl`.
     The root module's wins, e.g.
 
         monoext.version_label(template = " ({flavor} {option_set}, Acme)")

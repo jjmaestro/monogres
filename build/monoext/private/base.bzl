@@ -393,10 +393,11 @@ def _build_entries(
             )
 
             # What `psql`, `server_version` and `version()` show after the
-            # version number: `18.7 (PostgreSQL Full)`.
+            # version number: `18.7 (PostgreSQL full)`.
             options["extra_version"] = version_label(
                 version_label_template,
                 flavor = flavor_mod.display_name,
+                flavor_name = base_data.flavor,
                 option_set = option_set,
                 version = version,
                 pg_base_version = pg_base_version,
