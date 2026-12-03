@@ -1,0 +1,19 @@
+{
+  "latest": {
+    "forge": {
+      "description": "DDL eXtractor functions for PostgreSQL (ddlx)",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "database",
+        "ddl",
+        "postgresql",
+        "postgresql-extension",
+        "sql"
+      ],
+      "url": "https://github.com/lacanoid/pgddl"
+    },
+    "version": "0.32"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "latest": {
+    "version": "0.32",
+    "description": "DDL eXtractor functions",
+    "long_description": "DDL eXtractor functions for PostgreSQL (ddlx)",
+    "homepage": "https://github.com/lacanoid/pgddl/wiki",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Ziga Kranjec <ziga@ljudmila.org>"
+    ],
+    "keywords": [
+      "administration",
+      "ddl",
+      "meta",
+      "database",
+      "postgresql",
+      "postgresql-extension",
+      "sql"
+    ],
+    "repository": {
+      "url": "https://github.com/lacanoid/pgddl"
+    },
+    "ref": "0.32",
+    "readme": "https://raw.githubusercontent.com/lacanoid/pgddl/0.32/README.md",
+    "control": {
+      "ddlx": {
+        "default_version": "0.32",
+        "superuser": false,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "lacanoid",
+      "name": "pgddl",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.32": {
+      "tag": "0.32",
+      "tag_dir": "0.32",
+      "sha256": "81e915b533df25db22423f93b1cb6897dd728e9069152dc3cef471e5b76ece40"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.32": ">=16"
+      }
+    }
+  }
+}
