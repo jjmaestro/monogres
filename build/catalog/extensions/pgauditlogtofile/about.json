@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.8.7",
+    "description": "pgAudit addon to redirect audit entries to an independent file",
+    "long_description": "pgAudit Log to File is an addon for pgAudit to redirect audit logs to an independent file",
+    "homepage": "https://github.com/fmbiete/pgauditlogtofile",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/fmbiete/pgauditlogtofile"
+    },
+    "ref": "v1.8.7",
+    "readme": "https://raw.githubusercontent.com/fmbiete/pgauditlogtofile/v1.8.7/README.md",
+    "control": {
+      "pgauditlogtofile": {
+        "default_version": "1.8",
+        "module_pathname": "$libdir/pgauditlogtofile",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

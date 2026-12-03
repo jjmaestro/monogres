@@ -1,0 +1,10 @@
+{
+  "pgauditlogtofile": {
+    "comment": "pgAudit addon to redirect audit entries to an independent file",
+    "default_version": "@EXTVERSION@",
+    "module_pathname": "$libdir/pgauditlogtofile",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

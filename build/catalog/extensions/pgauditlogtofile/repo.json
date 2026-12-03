@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "fmbiete",
+      "name": "pgauditlogtofile",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.8.7": {
+      "tag": "v1.8.7",
+      "tag_dir": "1.8.7",
+      "sha256": "24beae1bb174c43c786fbe8e33d5d993841ba689d135afd3529448b064f9ca27"
+    }
+  },
+  "metadata": {
+    "patches": [
+      {
+        "label": "//catalog/extensions/pgauditlogtofile/patches:0001-1.8.7-build-without-bash-and-gcc.patch",
+        "spec": ">=1.8.7/*"
+      }
+    ],
+    "compatible_with": {
+      "postgres": {
+        "1.8.7": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "pgaudit"
+      ],
+      "smoke": {
+        "extensions": [
+          "pgauditlogtofile"
+        ],
+        "preload": [
+          "pgaudit",
+          "pgauditlogtofile"
+        ],
+        "cascade": true
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "zlib1g-dev",
+              "liblz4-dev",
+              "libzstd-dev"
+            ]
+          },
+          "13": {
+            "*": [
+              "zlib1g-dev",
+              "liblz4-dev",
+              "libzstd-dev"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "zlib1g",
+              "liblz4-1",
+              "libzstd1"
+            ]
+          },
+          "13": {
+            "*": [
+              "zlib1g",
+              "liblz4-1",
+              "libzstd1"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

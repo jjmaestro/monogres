@@ -1,0 +1,53 @@
+From eb8da6796778053e9260f25c7de24d490bd3067f Mon Sep 17 00:00:00 2001
+From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 01:30:00 +0000
+Subject: [PATCH] patch: build without bash and gcc on the host
+
+The Makefile pins `SHELL := /bin/bash`, probes `gcc -dumpversion` and
+adds `-fanalyzer` whenever a host gcc is 10 or newer, even when the
+build compiles with another compiler (clang rejects `-fanalyzer`). It
+also passes the compression libraries as `-lz -llz4 -lzstd` in
+PG_CFLAGS, which every compile line then carries.
+
+- Drop the bash pin: the recipes use printf, sed and grep -E only and
+  run under any POSIX sh.
+- Probe the version of $(CC), and add -fanalyzer only when $(CC) is gcc.
+- Link zlib, lz4 and zstd through SHLIB_LINK, where PGXS takes the
+  libraries of the shared module.
+
+With gcc on a host with bash nothing changes.
+---
+ Makefile | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index a15349a..d18b2c7 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,5 +1,4 @@
+ # pgauditlogtofile/Makefile
+-SHELL := /bin/bash
+ 
+ EXTENSION = pgauditlogtofile
+ MODULE_big = pgauditlogtofile
+@@ -25,12 +24,14 @@ REGRESS_OPTS = --inputdir=test --outputdir=test --load-extension=pgaudit --load-
+ REGRESS = extension_exists guc_defaults audit_file_exists audit_file_content audit_file_mode
+ #REGRESS = extension_exists guc_defaults audit_file_exists audit_file_content rotation connections execution_data file_mode error_conditions disconnection_rotation_1_setup disconnection_rotation_2_check
+ 
+-GCC_VERSION := $(shell gcc -dumpversion | cut -f1 -d.)
+-
+-PG_CFLAGS += -Wall -Wdiscarded-qualifiers -lz -llz4 -lzstd
++PG_CFLAGS += -Wall -Wdiscarded-qualifiers
++SHLIB_LINK += -lz -llz4 -lzstd
++ifeq ($(notdir $(firstword $(CC))),gcc)
++GCC_VERSION := $(shell $(CC) -dumpversion | cut -f1 -d.)
+ ifeq ($(shell [ $(GCC_VERSION) -ge 10 ] && echo true),true)
+ PG_CFLAGS += -fanalyzer
+ endif
++endif
+ 
+ # This must come before 'include $(PGXS)
+ EXTRA_CLEAN += $(DATA)
+-- 
+2.47.3
+

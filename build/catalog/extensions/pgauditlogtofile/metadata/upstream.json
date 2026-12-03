@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "pgAudit Log to File is an addon for pgAudit to redirect audit logs to an independent file",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/fmbiete/pgauditlogtofile"
+    },
+    "version": "1.8.7"
+  }
+}
