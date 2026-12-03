@@ -1,0 +1,10 @@
+{
+  "pre_prepare": {
+    "comment": "Pre Prepare your Statement server side",
+    "default_version": "0.4",
+    "module_pathname": "$libdir/pre_prepare",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

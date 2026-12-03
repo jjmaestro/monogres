@@ -1,0 +1,22 @@
+{
+  "latest": {
+    "version": "0.10",
+    "description": "Pre Prepare your Statement server side",
+    "long_description": "PostgreSQL prepare statements made pooling friendly",
+    "homepage": "http://preprepare.projects.postgresql.org/README.html",
+    "repository": {
+      "url": "https://github.com/dimitri/preprepare"
+    },
+    "ref": "v0.10",
+    "readme": "https://raw.githubusercontent.com/dimitri/preprepare/v0.10/README.asciidoc",
+    "control": {
+      "pre_prepare": {
+        "default_version": "0.4",
+        "module_pathname": "$libdir/pre_prepare",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
