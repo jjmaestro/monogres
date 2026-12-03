@@ -1,0 +1,22 @@
+{
+  "latest": {
+    "version": "2.1.6",
+    "description": "Function for collecting statistics about messages in logfile",
+    "homepage": "https://github.com/munakoiso/logerrors",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/munakoiso/logerrors"
+    },
+    "ref": "v2.1.6",
+    "readme": "https://raw.githubusercontent.com/munakoiso/logerrors/v2.1.6/README.md",
+    "control": {
+      "logerrors": {
+        "default_version": "2.1",
+        "module_pathname": "$libdir/logerrors",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

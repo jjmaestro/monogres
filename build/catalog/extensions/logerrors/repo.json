@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "munakoiso",
+      "name": "logerrors",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.1.6": {
+      "tag": "v2.1.6",
+      "tag_dir": "2.1.6",
+      "sha256": "637786392f783405c6fdf03c437e1b18e0e4b9da0cee8611de1b1acdedbad693"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.1.6": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "logerrors"
+        ],
+        "preload": [
+          "logerrors"
+        ]
+      }
+    }
+  }
+}
