@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "plproxy",
+      "name": "plproxy",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.12.0": {
+      "sha256": "32f6771dbc6aaa06ebaa4f51dde9314f92621a557bcb4a5f4ba68d728f3d37f1"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.12.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "plproxy"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PL/Proxy development",
+      "homepage": "https://plproxy.github.io/",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/plproxy/plproxy"
+    },
+    "version": "2.12.0"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "abstract": "Database partitioning implemented as procedural language",
+  "description": "PL/Proxy is database partitioning system implemented as PL language.",
+  "generated_by": "David E. Wheeler",
+  "license": {
+    "ISC": "http://www.opensource.org/licenses/ISC"
+  },
+  "maintainer": [
+    "Marko Kreen <markokr@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "plproxy",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.3.0"
+      }
+    }
+  },
+  "provides": {
+    "plproxy": {
+      "abstract": "Database partitioning implemented as procedural language",
+      "docfile": "doc/tutorial.md",
+      "file": "sql/pgxn.sql",
+      "version": "2.12.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/plproxy/plproxy/issues/"
+    },
+    "homepage": "https://plproxy.github.io/",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/plproxy/plproxy",
+      "web": "https://github.com/plproxy/plproxy"
+    }
+  },
+  "tags": [
+    "proxy",
+    "sharding",
+    "rpc",
+    "remote procedue call",
+    "procedural language",
+    "sql med",
+    "PL"
+  ],
+  "version": "2.12.0"
+}

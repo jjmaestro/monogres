@@ -1,0 +1,35 @@
+{
+  "latest": {
+    "version": "2.12.0",
+    "description": "Database partitioning implemented as procedural language",
+    "long_description": "PL/Proxy development",
+    "homepage": "https://plproxy.github.io/",
+    "license": "ISC",
+    "maintainers": [
+      "Marko Kreen <markokr@gmail.com>"
+    ],
+    "keywords": [
+      "proxy",
+      "sharding",
+      "rpc",
+      "remote procedue call",
+      "procedural language",
+      "sql med",
+      "PL"
+    ],
+    "repository": {
+      "url": "https://github.com/plproxy/plproxy"
+    },
+    "ref": "v2.12.0",
+    "readme": "https://raw.githubusercontent.com/plproxy/plproxy/v2.12.0/README.md",
+    "control": {
+      "plproxy": {
+        "default_version": "2.12.0",
+        "module_pathname": "$libdir/plproxy",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

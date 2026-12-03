@@ -1,0 +1,10 @@
+{
+  "plproxy": {
+    "comment": "Database partitioning implemented as procedural language",
+    "default_version": "2.12.0",
+    "module_pathname": "$libdir/plproxy",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
+}
