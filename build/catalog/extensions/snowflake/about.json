@@ -1,0 +1,24 @@
+{
+  "latest": {
+    "version": "2.6.1",
+    "description": "Snowflake style IDs for PostgreSQL",
+    "long_description": "Snowflake Sequences for PostgreSQL",
+    "homepage": "https://docs.pgedge.com/platform/snowflake",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/pgEdge/snowflake"
+    },
+    "ref": "v2.6.1",
+    "readme": "https://raw.githubusercontent.com/pgEdge/snowflake/v2.6.1/README.md",
+    "control": {
+      "snowflake": {
+        "default_version": "2.6.1",
+        "module_pathname": "$libdir/snowflake",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "snowflake"
+      }
+    }
+  }
+}

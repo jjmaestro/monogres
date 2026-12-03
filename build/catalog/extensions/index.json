@@ -176,6 +176,7 @@
     "set_user",
     "shacrypt",
     "short_ids",
+    "snowflake",
     "sslutils",
     "system_stats",
     "tdigest",

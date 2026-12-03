@@ -1,0 +1,14 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Snowflake Sequences for PostgreSQL",
+      "homepage": "https://docs.pgedge.com/platform/snowflake",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/pgEdge/snowflake"
+    },
+    "version": "2.6.1"
+  }
+}

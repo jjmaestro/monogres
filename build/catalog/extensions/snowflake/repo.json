@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "pgEdge",
+      "name": "snowflake",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.6.1": {
+      "tag": "v2.6.1",
+      "tag_dir": "2.6.1",
+      "sha256": "f88f94f1f06012ea290df72e379cda70360b549f9f0de3704b99f3ae06deec15"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.6.1": ">=16"
+      }
+    }
+  }
+}
