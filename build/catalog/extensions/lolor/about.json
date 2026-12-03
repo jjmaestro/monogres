@@ -1,0 +1,24 @@
+{
+  "latest": {
+    "version": "1.2.3",
+    "description": "Large Objects support for logical replication",
+    "long_description": "PostgreSQL Large Object LOgical Replication (LOLOR)",
+    "homepage": "https://www.pgedge.com/get-started/",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/pgEdge/lolor"
+    },
+    "ref": "v1.2.3",
+    "readme": "https://raw.githubusercontent.com/pgEdge/lolor/v1.2.3/README.md",
+    "control": {
+      "lolor": {
+        "default_version": "1.2.3",
+        "module_pathname": "$libdir/lolor",
+        "superuser": true,
+        "trusted": true,
+        "relocatable": false,
+        "schema": "lolor"
+      }
+    }
+  }
+}

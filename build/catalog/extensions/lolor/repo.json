@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "pgEdge",
+      "name": "lolor",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.2.3": {
+      "tag": "v1.2.3",
+      "tag_dir": "1.2.3",
+      "sha256": "3c42bdb2cce9496ca7fe3dcd8c29956307421d99bae0ec0b4f88c9f642979303"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.2.3": ">=16"
+      }
+    }
+  }
+}

@@ -101,6 +101,7 @@
     "is_jsonb_valid",
     "jsonb_deep_sum",
     "jx_io",
+    "lolor",
     "md5hash",
     "noset",
     "orafce",
