@@ -1,0 +1,9 @@
+{
+  "base36": {
+    "comment": "Integer Base36 types",
+    "default_version": "1.1.1",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

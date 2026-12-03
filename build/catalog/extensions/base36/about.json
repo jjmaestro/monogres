@@ -1,0 +1,27 @@
+{
+  "latest": {
+    "version": "1.1.1",
+    "description": "Integer Base36 types",
+    "long_description": "a base36 extension for postgres",
+    "homepage": "https://github.com/adjust/pg-base36",
+    "license": "MIT",
+    "maintainers": [
+      "adjustgmbh"
+    ],
+    "keywords": [
+      "adjust-kpis-team",
+      "adjust-pg-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/adjust/pg-base36"
+    },
+    "control": {
+      "base36": {
+        "default_version": "1.1.1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

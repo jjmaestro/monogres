@@ -78,6 +78,7 @@
     "age",
     "aggs_for_arrays",
     "aggs_for_vecs",
+    "base36",
     "bedquilt",
     "citus",
     "collection",
