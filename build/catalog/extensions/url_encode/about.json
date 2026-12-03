@@ -1,0 +1,26 @@
+{
+  "latest": {
+    "version": "1.2.5",
+    "description": "url_encode, url_decode functions",
+    "long_description": "url_encode, url_decode functions for PostgreSQL",
+    "homepage": "https://github.com/okbob/url_encode",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Pavel Stehule <pavel.stehule@gmail.com>"
+    ],
+    "repository": {
+      "url": "https://github.com/okbob/url_encode"
+    },
+    "ref": "v1.2.5",
+    "readme": "https://raw.githubusercontent.com/okbob/url_encode/v1.2.5/README.md",
+    "control": {
+      "url_encode": {
+        "default_version": "1.2",
+        "module_pathname": "$libdir/url_encode",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

@@ -187,6 +187,7 @@
     "timescaledb_toolkit",
     "topn",
     "unnest_ordinality",
+    "url_encode",
     "vacuum_utils",
     "vchord",
     "vectors",

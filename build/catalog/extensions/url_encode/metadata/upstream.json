@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "description": "url_encode, url_decode functions for PostgreSQL",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/okbob/url_encode"
+    },
+    "version": "1.2.5"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "url_encode": {
+    "comment": "url_encode, url_decode functions",
+    "default_version": "1.2",
+    "module_pathname": "$libdir/url_encode",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "abstract": "A url_encode, url_decode functions",
+  "generated_by": "Pavel Stehule",
+  "license": "postgresql",
+  "maintainer": "Pavel Stehule <pavel.stehule@gmail.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "url_encode",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "11.0.0",
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "url_encode": {
+      "abstract": "url_enocode, url_decode functions",
+      "docfile": "README.md",
+      "file": "sql/url_encode--1.2.sql",
+      "version": "1.2.5"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/okbob/url_encode",
+      "web": "https://github.com/okbob/url_encode/blob/master/README.md"
+    }
+  },
+  "version": "1.2.5"
+}
