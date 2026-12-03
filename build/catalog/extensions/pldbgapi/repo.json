@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "EnterpriseDB",
+      "name": "pldebugger",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.11": {
+      "tag": "v1.11",
+      "tag_dir": "1.11",
+      "sha256": "3c242147d0f5f4dfbd3de078f666981bbc429ecf32cb2139ffb64c5132c098c5"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.11": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pldbgapi"
+        ],
+        "preload": [
+          "plugin_debugger"
+        ]
+      }
+    }
+  }
+}

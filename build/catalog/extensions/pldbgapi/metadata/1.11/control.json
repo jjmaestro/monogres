@@ -1,0 +1,10 @@
+{
+  "pldbgapi": {
+    "comment": "server-side support for debugging PL/pgSQL functions",
+    "default_version": "1.2",
+    "module_pathname": "$libdir/pldbgapi",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}
