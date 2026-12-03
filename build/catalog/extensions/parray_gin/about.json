@@ -1,0 +1,30 @@
+{
+  "latest": {
+    "version": "1.5.0",
+    "description": "PostgreSQL GIN support for arrays with partial match",
+    "long_description": "PostgreSQL GIN support for arrays with partial match",
+    "homepage": "https://github.com/theirix/parray_gin",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Eugene Seliverstov <theirix@gmail.com>"
+    ],
+    "keywords": [
+      "gin",
+      "index"
+    ],
+    "repository": {
+      "url": "https://github.com/theirix/parray_gin"
+    },
+    "ref": "v1.5.0",
+    "readme": "https://raw.githubusercontent.com/theirix/parray_gin/v1.5.0/README.md",
+    "control": {
+      "parray_gin": {
+        "default_version": "1.5.0",
+        "module_pathname": "$libdir/parray_gin",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

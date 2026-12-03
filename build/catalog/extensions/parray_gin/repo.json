@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "theirix",
+      "name": "parray_gin",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.5.0": {
+      "tag": "v1.5.0",
+      "tag_dir": "1.5.0",
+      "sha256": "b9d6112f36e3add325b9083dcadf582c03afe3b81f1f071fb53b37a99610a84c"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.5.0": ">=16"
+      }
+    }
+  }
+}

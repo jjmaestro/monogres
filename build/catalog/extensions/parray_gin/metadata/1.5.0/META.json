@@ -1,0 +1,48 @@
+{
+  "abstract": "GIN partial array match",
+  "description": "Extension parray_gin provides GIN index and operator support for arrays with partial match.",
+  "generated_by": "Eugene Seliverstov",
+  "license": "postgresql",
+  "maintainer": [
+    "Eugene Seliverstov <theirix@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "parray_gin",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    },
+    "test": {
+      "requires": {
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "parray_gin": {
+      "docfile": "doc/parray_gin.md",
+      "file": "sql/parray_gin.sql",
+      "version": "1.5.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/theirix/parray_gin/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/theirix/parray_gin.git",
+      "web": "http://github.com/theirix/parray_gin/"
+    }
+  },
+  "tags": [
+    "gin",
+    "index"
+  ],
+  "version": "1.5.0"
+}

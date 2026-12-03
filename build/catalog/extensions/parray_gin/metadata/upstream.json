@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL GIN support for arrays with partial match",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/theirix/parray_gin"
+    },
+    "version": "1.5.0"
+  }
+}
