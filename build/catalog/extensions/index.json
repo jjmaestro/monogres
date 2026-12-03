@@ -91,6 +91,7 @@
     "decoderbufs",
     "extra_window_functions",
     "first_last_agg",
+    "floatfile",
     "floatvec",
     "generate_date_series",
     "graph",

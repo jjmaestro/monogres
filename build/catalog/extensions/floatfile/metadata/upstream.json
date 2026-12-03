@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Postgres extension for fast select & append of float arrays.",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/pjungwir/floatfile"
+    },
+    "version": "1.3.1"
+  }
+}

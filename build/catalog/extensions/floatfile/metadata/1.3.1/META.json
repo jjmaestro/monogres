@@ -1,0 +1,31 @@
+{
+  "abstract": "Simple file storage for arrays of floats",
+  "generated_by": "Paul A. Jungwirth",
+  "license": "mit",
+  "maintainer": "Paul A. Jungwirth <pj@illuminatedcomputing.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "floatfile",
+  "provides": {
+    "floatfile": {
+      "abstract": "Simple file storage for arrays of floats",
+      "docfile": "README.md",
+      "file": "floatfile--1.3.1.sql",
+      "version": "1.3.1"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/pjungwir/floatfile.git",
+      "web": "https://github.com/pjungwir/floatfile"
+    }
+  },
+  "tags": [
+    "arrays",
+    "vectors"
+  ],
+  "version": "1.3.1"
+}

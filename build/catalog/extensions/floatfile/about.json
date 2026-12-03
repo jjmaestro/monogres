@@ -1,0 +1,30 @@
+{
+  "latest": {
+    "version": "1.3.1",
+    "description": "Simple file storage for arrays of floats",
+    "long_description": "Postgres extension for fast select & append of float arrays.",
+    "homepage": "https://github.com/pjungwir/floatfile",
+    "license": "MIT",
+    "maintainers": [
+      "Paul A. Jungwirth <pj@illuminatedcomputing.com>"
+    ],
+    "keywords": [
+      "arrays",
+      "vectors"
+    ],
+    "repository": {
+      "url": "https://github.com/pjungwir/floatfile"
+    },
+    "ref": "v1.3.1",
+    "readme": "https://raw.githubusercontent.com/pjungwir/floatfile/v1.3.1/README.md",
+    "control": {
+      "floatfile": {
+        "default_version": "1.3.1",
+        "module_pathname": "$libdir/floatfile",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
