@@ -1,0 +1,30 @@
+{
+  "latest": {
+    "version": "1.0.2",
+    "description": "Logs relations used by SQL statements",
+    "long_description": "pg_relusage extension for PostgreSQL: discover and log the relations used in your statements",
+    "homepage": "https://github.com/adept/pg_relusage",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Dmitry Astapov <dastapov@gmail.com>"
+    ],
+    "keywords": [
+      "logging",
+      "log",
+      "usage"
+    ],
+    "repository": {
+      "url": "https://github.com/adept/pg_relusage"
+    },
+    "ref": "v1.0.2",
+    "readme": "https://raw.githubusercontent.com/adept/pg_relusage/v1.0.2/README.md",
+    "control": {
+      "pg_relusage": {
+        "default_version": "1.0.2",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

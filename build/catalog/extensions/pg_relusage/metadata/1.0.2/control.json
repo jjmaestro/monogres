@@ -1,0 +1,9 @@
+{
+  "pg_relusage": {
+    "comment": "Logs relations used by SQL statements",
+    "default_version": "1.0.2",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "pg_relusage extension for PostgreSQL: discover and log the relations used in your statements",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/adept/pg_relusage"
+    },
+    "version": "1.0.2"
+  }
+}

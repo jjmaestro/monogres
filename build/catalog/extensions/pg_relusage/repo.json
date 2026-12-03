@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "adept",
+      "name": "pg_relusage",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.0.2": {
+      "tag": "v1.0.2",
+      "tag_dir": "1.0.2",
+      "sha256": "7e6787c2b1f61f174583d37e7142748ccbb9502e044fb6eff888c9b8f3481f8f"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.0.2": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_relusage"
+        ],
+        "preload": [
+          "pg_relusage"
+        ]
+      }
+    }
+  }
+}
