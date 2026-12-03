@@ -1,0 +1,29 @@
+{
+  "latest": {
+    "version": "1.3.0",
+    "description": "numeral datatypes extension",
+    "long_description": "Textual numeric datatypes for PostgreSQL",
+    "homepage": "https://github.com/df7cb/postgresql-numeral",
+    "license": "GPL-2.0-or-later",
+    "keywords": [
+      "datatype",
+      "german",
+      "numeral",
+      "postgresql",
+      "roman"
+    ],
+    "repository": {
+      "url": "https://github.com/df7cb/postgresql-numeral"
+    },
+    "ref": "v1.3",
+    "readme": "https://raw.githubusercontent.com/df7cb/postgresql-numeral/v1.3/README.md",
+    "control": {
+      "numeral": {
+        "default_version": "1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+From 53e1ae2ea25dd31b770655c222d385f7b13a5060 Mon Sep 17 00:00:00 2001
+From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 01:10:00 +0000
+Subject: [PATCH] patch: run flex and bison through $(FLEX) and $(BISON)
+
+The Makefile generates the numeral, zahl and roman scanners and parsers
+with the literal commands `flex` and `bison`. PGXS already carries both
+tools as make variables, FLEX and BISON, which PostgreSQL's own
+configure resolved; a build that provides them only that way (and has
+no flex or bison binary on PATH) dies with `flex: not found` here.
+
+Use the variables. On a host with flex and bison on PATH nothing
+changes: PostgreSQL's configure found them there.
+---
+ Makefile | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 1f646d4..dfd48af 100644
+--- a/Makefile
++++ b/Makefile
+@@ -22,14 +22,14 @@ endif
+ numeral.o: numeral.c numeral.h
+ 
+ %.yy.c: %.l
+-	flex -o $@ $<
++	$(FLEX) -o $@ $<
+ 
+ numerallexer.yy.o: numeral.h numeralparser.tab.c # actually numeralparser.tab.h
+ zahllexer.yy.o: numeral.h zahlparser.tab.c # actually zahlparser.tab.h
+ romanlexer.yy.o: numeral.h romanparser.tab.c # actually romanparser.tab.h
+ 
+ %.tab.c: %.y
+-	bison -d $<
++	$(BISON) -d $<
+ 
+ numeralparser.tab.o: numeral.h
+ zahlparser.tab.o: numeral.h
+-- 
+2.47.3
+
