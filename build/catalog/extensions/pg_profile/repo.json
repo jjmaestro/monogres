@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{upstream_version}",
+      "gh_org": "zubkov-andrei",
+      "name": "pg_profile",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{tag}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "4.16.0": {
+      "upstream_version": "4.16",
+      "sha256": "a3f8e8cffdb6b79b2779c5067384f8211804079f164947702dcd2ec1d218f16b"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "4.16.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "dblink"
+      ],
+      "smoke": {
+        "extensions": [
+          "pg_profile"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}

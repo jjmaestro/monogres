@@ -1,0 +1,14 @@
+{
+  "latest": {
+    "version": "4.16.0",
+    "description": "Postgres historic workload reports",
+    "long_description": "Postgres historic workload reports",
+    "homepage": "https://github.com/zubkov-andrei/pg_profile",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/zubkov-andrei/pg_profile"
+    },
+    "ref": "4.16",
+    "readme": "https://raw.githubusercontent.com/zubkov-andrei/pg_profile/4.16/README.md"
+  }
+}

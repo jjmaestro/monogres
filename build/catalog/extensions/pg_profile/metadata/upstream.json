@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Postgres historic workload reports",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/zubkov-andrei/pg_profile"
+    },
+    "version": "4.16.0"
+  }
+}

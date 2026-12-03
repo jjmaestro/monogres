@@ -146,6 +146,7 @@
     "pg_net",
     "pg_partman",
     "pg_permissions",
+    "pg_profile",
     "pg_qualstats",
     "pg_readonly",
     "pg_relusage",
