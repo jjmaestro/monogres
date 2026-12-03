@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "pgbigm",
+      "name": "pg_bigm",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.2.20261118": {
+      "upstream_version": "1.2-20261118",
+      "sha256": "7bd01796351ade57f8faad1587be27cfaa0a5785f3d6cadc36631a4abaa0ec09"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.2.20261118": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_bigm"
+        ]
+      }
+    }
+  }
+}

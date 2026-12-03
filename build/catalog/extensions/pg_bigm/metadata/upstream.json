@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "The pg_bigm module provides full text search capability in PostgreSQL. This module allows a user to create 2-gram (bigram) index for faster full text search.",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/pgbigm/pg_bigm"
+    },
+    "version": "1.2.20261118"
+  }
+}

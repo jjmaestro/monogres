@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.2.20261118",
+    "description": "text similarity measurement and index searching based on bigrams",
+    "long_description": "The pg_bigm module provides full text search capability in PostgreSQL. This module allows a user to create 2-gram (bigram) index for faster full text search.",
+    "homepage": "https://github.com/pgbigm/pg_bigm",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/pgbigm/pg_bigm"
+    },
+    "ref": "v1.2-20261118",
+    "readme": "https://raw.githubusercontent.com/pgbigm/pg_bigm/v1.2-20261118/README.md",
+    "control": {
+      "pg_bigm": {
+        "default_version": "1.2",
+        "module_pathname": "$libdir/pg_bigm",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
