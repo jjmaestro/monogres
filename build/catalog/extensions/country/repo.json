@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "sources": {
+    "pgxn": {
+      "name": "country",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://api.pgxn.org/dist/{name}/{version}/{name}-{version}.zip"
+    }
+  },
+  "versions": {
+    "0.0.4": {
+      "sha256": "0ada1588cffb7b88c5a84dfd3387d1ff675493cd36c4db3b277e0f05d3994d20"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.0.4": ">=16"
+      }
+    }
+  }
+}

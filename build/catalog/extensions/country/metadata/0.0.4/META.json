@@ -1,0 +1,40 @@
+{
+  "abstract": "Enumerable country list, stored in a single-byte, fixed-length type.",
+  "description": "This extnesion effectively provides a country list as an enumerable one-byte integer, ideal for analytics workloads.  The country list will be updated as needed.",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "adjustgmbh"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "country",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "10.0.0"
+      }
+    }
+  },
+  "provides": {
+    "country": {
+      "abstract": "Enumerable country list, stored in a single-byte, fixed-length type.",
+      "file": "sql/country.sql",
+      "version": "0.0.4"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/adjust/pg-country/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/adjust/pg-country.git",
+      "web": "http://github.com/adjust/pg-country"
+    }
+  },
+  "version": "0.0.4"
+}

@@ -1,0 +1,27 @@
+{
+  "latest": {
+    "version": "0.0.4",
+    "description": "my awesome extension",
+    "long_description": "country type for postgres",
+    "homepage": "https://github.com/adjust/pg-country",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "adjustgmbh"
+    ],
+    "keywords": [
+      "adjust-kpis-team",
+      "adjust-pg-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/adjust/pg-country"
+    },
+    "control": {
+      "country": {
+        "default_version": "0.0.4",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

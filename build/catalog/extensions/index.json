@@ -84,6 +84,7 @@
     "collection",
     "colnames",
     "count_distinct",
+    "country",
     "credcheck",
     "cryptint",
     "db_info",
