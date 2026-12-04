@@ -115,6 +115,7 @@
     "periods",
     "permuteseq",
     "pg_auditor",
+    "pg_auth_mon",
     "pg_background",
     "pg_bulkload",
     "pg_cron",

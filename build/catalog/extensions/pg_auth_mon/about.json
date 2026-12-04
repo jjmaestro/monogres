@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "5.0.0",
+    "description": "monitor connection attempts per user",
+    "long_description": "Postgres extension for monitoring client authentication attempts",
+    "homepage": "https://github.com/RafiaSabih/pg_auth_mon",
+    "license": "MIT",
+    "repository": {
+      "url": "https://github.com/RafiaSabih/pg_auth_mon"
+    },
+    "ref": "v5.0",
+    "readme": "https://raw.githubusercontent.com/RafiaSabih/pg_auth_mon/v5.0/README.md",
+    "control": {
+      "pg_auth_mon": {
+        "default_version": "1.1",
+        "module_pathname": "$libdir/pg_auth_mon",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
