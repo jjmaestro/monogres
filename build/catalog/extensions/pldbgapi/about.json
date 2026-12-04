@@ -4,6 +4,7 @@
     "description": "server-side support for debugging PL/pgSQL functions",
     "long_description": "Procedural Language Debugger Plugin for PostgreSQL and EDB Postgres Advanced Server",
     "homepage": "https://github.com/EnterpriseDB/pldebugger",
+    "license": "Artistic-2.0",
     "repository": {
       "url": "https://github.com/EnterpriseDB/pldebugger"
     },
