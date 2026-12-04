@@ -20,6 +20,17 @@
       "postgres": {
         "1.4.1": ">=16"
       }
+    },
+    "test_ext": {
+      "requires": [
+        "dblink"
+      ],
+      "smoke": {
+        "extensions": [
+          "pg_jobmon"
+        ],
+        "cascade": true
+      }
     }
   }
 }
