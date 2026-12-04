@@ -121,6 +121,7 @@
     "pg_cron",
     "pg_dbms_job",
     "pg_dirtyread",
+    "pg_failover_slots",
     "pg_financial",
     "pg_fkpart",
     "pg_graphql",

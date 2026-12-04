@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "EnterpriseDB",
+      "name": "pg_failover_slots",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.2.1": {
+      "sha256": "7d6cb5792e91eb147d2ab10a6c45dc27aee59e7f20335640abbc3719fe37ebf3"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.2.1": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [],
+        "preload": [
+          "pg_failover_slots"
+        ]
+      }
+    }
+  }
+}
