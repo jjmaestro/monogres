@@ -4,6 +4,7 @@
     "description": "Pre Prepare your Statement server side",
     "long_description": "PostgreSQL prepare statements made pooling friendly",
     "homepage": "http://preprepare.projects.postgresql.org/README.html",
+    "license": "PostgreSQL",
     "repository": {
       "url": "https://github.com/dimitri/preprepare"
     },
