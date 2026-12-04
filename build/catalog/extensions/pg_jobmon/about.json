@@ -4,7 +4,7 @@
     "description": "Extension for logging and monitoring functions in PostgreSQL",
     "long_description": "PostgreSQL extension which provides persistent logging within transactions and functions.",
     "homepage": "https://omniti.com",
-    "license": "postgresql",
+    "license": "PostgreSQL",
     "maintainers": [
       "Robert Treat <rob@xzilla.net>",
       "Keith Fiske <keith@keithf4.com>"
