@@ -128,6 +128,7 @@
     "pg_ivm",
     "pg_json_utils",
     "pg_jsonschema",
+    "pg_kpart",
     "pg_net",
     "pg_partman",
     "pg_permissions",

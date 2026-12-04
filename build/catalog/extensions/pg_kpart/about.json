@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "2.0.0",
+    "description": "Reject queries that scan all partitions without using the partition key",
+    "long_description": "Reject queries that scan all partitions without using the partition key",
+    "homepage": "https://github.com/HexaCluster/pg_kpart",
+    "license": "ISC",
+    "repository": {
+      "url": "https://github.com/HexaCluster/pg_kpart"
+    },
+    "ref": "v2.0",
+    "readme": "https://raw.githubusercontent.com/HexaCluster/pg_kpart/v2.0/README.md",
+    "control": {
+      "pg_kpart": {
+        "default_version": "2.0",
+        "module_pathname": "$libdir/pg_kpart",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

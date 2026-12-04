@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "HexaCluster",
+      "name": "pg_kpart",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.0.0": {
+      "upstream_version": "2.0",
+      "sha256": "e30af708373b8b3cf5aef013bd038cd88c939fc7eae056edc638af7111cf4f04"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.0.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_kpart"
+        ],
+        "preload": [
+          "pg_kpart"
+        ]
+      }
+    }
+  }
+}

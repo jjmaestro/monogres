@@ -1,0 +1,10 @@
+{
+  "pg_kpart": {
+    "comment": "Reject queries that scan all partitions without using the partition key",
+    "default_version": "2.0",
+    "module_pathname": "$libdir/pg_kpart",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}
