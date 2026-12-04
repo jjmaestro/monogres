@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "omniti-labs",
+      "name": "pg_jobmon",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.4.1": {
+      "sha256": "1dcd190107dded06a53703c2034f8e79d5f9d20e6338edfb4593a8e9a01c2c49"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.4.1": ">=16"
+      }
+    }
+  }
+}

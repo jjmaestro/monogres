@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension which provides persistent logging within transactions and functions.",
+      "homepage": "https://omniti.com",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [
+        "autonomous-transactions",
+        "postgresql",
+        "stored-procedures"
+      ],
+      "url": "https://github.com/omniti-labs/pg_jobmon"
+    },
+    "version": "1.4.1"
+  }
+}

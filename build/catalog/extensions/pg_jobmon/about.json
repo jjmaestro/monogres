@@ -1,0 +1,45 @@
+{
+  "latest": {
+    "version": "1.4.1",
+    "description": "Extension for logging and monitoring functions in PostgreSQL",
+    "long_description": "PostgreSQL extension which provides persistent logging within transactions and functions.",
+    "homepage": "https://omniti.com",
+    "license": "postgresql",
+    "maintainers": [
+      "Robert Treat <rob@xzilla.net>",
+      "Keith Fiske <keith@keithf4.com>"
+    ],
+    "keywords": [
+      "function",
+      "functions",
+      "function logging",
+      "function monitoring",
+      "job",
+      "jobs",
+      "job logging",
+      "job monitoring",
+      "log",
+      "logging",
+      "monitoring",
+      "autonomous transactions",
+      "postgresql",
+      "stored-procedures"
+    ],
+    "repository": {
+      "url": "https://github.com/omniti-labs/pg_jobmon"
+    },
+    "ref": "v1.4.1",
+    "readme": "https://raw.githubusercontent.com/omniti-labs/pg_jobmon/v1.4.1/README.md",
+    "control": {
+      "pg_jobmon": {
+        "default_version": "1.4.1",
+        "requires": [
+          "dblink"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

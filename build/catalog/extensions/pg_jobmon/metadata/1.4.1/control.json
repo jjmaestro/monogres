@@ -1,0 +1,12 @@
+{
+  "pg_jobmon": {
+    "comment": "Extension for logging and monitoring functions in PostgreSQL",
+    "default_version": "1.4.1",
+    "relocatable": false,
+    "requires": [
+      "dblink"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
+}
