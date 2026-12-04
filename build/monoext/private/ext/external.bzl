@@ -174,8 +174,8 @@ def _pg_build(
     sysroot paths. `remap_paths` (`{file: {from: to}}`) remaps sysroot-script
     paths, except on the cmake path. `exec_properties` goes to the build action:
     `{"size": "large"}` asks Buildbarn for a large worker. It is rendered only
-    where an extension declares it, so every other extension's BUILD file, and
-    its actions' cache keys, stay as they were.
+    where `monoext.exec_properties` names the extension, so every other
+    extension's BUILD file, and its actions' cache keys, stay as they were.
 
     The source tree is the download_archives `:dir`, a tree artifact keyed on
     the archive and the patches it was made from, so the build action is re-run

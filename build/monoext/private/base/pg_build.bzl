@@ -639,7 +639,8 @@ def _pg_build_meson(
         auto_features,
         pg_base_version = None,
         sysroot_tar = None,
-        exec_sysroot_tar = None):
+        exec_sysroot_tar = None,
+        exec_properties = {}):
     pg_binaries = [
         "initdb",
         "postgres",
@@ -757,6 +758,7 @@ def _pg_build_meson(
         cross_compile = True,
         out_binaries = pg_binaries,
         out_data_dirs = out_data_dirs,
+        exec_properties = exec_properties,
     )))
 
     # Debug target. On failure rules_foreign_cc prints the path to the
@@ -775,7 +777,8 @@ def _pg_build_introspect(
         build_options,
         auto_features,
         sysroot_tar = None,
-        exec_sysroot_tar = None):
+        exec_sysroot_tar = None,
+        exec_properties = {}):
     meson_common_args = _meson_common_args(
         pg_src = pg_src,
         build_options = build_options,
@@ -799,6 +802,7 @@ def _pg_build_introspect(
         out_data_files = ["tar.json"],
         targets = ["introspect"],
         tags = ["manual"],
+        exec_properties = exec_properties,
     )))
 
     native.filegroup(
@@ -817,7 +821,8 @@ def pg_build(
         pg_base_version = None,
         sysroot_tar = None,
         exec_sysroot_tar = None,
-        extra_sources = {}):
+        extra_sources = {},
+        exec_properties = {}):
     """
     Generates a Bazel target to build Postgres with the Meson build system.
 
@@ -861,6 +866,9 @@ def pg_build(
             (the per-target BUILD files render the same kwargs for both build
             systems) and ignored: Meson builds consume a single source tree (no
             sibling-tarball merges). Flavors that need overlays are make-based.
+        exec_properties (dict): The `exec_properties` of the build and the
+            introspect actions, for a remote executor that routes on them
+            (`monoext.exec_properties`). Empty asks for nothing.
     """
 
     # buildifier: disable=unused-variable
@@ -875,6 +883,7 @@ def pg_build(
         pg_base_version,
         sysroot_tar,
         exec_sysroot_tar,
+        exec_properties,
     )
 
     _pg_build_introspect(
@@ -884,6 +893,7 @@ def pg_build(
         auto_features,
         sysroot_tar,
         exec_sysroot_tar,
+        exec_properties,
     )
 
     pg_template_variable_info(

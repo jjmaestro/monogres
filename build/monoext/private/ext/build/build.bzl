@@ -150,10 +150,11 @@ def ext_build(
             `metadata.remap_paths`.
         remap_paths_indent (int): Continuation indent for the rendered remap
             calls.
-        exec_properties (dict[str, str]): The extension's
-            `metadata.exec_properties`, the genrule's `exec_properties`: what a
-            remote executor routes the build on (`{"size": "large"}` asks
-            Buildbarn for a large worker). Empty for almost every extension.
+        exec_properties (dict[str, str]): What the root module's
+            `monoext.exec_properties` asks for this extension, the genrule's
+            `exec_properties`: what a remote executor routes the build on
+            (`{"size": "large"}` asks Buildbarn for a large worker). Empty for
+            every extension no tag names.
         emit_introspect (bool): If `True`, stage the test-introspect parser and
             emit a `<name>.tests.json` output; the build system's
             `compile_extension` runs `$EXT_INTROSPECT` at the end to discover

@@ -283,7 +283,8 @@ def _pg_build_make_genrule(
         introspect_synth_script,
         antlr_cpp_runtime_srcs,
         antlr_jar,
-        debug):
+        debug,
+        exec_properties = {}):
     srcs = [
         pg_src,
         # TARGET-config inputs: the per-PG sysroot tar (arch-select resolves to
@@ -1926,6 +1927,7 @@ PY_SHIM_EOF
         outs = [tar_file, log_file, introspect_json_file],
         cmd = cmd,
         tools = tools,
+        exec_properties = exec_properties,
         target_compatible_with = select({
             # bsdtar.exe doesn't support the flags we use.
             "@platforms//os:windows": ["@platforms//:incompatible"],
@@ -1972,7 +1974,8 @@ def pg_build_make(
         exec_sysroot_tar,
         extra_sources = {},
         auto_features = "disabled",
-        debug = False):
+        debug = False,
+        exec_properties = {}):
     """Build PostgreSQL with the autoconf+make build system.
 
     Translates the Meson-shaped `build_options` to autoconf `./configure` flags
@@ -2058,6 +2061,9 @@ def pg_build_make(
             not name is emitted `--with-X` rather than `--without-X`, which is
             what Meson does with the same value.
         debug (bool): If `True`, the build script enables `set -x`.
+        exec_properties (dict): The build action's `exec_properties`, for a
+            remote executor that routes on them (`monoext.exec_properties`).
+            Empty asks for nothing.
     """
 
     if not sysroot_tar or not exec_sysroot_tar:
@@ -2126,6 +2132,7 @@ def pg_build_make(
         antlr_cpp_runtime_srcs = antlr_cpp_runtime_srcs,
         antlr_jar = antlr_jar,
         debug = debug,
+        exec_properties = exec_properties,
     )
 
     # Binaries exposed as template variables by `_install_tree` so the

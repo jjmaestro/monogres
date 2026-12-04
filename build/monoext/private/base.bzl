@@ -321,7 +321,8 @@ def _build_entries(
         versions_deps,
         hub_name,
         layered_deps = {},
-        version_label_template = DEFAULT_TEMPLATE):
+        version_label_template = DEFAULT_TEMPLATE,
+        exec_properties = {}):
     """Build JSON-encoded `BaseEntry` values for base_repo, one per base version.
 
     Args:
@@ -336,6 +337,8 @@ def _build_entries(
             See `BaseEntry.new`.
         version_label_template: The template of the label each build appends to
             its PostgreSQL version (`extra_version`); see `version_label.bzl`.
+        exec_properties: The `exec_properties` of every build of this flavor
+            (`monoext.exec_properties`); empty asks for nothing.
 
     Returns:
         Dict of `{version: json_encoded_entry}`.
@@ -445,6 +448,7 @@ def _build_entries(
                 build_system = build_system,
                 pg_base_version = pg_base_version,
                 extra_sources = per_version_extras,
+                exec_properties = exec_properties,
             ))
 
         entry = _BaseSchema.BaseEntry.new(
@@ -466,7 +470,8 @@ def create_base(
         archs,
         build_repo = "monogres",
         layered_deps = {},
-        version_label_template = DEFAULT_TEMPLATE):
+        version_label_template = DEFAULT_TEMPLATE,
+        exec_properties = {}):
     """Create the base hub repo with build targets and introspect data.
 
     Must be called from a module extension context.
@@ -483,6 +488,8 @@ def create_base(
             them. See `BaseEntry.new`.
         version_label_template: The template of the label each build appends to
             its PostgreSQL version; see `version_label.bzl`.
+        exec_properties: The `exec_properties` of every build of this flavor
+            (`monoext.exec_properties`); empty asks for nothing.
     """
     flavor = base_data.flavor
     versions_deps = pkgs_result.versions_deps.get(flavor, {})
@@ -493,6 +500,7 @@ def create_base(
         hub_name,
         layered_deps,
         version_label_template = version_label_template,
+        exec_properties = exec_properties,
     )
 
     # `introspect_payload` supplies `option_sets` + the test-introspect attrs;

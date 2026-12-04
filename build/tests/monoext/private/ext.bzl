@@ -127,6 +127,46 @@ def _build_external_basic_test_impl(ctx):
 
 build_external_basic_test = unittest.make(_build_external_basic_test_impl)
 
+def _build_external_exec_properties_test_impl(ctx):
+    """`exec_properties` come from the tag map, never from catalog metadata."""
+    env = unittest.begin(ctx)
+
+    def entry(name, metadata = {}):
+        return _ExtSchema.ExtensionEntry.new(
+            ext_versions = ["1.0.0"],
+            is_contrib = False,
+            metadata = metadata,
+            source_repo = "pg_ext_src--" + name,
+            lock = "@pg_ext_src--%s//:lock.json" % name,
+        )
+
+    entries = _Ext._build_external(
+        {
+            "big": entry("big"),
+            "plain": entry("plain", {"exec_properties": {"size": "large"}}),
+        },
+        {},
+        base_versions = ["18.1"],
+        base_flavor = "postgres",
+        hub_name = "pg_ext",
+        exec_properties = {"absent": {"x": "y"}, "big": {"size": "large"}},
+    )
+
+    def decoded(name):
+        d = json.decode(entries[name])
+        d["lock"] = {}
+        return _ExtSchema.ExtExternalEntry.from_dict(d)
+
+    asserts.equals(env, {"size": "large"}, decoded("big").exec_properties)
+    asserts.equals(env, {}, decoded("plain").exec_properties)
+    asserts.equals(env, ["big", "plain"], sorted(entries))
+
+    return unittest.end(env)
+
+build_external_exec_properties_test = unittest.make(
+    _build_external_exec_properties_test_impl,
+)
+
 def _build_external_compatible_with_filters_test_impl(ctx):
     """`compatible_with` metadata filters the PG versions listed per ext_version."""
     env = unittest.begin(ctx)
@@ -471,6 +511,7 @@ TEST_SUITE_TESTS = dict(
     declare_build_data_shared = declare_build_data_shared_test,
     build_external_basic = build_external_basic_test,
     build_external_compatible_with_filters = build_external_compatible_with_filters_test,
+    build_external_exec_properties = build_external_exec_properties_test,
     build_external_no_deps_gives_empty_deps = build_external_no_deps_gives_empty_deps_test,
 )
 

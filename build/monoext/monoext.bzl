@@ -19,6 +19,11 @@ The `name` attribute drives all derived repo names:
   - `@{name}_ext`: extensions hub repo (only when `extensions` is set).
   - `@{name}_pkgs`: shared package dependency pool.
 
+Two more tags apply to every hub and count only in the root module:
+`monoext.version_label` (what each server appends to its version) and
+`monoext.exec_properties` (what the remote executor is asked for, per flavor and
+per extension build).
+
 Internal repos:
   - `@{name}_src`: base source index repo (lazy per-version downloads).
   - `@{name}_src-{v}`: per-version base source (download_archives
@@ -35,6 +40,7 @@ load("//monoext/private:ext.bzl", "create_ext", "create_ext_src")
 load("//monoext/private:pkgs.bzl", "create_pkgs")
 load("//monoext/private:repo_names.bzl", "repo_names")
 load("//monoext/private/apt:apt_lock.bzl", "SNAPSHOT", _AptLock = "apt_lock")
+load("//monoext/private/base/build_options:flavors.bzl", "FLAVORS")
 load("//monoext/private/base/build_options:version_label.bzl", "DEFAULT_TEMPLATE")
 load("//platforms:targets.bzl", "ARCHS")
 
@@ -79,7 +85,8 @@ def create_monogres(
         build_repo = "monogres",
         crates_declared = None,
         data_declared = None,
-        version_label_template = DEFAULT_TEMPLATE):
+        version_label_template = DEFAULT_TEMPLATE,
+        exec_properties = None):
     """Creates the full monogres repo ecosystem.
 
     This is the public API for creating monogres-managed repos. It can be called
@@ -106,10 +113,15 @@ def create_monogres(
         version_label_template: The template of the label each PostgreSQL build
             appends to its version (`psql (18.7 (PostgreSQL full))`). See
             `version_label.bzl`.
+        exec_properties: What the remote executor is asked for, as
+            `_exec_properties` returns it: `flavors` maps a flavor to the
+            `exec_properties` of its builds, `extensions` an extension to those
+            of its build. `None` asks for nothing.
 
     Returns:
         List of created repo names (for `root_module_direct_deps`).
     """
+    exec_properties = exec_properties or _NO_EXEC_PROPERTIES
     pkgs_name = repo_names.pkgs_hub(name)
     ext_name = repo_names.ext_hub(name)
 
@@ -168,6 +180,7 @@ def create_monogres(
         build_repo = build_repo,
         layered_deps = layered_deps,
         version_label_template = version_label_template,
+        exec_properties = exec_properties.flavors.get(base_data.flavor, {}),
     )
 
     repos = [name, pkgs_name]
@@ -191,6 +204,7 @@ def create_monogres(
             pgrx_crates = ext_data.pgrx_crates,
             build_repo = build_repo,
             layered_deps = layered_deps,
+            exec_properties = exec_properties.extensions,
         )
         repos.append(ext_name)
 
@@ -216,10 +230,48 @@ def _version_label_template(ctx):
             template = tags[0].template
     return template if template != None else DEFAULT_TEMPLATE
 
+_NO_EXEC_PROPERTIES = struct(flavors = {}, extensions = {})
+
+def _exec_properties(ctx):
+    """What the root module asks the remote executor for, per build.
+
+    Only the root module's `exec_properties` tags count: which worker runs a
+    build is the product's choice, as its remote executor is, so a dependency's
+    tags are ignored. They apply to every hub, monogres's own included, for the
+    reason `_version_label_template` gives.
+
+    Returns:
+        `struct(flavors = {flavor: properties}, extensions = {name:
+        properties})`.
+    """
+    flavors = {}
+    extensions = {}
+    for module in ctx.modules:
+        if not module.is_root:
+            continue
+        for tag in module.tags.exec_properties:
+            if not tag.flavors and not tag.extensions:
+                fail("monoext.exec_properties: name flavors, extensions or both")
+            for flavor in tag.flavors:
+                if flavor not in FLAVORS:
+                    fail("monoext.exec_properties: unknown flavor %r (known: %s)" % (
+                        flavor,
+                        ", ".join(sorted(FLAVORS)),
+                    ))
+                if flavor in flavors:
+                    fail("monoext.exec_properties: flavor %r named twice" % flavor)
+                flavors[flavor] = dict(tag.properties)
+            for name in tag.extensions:
+                if name in extensions:
+                    fail("monoext.exec_properties: extension %r named twice" % name)
+                extensions[name] = dict(tag.properties)
+    return struct(flavors = flavors, extensions = extensions)
+
 def _monoext_impl(ctx):
     direct_deps = []
     seen = {}
     version_label_template = _version_label_template(ctx)
+    exec_properties = _exec_properties(ctx)
 
     # The crate pool, shared by every hub this evaluation creates: a crate
     # release is the same artifact whichever flavor pins it. The build data
@@ -254,6 +306,7 @@ def _monoext_impl(ctx):
                 crates_declared = crates_declared,
                 data_declared = data_declared,
                 version_label_template = version_label_template,
+                exec_properties = exec_properties,
             )
 
     return ctx.extension_metadata(
@@ -288,9 +341,36 @@ _version_label_tag = tag_class(
     ),
 )
 
+_exec_properties_tag = tag_class(
+    doc = """What the remote executor is asked for, per build.
+
+    `properties` become the `exec_properties` of the build actions of every
+    flavor in `flavors` (each version and option set, its test build too) and
+    of every extension in `extensions`, in every hub, for a remote executor
+    that routes on them. Only the root module's tags count, and a flavor or an
+    extension is named once across them. Builds no tag names ask for nothing.
+
+        monoext.exec_properties(
+            flavors = ["postgres"],
+            extensions = ["vectors"],
+            properties = {"size": "large"},
+        )
+    """,
+    attrs = dict(
+        flavors = attr.string_list(
+            doc = "Catalog flavor names (`postgres`, `babelfish`, ...).",
+        ),
+        extensions = attr.string_list(
+            doc = "Extension catalog names; one a hub lacks is ignored there.",
+        ),
+        properties = attr.string_dict(mandatory = True),
+    ),
+)
+
 monoext = module_extension(
     implementation = _monoext_impl,
     tag_classes = dict(
+        exec_properties = _exec_properties_tag,
         monogres = _monogres_tag,
         version_label = _version_label_tag,
     ),

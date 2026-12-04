@@ -119,7 +119,8 @@ def _base_target_init(
         build_system = "meson",
         pg_base_version = None,
         extra_sources = {},
-        test_build_options = {}):
+        test_build_options = {},
+        exec_properties = {}):
     return struct(
         artifact = artifact,
         auto_features = auto_features,
@@ -133,6 +134,7 @@ def _base_target_init(
         build_system = build_system,
         pg_base_version = pg_base_version or version,
         extra_sources = extra_sources,
+        exec_properties = exec_properties,
     )
 
 def _base_target_new(
@@ -145,7 +147,8 @@ def _base_target_new(
         build_system = "meson",
         pg_base_version = None,
         extra_sources = {},
-        test_build_options = {}):
+        test_build_options = {},
+        exec_properties = {}):
     """Constructs a `BaseTarget`.
 
     Derives hub-rooted artifact, introspect, deps, and source labels from the
@@ -179,6 +182,9 @@ def _base_target_new(
             sibling build (`{version}/{option_set}/test/`), i.e. `build_options`
             plus the `_TEST_OVERLAY` (tap_tests, ...). Empty `{}` when the
             caller does not render a test variant.
+        exec_properties: Dict of the build actions' `exec_properties`, for a
+            remote executor that routes on them (`monoext.exec_properties`); the
+            production and the test build alike. Empty `{}` asks for nothing.
 
     Returns:
         A `BaseTarget` struct.
@@ -202,6 +208,7 @@ def _base_target_new(
         build_system = build_system,
         pg_base_version = pg_base_version,
         extra_sources = extra_sources,
+        exec_properties = exec_properties,
     )
 
 def _base_target_from_dict(d):
@@ -219,6 +226,7 @@ def _base_target_from_dict(d):
         build_system = d.get("build_system", "meson"),
         pg_base_version = d.get("pg_base_version", d["version"]),
         extra_sources = d.get("extra_sources", {}),
+        exec_properties = d.get("exec_properties", {}),
     )
 
 def _base_entry_init(

@@ -617,7 +617,7 @@ def pgrx_build(
             `metadata.remap_paths`, applied to the sysroot's `usr/bin/<file>`
             scripts exactly as in the PGXS path.
         exec_properties (dict[str, str]): The build action's `exec_properties`,
-            from `metadata.exec_properties` (see `ext_build`).
+            from `monoext.exec_properties` (see `ext_build`).
         debug (bool): If `True`, `set -x` the action.
     """
     ext_build(

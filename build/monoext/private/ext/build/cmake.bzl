@@ -203,7 +203,7 @@ def cmake_build(
             scripts exactly as in the PGXS path (the dispatch splats one arg
             dict into either rule). No in-tree cmake extension declares it.
         exec_properties (dict[str, str]): The build action's `exec_properties`,
-            from `metadata.exec_properties` (see `ext_build`).
+            from `monoext.exec_properties` (see `ext_build`).
         debug (bool): If `True`, `set -x` the action.
     """
     ext_build(

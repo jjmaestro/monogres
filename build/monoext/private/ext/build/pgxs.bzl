@@ -619,7 +619,7 @@ def pgxs_build(
             build steps that read those baked paths verbatim. Empty for
             extensions that declare none.
         exec_properties (dict[str, str]): The build action's `exec_properties`,
-            from `metadata.exec_properties` (see `ext_build`).
+            from `monoext.exec_properties` (see `ext_build`).
         debug (bool): If `True`, prints a debug message for each command
             executed.
     """

@@ -109,11 +109,13 @@ def _base_target_roundtrip_test_impl(ctx):
         auto_features = "disabled",
         build_options = {"libdir": "lib"},
         version_deps = _make_version_deps(),
+        exec_properties = {"size": "large"},
     )
     decoded = _BaseSchema.BaseTarget.from_dict(
         json.decode(json.encode(original)),
     )
     asserts.equals(env, original, decoded)
+    asserts.equals(env, {"size": "large"}, decoded.exec_properties)
     asserts.equals(
         env,
         "@pg//18.1/deps/buildtime:sysroot",

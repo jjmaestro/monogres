@@ -563,7 +563,13 @@ def create_ext_src(
         pgrx_crates = pgrx_crates,
     )
 
-def _build_external(extensions, versions_deps, base_versions, base_flavor, hub_name):
+def _build_external(
+        extensions,
+        versions_deps,
+        base_versions,
+        base_flavor,
+        hub_name,
+        exec_properties = {}):
     """Builds JSON-encoded `ExtExternalEntry` values for ext_repo.
 
     `hub_name` is used to pre-qualify all `@{hub_name}//{ext}/{ext_v}/...` alias
@@ -571,6 +577,10 @@ def _build_external(extensions, versions_deps, base_versions, base_flavor, hub_n
     `source.{dir,files}`, `deps.*`) and each `ExtSource` before the JSON
     boundary. The repo rule in `ext/hub.bzl` then renders consumers straight
     from the schema without ever reading its apparent name.
+
+    `exec_properties` maps an extension name to its build action's
+    `exec_properties` (`monoext.exec_properties`); one it does not name asks for
+    nothing.
     """
     entries = {}
 
@@ -605,7 +615,7 @@ def _build_external(extensions, versions_deps, base_versions, base_flavor, hub_n
             build_system = metadata.get("build_system", "pgxs"),
             build_args = metadata.get("build_args", []),
             remap_paths = metadata.get("remap_paths", {}),
-            exec_properties = metadata.get("exec_properties", {}),
+            exec_properties = exec_properties.get(name, {}),
             crate_dir = metadata.get("crate_dir", ""),
             sql_source = metadata.get("sql_source", ""),
             build_data = ext.build_data,
@@ -694,7 +704,8 @@ def create_ext(
         pgrx_crates = {},
         build_repo = "monogres",
         layered_deps = {},
-        about = None):
+        about = None,
+        exec_properties = {}):
     """Build entries and create the extensions hub repo.
 
     Sources must already be instantiated via `create_ext_src`; this function
@@ -728,6 +739,8 @@ def create_ext(
         about: `struct(flavor, extensions, contrib)` from `read_about`: what the
             catalog says about the flavor and each extension, re-exposed from
             the hub's `all.bzl`. `None` renders empty dicts.
+        exec_properties: `{extension name: exec_properties}` for the build
+            actions of the extensions named (`monoext.exec_properties`).
     """
     external = {n: e for n, e in extensions.items() if not e.is_contrib}
     contrib = {n: e for n, e in extensions.items() if e.is_contrib}
@@ -740,6 +753,7 @@ def create_ext(
         base_versions,
         base_flavor,
         hub_name,
+        exec_properties = exec_properties,
     )
 
     entries |= _build_contrib(

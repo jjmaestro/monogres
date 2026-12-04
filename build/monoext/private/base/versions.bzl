@@ -157,6 +157,13 @@ def _option_set_build(
     if target.extra_sources:
         extras_kwargs["extra_sources"] = target.extra_sources
 
+    # What the remote executor is asked for (`monoext.exec_properties`), on the
+    # production and the test build alike. Rendered only when asked for, so a
+    # flavor no tag names keeps its BUILD files, and its action keys, as they
+    # were.
+    if target.exec_properties:
+        extras_kwargs["exec_properties"] = target.exec_properties
+
     if target.build_system == "make":
         # Make-based path: `pg_build_make` is a hand-rolled genrule that runs
         # `./configure && make TARGET && make INSTALL_TARGET DESTDIR=...`.

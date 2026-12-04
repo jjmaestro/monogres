@@ -349,7 +349,7 @@ def _ext_external_entry_new(
         remap_paths: `{file: {from: to}}` substitutions the build applies to the
             sysroot's `usr/bin/<file>` scripts.
         exec_properties: The build action's `exec_properties` (e.g. `{"size":
-            "large"}`), from `metadata.exec_properties`.
+            "large"}`), from the root module's `monoext.exec_properties`.
         crate_dir: The pgrx extension crate's directory below the source root,
             for a cargo workspace; empty when the crate is the source root.
         sql_source: Path below the source root of the SQL upstream ships already

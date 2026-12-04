@@ -56,7 +56,7 @@ version_root_build_test = unittest.make(_version_root_build_test_impl)
 
 # --- option_set_build ------------------------------------------------------
 
-def _target(build_system = "meson"):
+def _target(build_system = "meson", exec_properties = {}):
     bt = _PkgsSchema.DepsInfo.new(
         packages = ["libssl-dev"],
         pkgs_labels = ["@pg_pkgs//deb/libssl-dev:libssl-dev"],
@@ -77,12 +77,13 @@ def _target(build_system = "meson"):
         build_options = {"libdir": "lib", "rpath": "false"},
         version_deps = _PkgsSchema.VersionDeps.new(buildtime = bt),
         build_system = build_system,
+        exec_properties = exec_properties,
     )
 
-def _build(build_system = "meson", **kwargs):
+def _build(build_system = "meson", exec_properties = {}, **kwargs):
     return _BaseVersions._option_set_build(
         build_repo = "monogres",
-        target = _target(build_system),
+        target = _target(build_system, exec_properties),
         source_repo = "pg_src",
         version = "18.1",
         option_set = "full",
@@ -232,6 +233,35 @@ option_set_build_make_test_variant_test = unittest.make(
     _option_set_build_make_test_variant_test_impl,
 )
 
+def _option_set_build_exec_properties_test_impl(ctx):
+    """`exec_properties` reaches every build, meson and make, test included."""
+    env = unittest.begin(ctx)
+
+    large = {"size": "large"}
+    for build_system in ("meson", "make"):
+        for build_options in (None, {"tap_tests": "enabled"}):
+            out = _build(
+                build_system = build_system,
+                exec_properties = large,
+                build_options = build_options,
+            )
+            asserts.true(env, "exec_properties = " in out, build_system)
+            asserts.true(env, '"size": "large"' in out, build_system)
+
+            # a target that asks for nothing renders nothing: its BUILD file,
+            # and its action keys, stay as they were
+            out = _build(
+                build_system = build_system,
+                build_options = build_options,
+            )
+            asserts.false(env, "exec_properties" in out, build_system)
+
+    return unittest.end(env)
+
+option_set_build_exec_properties_test = unittest.make(
+    _option_set_build_exec_properties_test_impl,
+)
+
 # --- src_build -------------------------------------------------------------
 
 def _src_build_test_impl(ctx):
@@ -326,6 +356,7 @@ TEST_SUITE_TESTS = dict(
     deps_kind_build_single_alias = deps_kind_build_single_alias_test,
     option_set_build = option_set_build_test,
     option_set_build_carve = option_set_build_carve_test,
+    option_set_build_exec_properties = option_set_build_exec_properties_test,
     option_set_build_make = option_set_build_make_test,
     option_set_build_make_test_variant = option_set_build_make_test_variant_test,
     option_set_build_test_variant = option_set_build_test_variant_test,
