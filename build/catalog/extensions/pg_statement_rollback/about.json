@@ -9,15 +9,6 @@
       "url": "https://github.com/HexaCluster/pg_statement_rollback"
     },
     "ref": "v1.6",
-    "readme": "https://raw.githubusercontent.com/HexaCluster/pg_statement_rollback/v1.6/README.md",
-    "control": {
-      "pg_statement_rollback": {
-        "default_version": "1.6.0",
-        "module_pathname": "$libdir/pg_stat_statement_rollback",
-        "superuser": true,
-        "trusted": false,
-        "relocatable": false
-      }
-    }
+    "readme": "https://raw.githubusercontent.com/HexaCluster/pg_statement_rollback/v1.6/README.md"
   }
 }
