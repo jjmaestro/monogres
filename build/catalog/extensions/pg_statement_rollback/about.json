@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.6.0",
+    "description": "pg_stat_statement_rollback - Server side rollback at statement level for PostgreSQL",
+    "long_description": "Server side rollback at statement level for PostgreSQL like Oracle or DB2",
+    "homepage": "https://github.com/HexaCluster/pg_statement_rollback",
+    "license": "ISC",
+    "repository": {
+      "url": "https://github.com/HexaCluster/pg_statement_rollback"
+    },
+    "ref": "v1.6",
+    "readme": "https://raw.githubusercontent.com/HexaCluster/pg_statement_rollback/v1.6/README.md",
+    "control": {
+      "pg_statement_rollback": {
+        "default_version": "1.6.0",
+        "module_pathname": "$libdir/pg_stat_statement_rollback",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}
