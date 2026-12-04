@@ -1,0 +1,9 @@
+{
+  "ddlx": {
+    "comment": "DDL eXtractor functions",
+    "default_version": "0.32",
+    "relocatable": false,
+    "superuser": false,
+    "trusted": false
+  }
+}

@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "0.32",
+    "version": "0.32.0",
     "description": "DDL eXtractor functions",
     "long_description": "DDL eXtractor functions for PostgreSQL (ddlx)",
     "homepage": "https://github.com/lacanoid/pgddl/wiki",

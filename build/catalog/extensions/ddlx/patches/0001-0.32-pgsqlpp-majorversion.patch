@@ -1,0 +1,36 @@
+From f3394216dc513f8b9a0825d25e3152277ae4e593 Mon Sep 17 00:00:00 2001
+From: Muhammad Siddique <muhammadsiddique-ongres@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 22:21:05 +0000
+Subject: [PATCH] patch: run pgsqlpp with $(PERL) and MAJORVERSION
+
+PGXS sets VERSION to the server's full version string, which may carry
+a vendor suffix in parentheses (for example '18.7 (HubGres
+postgres-full+1)'). The DATA_built rule puts it unquoted on a shell
+command line, so /bin/sh fails with 'syntax error: unexpected "("'.
+pgsqlpp only reads the major version from it (for 10 and later the minor
+is ignored), so MAJORVERSION gives the same result.
+
+pgsqlpp starts with #!/usr/bin/perl, which the hermetic build sandbox
+does not have; run it with $(PERL), the perl the build provides.
+---
+ Makefile | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 6736801..b6877f5 100644
+--- a/Makefile
++++ b/Makefile
+@@ -15,8 +15,8 @@ PGXS := $(shell $(PG_CONFIG) --pgxs)
+ include $(PGXS)
+ 
+ $(DATA_built): ${EXTENSION}.sql
+-	@echo "Building extension version" $(EXT_VERSION) "for Postgres version" $(VERSION)
+-	VERSION=${VERSION} ./bin/pgsqlpp $^ >$@
++	@echo "Building extension version" $(EXT_VERSION) "for Postgres version" $(MAJORVERSION)
++	VERSION=$(MAJORVERSION) $(PERL) ./bin/pgsqlpp $^ >$@
+ 
+ testall.sh:
+ 	pg_lsclusters -h | perl -ne '@_=split("\\s+",$$_); print "make PGPORT=$$_[2] PG_CONFIG=/usr/lib/postgresql/$$_[0]/bin/pg_config clean install installcheck\n";' > testall.sh
+-- 
+2.47.3
+

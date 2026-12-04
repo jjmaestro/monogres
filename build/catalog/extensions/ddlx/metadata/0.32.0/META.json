@@ -1,0 +1,52 @@
+{
+  "abstract": "DDL eXtractor Functions",
+  "description": "A set of SQL only functions for recreating DDL for objects in a database",
+  "generated_by": "Ziga Kranjec <ziga@ljudmila.org>",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "Ziga Kranjec <ziga@ljudmila.org>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "ddlx",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "PostgreSQL": "19.0.0"
+      },
+      "requires": {
+        "PostgreSQL": "9.1.0",
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "pgddl": {
+      "abstract": "DDL eXtractor Functions",
+      "docfile": "README.md",
+      "file": "ddlx.sql",
+      "version": "0.32.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/lacanoid/pgddl/issues"
+    },
+    "homepage": "https://github.com/lacanoid/pgddl/wiki",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/lacanoid/pgddl.git",
+      "web": "https://github.com/lacanoid/pgddl"
+    }
+  },
+  "tags": [
+    "administration",
+    "ddl",
+    "meta"
+  ],
+  "version": "0.32.0"
+}
