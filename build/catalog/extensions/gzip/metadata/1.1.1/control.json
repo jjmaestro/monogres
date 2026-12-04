@@ -1,0 +1,10 @@
+{
+  "gzip": {
+    "comment": "gzip and gunzip functions.",
+    "default_version": "1.0",
+    "module_pathname": "$libdir/gzip",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

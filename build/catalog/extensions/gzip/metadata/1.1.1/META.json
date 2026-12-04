@@ -1,0 +1,49 @@
+{
+  "abstract": "gzip compress/decompress functions",
+  "description": "compress a bytea to a compressed bytea or decompress same",
+  "generated_by": "Paul Ramsey",
+  "license": {
+    "mit": "http://en.wikipedia.org/wiki/MIT_License"
+  },
+  "maintainer": [
+    "Paul Ramsey <pramsey@cleverelephant.ca>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "gzip",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "gip": {
+      "abstract": "gzip functions",
+      "docfile": "README.md",
+      "file": "gip--1.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/pramsey/pgsql-gzip/issues"
+    },
+    "homepage": "https://github.com/pramsey/pgsql-gzip/",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/pramsey/pgsql-gzip.git",
+      "web": "https://github.com/pramsey/pgsql-gzip/"
+    }
+  },
+  "tags": [
+    "gzip",
+    "zlib",
+    "libz",
+    "gunzip"
+  ],
+  "version": "1.0.0"
+}

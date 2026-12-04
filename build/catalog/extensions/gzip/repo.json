@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "pramsey",
+      "name": "pgsql-gzip",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.1.1": {
+      "sha256": "f432cdcc73924b3a6c31a971739e6c7c2557feb16e7d0062d84b311614d36b24"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.1.1": ">=16"
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "zlib1g-dev"
+            ]
+          },
+          "13": {
+            "*": [
+              "zlib1g-dev"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "zlib1g"
+            ]
+          },
+          "13": {
+            "*": [
+              "zlib1g"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

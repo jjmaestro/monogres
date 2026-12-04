@@ -1,0 +1,32 @@
+{
+  "latest": {
+    "version": "1.1.1",
+    "description": "gzip and gunzip functions.",
+    "long_description": "Gzip compress and decompress for PostgreSQL",
+    "homepage": "https://github.com/pramsey/pgsql-gzip/",
+    "license": "MIT",
+    "maintainers": [
+      "Paul Ramsey <pramsey@cleverelephant.ca>"
+    ],
+    "keywords": [
+      "gzip",
+      "zlib",
+      "libz",
+      "gunzip"
+    ],
+    "repository": {
+      "url": "https://github.com/pramsey/pgsql-gzip"
+    },
+    "ref": "v1.1.1",
+    "readme": "https://raw.githubusercontent.com/pramsey/pgsql-gzip/v1.1.1/README.md",
+    "control": {
+      "gzip": {
+        "default_version": "1.0",
+        "module_pathname": "$libdir/gzip",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

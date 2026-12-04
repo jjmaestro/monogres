@@ -96,6 +96,7 @@
     "floatvec",
     "generate_date_series",
     "graph",
+    "gzip",
     "hll",
     "hostname",
     "hypopg",
