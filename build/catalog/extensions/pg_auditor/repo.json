@@ -23,6 +23,9 @@
       }
     },
     "test_ext": {
+      "requires": [
+        "hstore"
+      ],
       "smoke": {
         "cascade": true
       }
