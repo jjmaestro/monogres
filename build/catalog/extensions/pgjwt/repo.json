@@ -23,6 +23,9 @@
       }
     },
     "test_ext": {
+      "requires": [
+        "pgcrypto"
+      ],
       "smoke": {
         "cascade": true
       }
