@@ -1,0 +1,10 @@
+{
+  "pg_sorted_heap": {
+    "comment": "Sorted heap table AM with zone map scan pruning for PostgreSQL",
+    "default_version": "0.14.0",
+    "module_pathname": "$libdir/pg_sorted_heap",
+    "relocatable": false,
+    "superuser": false,
+    "trusted": false
+  }
+}

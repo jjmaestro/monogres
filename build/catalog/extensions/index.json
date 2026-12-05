@@ -145,6 +145,7 @@
     "pg_search",
     "pg_show_plans",
     "pg_similarity",
+    "pg_sorted_heap",
     "pg_squeeze",
     "pg_stat_kcache",
     "pg_stat_monitor",

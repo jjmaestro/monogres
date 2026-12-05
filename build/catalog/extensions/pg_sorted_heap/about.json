@@ -1,0 +1,34 @@
+{
+  "latest": {
+    "version": "0.14.0",
+    "description": "Sorted heap table AM with zone map scan pruning for PostgreSQL",
+    "long_description": "Sorted heap table AM for PostgreSQL with zone map scan pruning",
+    "homepage": "https://skuznetsov.github.io/pg_sorted_heap/",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Sergey Kuznetsov <pgsql@rigelstar.com>"
+    ],
+    "keywords": [
+      "table access method",
+      "sorted heap",
+      "zone maps",
+      "vector search",
+      "hnsw",
+      "graphrag"
+    ],
+    "repository": {
+      "url": "https://github.com/skuznetsov/pg_sorted_heap"
+    },
+    "ref": "v0.14.0",
+    "readme": "https://raw.githubusercontent.com/skuznetsov/pg_sorted_heap/v0.14.0/README.md",
+    "control": {
+      "pg_sorted_heap": {
+        "default_version": "0.14.0",
+        "module_pathname": "$libdir/pg_sorted_heap",
+        "superuser": false,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

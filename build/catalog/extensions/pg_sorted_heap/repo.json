@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "skuznetsov",
+      "name": "pg_sorted_heap",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.14.0": {
+      "sha256": "7f5d1daf98d0a153a60db2a65045b665c69a2d97415f8ad1b5d3e79493284838"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.14.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_sorted_heap"
+        ]
+      }
+    }
+  }
+}
