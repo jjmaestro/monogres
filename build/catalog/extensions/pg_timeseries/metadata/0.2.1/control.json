@@ -1,0 +1,14 @@
+{
+  "timeseries": {
+    "comment": "Convenience API for timeseries on Postgres",
+    "default_version": "0.2.1",
+    "module_pathname": "$libdir/timeseries",
+    "relocatable": false,
+    "requires": [
+      "pg_cron",
+      "pg_partman"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "latest": {
+    "version": "0.2.1",
+    "description": "Convenience API for timeseries on Postgres",
+    "long_description": "Simple and focused time-series tables for PostgreSQL",
+    "homepage": "https://github.com/ChuckHend/pg_timeseries",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Jason Petersen <jason@tembo.io>"
+    ],
+    "keywords": [
+      "time series",
+      "partition",
+      "retention"
+    ],
+    "repository": {
+      "url": "https://github.com/ChuckHend/pg_timeseries"
+    },
+    "ref": "v0.2.1",
+    "readme": "https://raw.githubusercontent.com/ChuckHend/pg_timeseries/v0.2.1/README.md",
+    "control": {
+      "timeseries": {
+        "default_version": "0.2.1",
+        "module_pathname": "$libdir/timeseries",
+        "requires": [
+          "pg_cron",
+          "pg_partman"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

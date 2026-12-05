@@ -154,6 +154,7 @@
     "pg_store_plans",
     "pg_textsearch",
     "pg_timeout",
+    "pg_timeseries",
     "pg_tle",
     "pg_track_optimizer",
     "pg_track_settings",

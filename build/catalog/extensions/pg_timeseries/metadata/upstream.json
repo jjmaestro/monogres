@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Simple and focused time-series tables for PostgreSQL",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/ChuckHend/pg_timeseries"
+    },
+    "version": "0.2.1"
+  }
+}
