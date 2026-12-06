@@ -98,6 +98,7 @@
     "generate_date_series",
     "graph",
     "gzip",
+    "hdr_histogram",
     "hll",
     "hostname",
     "hypopg",

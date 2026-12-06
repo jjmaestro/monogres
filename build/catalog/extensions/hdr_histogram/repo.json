@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "vovcke",
+      "name": "pg_hdr_histogram",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.0.0": {
+      "sha256": "a0eed61fad3f2cb6ebe26ee286de1f410524f6c9c1e19a1f4fdeebb3aa3ff833"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.0.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "hdr_histogram"
+        ]
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "zlib1g-dev"
+            ]
+          },
+          "13": {
+            "*": [
+              "zlib1g-dev"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "zlib1g"
+            ]
+          },
+          "13": {
+            "*": [
+              "zlib1g"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

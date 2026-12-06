@@ -1,0 +1,41 @@
+{
+  "abstract": "Bounded-error latency percentiles using HDR histograms",
+  "description": "Stores a serialized HdrHistogram as a first-class PostgreSQL type, with aggregates and scalar functions to build, merge and query bounded-error percentiles (p50 / p99 / p99.9) with lossless merge.",
+  "license": "mit",
+  "maintainer": "Vladimir Pavliv <vpavlivv@gmail.com>",
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "hdr_histogram",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "14.0.0"
+      }
+    }
+  },
+  "provides": {
+    "hdr_histogram": {
+      "abstract": "Bounded-error latency percentiles using HDR histograms",
+      "file": "hdr_histogram--1.0.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/vovcke/pg_hdr_histogram.git",
+      "web": "https://github.com/vovcke/pg_hdr_histogram"
+    }
+  },
+  "tags": [
+    "histogram",
+    "percentile",
+    "latency",
+    "hdr",
+    "monitoring",
+    "observability"
+  ],
+  "version": "1.0.0"
+}

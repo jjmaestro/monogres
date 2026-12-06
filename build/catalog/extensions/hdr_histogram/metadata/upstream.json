@@ -1,0 +1,20 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension for bounded-error latency percentiles (p50/p99/p99.9) using HDR histograms with lossless merge.",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [
+        "hdr-histogram",
+        "latency",
+        "monitoring",
+        "observability",
+        "percentiles",
+        "postgresql"
+      ],
+      "url": "https://github.com/vovcke/pg_hdr_histogram"
+    },
+    "version": "1.0.0"
+  }
+}

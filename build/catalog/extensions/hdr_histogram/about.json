@@ -1,0 +1,37 @@
+{
+  "latest": {
+    "version": "1.0.0",
+    "description": "Exact-latency percentiles via HDR histograms (lossless merge), by Vladimir Pavliv",
+    "long_description": "PostgreSQL extension for bounded-error latency percentiles (p50/p99/p99.9) using HDR histograms with lossless merge.",
+    "homepage": "https://github.com/vovcke/pg_hdr_histogram",
+    "license": "MIT",
+    "maintainers": [
+      "Vladimir Pavliv <vpavlivv@gmail.com>"
+    ],
+    "keywords": [
+      "histogram",
+      "percentile",
+      "latency",
+      "hdr",
+      "monitoring",
+      "observability",
+      "hdr-histogram",
+      "percentiles",
+      "postgresql"
+    ],
+    "repository": {
+      "url": "https://github.com/vovcke/pg_hdr_histogram"
+    },
+    "ref": "v1.0.0",
+    "readme": "https://raw.githubusercontent.com/vovcke/pg_hdr_histogram/v1.0.0/README.md",
+    "control": {
+      "hdr_histogram": {
+        "default_version": "1.0.0",
+        "module_pathname": "$libdir/hdr_histogram",
+        "superuser": true,
+        "trusted": true,
+        "relocatable": true
+      }
+    }
+  }
+}
