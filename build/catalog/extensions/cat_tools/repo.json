@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{version}",
+      "gh_org": "Postgres-Extensions",
+      "name": "cat_tools",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.4.0": {
+      "sha256": "2b2372743e57099700fad2d783e349c19dd4ce0a5c93193220b9660bc5afa038"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.4.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "cat_tools"
+        ]
+      }
+    }
+  }
+}

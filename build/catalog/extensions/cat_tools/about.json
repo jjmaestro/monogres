@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "0.4.0",
+    "description": "Tools for intorfacing with the catalog",
+    "long_description": "Tools for interfacing with Postgres catalog tables",
+    "homepage": "http://github.com/decibel/cat_tools/",
+    "license": "MIT",
+    "maintainers": [
+      "Jim Nasby <Jim.Nasby@gmail.com>"
+    ],
+    "keywords": [
+      "catalog",
+      "meta",
+      "metaprogramming"
+    ],
+    "repository": {
+      "url": "https://github.com/Postgres-Extensions/cat_tools"
+    },
+    "ref": "0.4.0",
+    "readme": "https://raw.githubusercontent.com/Postgres-Extensions/cat_tools/0.4.0/README.asc",
+    "control": {
+      "cat_tools": {
+        "default_version": "0.4.0",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "cat_tools"
+      }
+    }
+  }
+}

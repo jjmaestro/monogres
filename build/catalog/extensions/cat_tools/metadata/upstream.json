@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Tools for interfacing with Postgres catalog tables",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.asc",
+      "topics": [],
+      "url": "https://github.com/Postgres-Extensions/cat_tools"
+    },
+    "version": "0.4.0"
+  }
+}

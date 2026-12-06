@@ -1,0 +1,61 @@
+{
+  "X_WARNING": "Generated from META.in.json by pgxntool/build_meta.sh",
+  "X_comment": "Here for good formatting in vi.",
+  "X_end": "",
+  "X_vi": "vi: expandtab ts=4 sw=4",
+  "abstract": "Tools for interfacing with the Postgres catalog",
+  "generated_by": "pgxntool https://github.com/decibel/pgxntool",
+  "license": "mit",
+  "maintainer": [
+    "Jim Nasby <Jim.Nasby@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "cat_tools",
+  "prereqs": {
+    "build": {
+      "requires": {
+        "PostgreSQL": "12.0.0"
+      }
+    },
+    "runtime": {
+      "requires": {
+        "plpgsql": 0
+      }
+    },
+    "test": {
+      "requires": {
+        "pgtap": 0
+      }
+    }
+  },
+  "provides": {
+    "cat_tools": {
+      "X_comment": "Optional: \"docfile\": filesystem path to document file for extension.",
+      "X_end": "",
+      "abstract": "Tools for interfacing with the catalog",
+      "file": "sql/cat_tools.sql",
+      "version": "0.4.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/decibel/cat_tools/issues"
+    },
+    "homepage": "http://github.com/decibel/cat_tools/",
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/decibel/cat_tools.git",
+      "web": "http://github.com/decibel/cat_tools/"
+    }
+  },
+  "tags": [
+    "catalog",
+    "meta",
+    "metaprogramming"
+  ],
+  "version": "0.4.0"
+}
