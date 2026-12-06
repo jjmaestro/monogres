@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/HexaCluster/pg_dbms_metadata"
+    },
+    "version": "1.1.0"
+  }
+}

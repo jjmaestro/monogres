@@ -120,6 +120,7 @@
     "pg_bulkload",
     "pg_cron",
     "pg_dbms_job",
+    "pg_dbms_metadata",
     "pg_dirtyread",
     "pg_failover_slots",
     "pg_financial",

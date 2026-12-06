@@ -1,0 +1,11 @@
+{
+  "pg_dbms_metadata": {
+    "comment": "Extension to add Oracle DBMS_METADATA compatibility to PostgreSQL",
+    "default_version": "1.1.0",
+    "module_pathname": "$libdir/pg_dbms_metadata",
+    "relocatable": false,
+    "schema": "dbms_metadata",
+    "superuser": true,
+    "trusted": false
+  }
+}

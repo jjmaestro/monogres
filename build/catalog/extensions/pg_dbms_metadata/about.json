@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "1.1.0",
+    "description": "Extension to add Oracle DBMS_METADATA compatibility to PostgreSQL",
+    "long_description": "Extension to extract DDL of database objects in a way compatible to Oracle DBMS_METADATA package.",
+    "homepage": "https://github.com/HexaCluster/pg_dbms_metadata",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Akhil Reddy Banappagari <akhil@hexacluster.ai>"
+    ],
+    "keywords": [
+      "dbms_metadata",
+      "get_ddl"
+    ],
+    "repository": {
+      "url": "https://github.com/HexaCluster/pg_dbms_metadata"
+    },
+    "ref": "v1.1.0",
+    "readme": "https://raw.githubusercontent.com/HexaCluster/pg_dbms_metadata/v1.1.0/README.md",
+    "control": {
+      "pg_dbms_metadata": {
+        "default_version": "1.1.0",
+        "module_pathname": "$libdir/pg_dbms_metadata",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "dbms_metadata"
+      }
+    }
+  }
+}

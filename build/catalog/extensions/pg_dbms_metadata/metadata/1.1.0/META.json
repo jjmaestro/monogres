@@ -1,0 +1,42 @@
+{
+  "abstract": "Extension to extract DDL of database objects in a way compatible to Oracle DBMS_METADATA package.",
+  "generated_by": "Akhil Reddy Banappagari",
+  "license": "postgresql",
+  "maintainer": "Akhil Reddy Banappagari <akhil@hexacluster.ai>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_dbms_metadata",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1"
+      }
+    }
+  },
+  "provides": {
+    "pg_dbms_metadata": {
+      "abstract": "Extension to extract DDL of database objects in a way compatible to Oracle DBMS_METADATA package",
+      "docfile": "README.md",
+      "file": "sql/pg_dbms_metadata--1.1.0.sql",
+      "version": "1.1.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/hexacluster/pg_dbms_metadata/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/hexacluster/pg_dbms_metadata.git",
+      "web": "https://github.com/hexacluster/pg_dbms_metadata.git"
+    }
+  },
+  "tags": [
+    "dbms_metadata",
+    "get_ddl"
+  ],
+  "version": "1.1.0"
+}
