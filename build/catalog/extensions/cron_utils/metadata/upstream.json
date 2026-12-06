@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Cron utils for PostgreSQL",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/myshkouski/pg-cron-utils"
+    },
+    "version": "0.1.0"
+  }
+}

@@ -87,6 +87,7 @@
     "count_distinct",
     "country",
     "credcheck",
+    "cron_utils",
     "cryptint",
     "db_info",
     "decoderbufs",

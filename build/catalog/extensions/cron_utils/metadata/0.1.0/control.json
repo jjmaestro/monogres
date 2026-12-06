@@ -1,0 +1,9 @@
+{
+  "cron_utils": {
+    "comment": "An extension providing utility functions to parse and compute cron expression trigger times",
+    "default_version": "0.1.0",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}
