@@ -1,0 +1,47 @@
+{
+  "abstract": "CREATE SYNONYM for PostgreSQL: aliases for tables and views that follow every ALTER TABLE",
+  "description": "Gives a table or view a second name in another schema, like SQL Server and Oracle synonyms. Each synonym is an updatable security_invoker view kept in sync with its target by event triggers: added, renamed, retyped and dropped columns, dropped and recreated targets, and synonyms created before their target.",
+  "generated_by": "Vitor Mazuco",
+  "license": "postgresql",
+  "maintainer": "Vitor Mazuco",
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_synonym",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "15.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_synonym": {
+      "abstract": "CREATE SYNONYM for PostgreSQL",
+      "docfile": "README.md",
+      "file": "pg_synonym--1.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/Mazuco/pg_synonym/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/Mazuco/pg_synonym.git",
+      "web": "https://github.com/Mazuco/pg_synonym"
+    }
+  },
+  "tags": [
+    "synonym",
+    "create synonym",
+    "alias",
+    "sql server",
+    "oracle",
+    "migration",
+    "views"
+  ],
+  "version": "1.0.0"
+}

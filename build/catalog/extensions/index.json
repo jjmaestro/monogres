@@ -161,6 +161,7 @@
     "pg_statement_rollback",
     "pg_statviz",
     "pg_store_plans",
+    "pg_synonym",
     "pg_textsearch",
     "pg_timeout",
     "pg_timeseries",

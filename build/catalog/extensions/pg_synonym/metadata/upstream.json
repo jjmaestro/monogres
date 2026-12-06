@@ -1,0 +1,21 @@
+{
+  "latest": {
+    "forge": {
+      "description": "CREATE SYNONYM for PostgreSQL — table and view aliases that follow every ALTER TABLE",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "migration",
+        "oracle",
+        "plpgsql",
+        "postgresql",
+        "postgresql-extension",
+        "sql-server",
+        "synonym"
+      ],
+      "url": "https://github.com/Mazuco/pg_synonym"
+    },
+    "version": "1.0.0"
+  }
+}

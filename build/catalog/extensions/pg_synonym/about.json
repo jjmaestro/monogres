@@ -1,0 +1,39 @@
+{
+  "latest": {
+    "version": "1.0.0",
+    "description": "Synonyms (CREATE SYNONYM) for PostgreSQL tables and views",
+    "long_description": "CREATE SYNONYM for PostgreSQL — table and view aliases that follow every ALTER TABLE",
+    "homepage": "https://github.com/Mazuco/pg_synonym",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Vitor Mazuco"
+    ],
+    "keywords": [
+      "synonym",
+      "create synonym",
+      "alias",
+      "sql server",
+      "oracle",
+      "migration",
+      "views",
+      "plpgsql",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/Mazuco/pg_synonym"
+    },
+    "ref": "v1.0.0",
+    "readme": "https://raw.githubusercontent.com/Mazuco/pg_synonym/v1.0.0/README.md",
+    "control": {
+      "pg_synonym": {
+        "default_version": "1.0",
+        "module_pathname": "$libdir/pg_synonym",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "synonym"
+      }
+    }
+  }
+}
