@@ -1,0 +1,43 @@
+{
+  "abstract": "Extension to add Oracle DBMS_LOCK compatibility to PostgreSQL.",
+  "generated_by": "Gilles Darold",
+  "license": "postgresql",
+  "maintainer": "Gilles Darold <gilles@hexacluster.ai>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_dbms_lock",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1"
+      }
+    }
+  },
+  "provides": {
+    "pg_dbms_lock": {
+      "abstract": "Extension to add Oracle DBMS_LOCK compatibility to PostgreSQL",
+      "docfile": "README.md",
+      "file": "sql/pg_dbms_lock--1.0.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/hexacluster/pg_dbms_lock/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/hexacluster/pg_dbms_lock.git",
+      "web": "https://github.com/hexacluster/pg_dbms_lock.git"
+    }
+  },
+  "tags": [
+    "oracle",
+    "compatibility",
+    "lock"
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/HexaCluster/pg_dbms_lock"
+    },
+    "version": "2.0.0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "HexaCluster",
+      "name": "pg_dbms_lock",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.0.0": {
+      "upstream_version": "2.0",
+      "sha256": "852891e8ac54b10c40fda11fa20ba0ee3b800356e4516e4930843d888f10d4d4"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.0.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "pg_background"
+      ],
+      "smoke": {
+        "extensions": [
+          "pg_dbms_lock"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}
