@@ -1,0 +1,37 @@
+{
+  "latest": {
+    "version": "1.0.0",
+    "description": "TRY_CAST / TRY_CONVERT: convert values without raising errors",
+    "long_description": "TRY_CAST / TRY_CONVERT for PostgreSQL — convert values without raising errors",
+    "homepage": "vmzsolutions.com.br",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Vitor Mazuco"
+    ],
+    "keywords": [
+      "try_cast",
+      "try_convert",
+      "cast",
+      "conversion",
+      "sql server",
+      "data cleaning",
+      "mssql",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/Mazuco/pg_try_cast"
+    },
+    "ref": "v1.0.0",
+    "readme": "https://raw.githubusercontent.com/Mazuco/pg_try_cast/v1.0.0/README.md",
+    "control": {
+      "pg_try_cast": {
+        "default_version": "1.0",
+        "module_pathname": "$libdir/pg_try_cast",
+        "superuser": true,
+        "trusted": true,
+        "relocatable": true
+      }
+    }
+  }
+}

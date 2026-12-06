@@ -1,0 +1,21 @@
+{
+  "latest": {
+    "forge": {
+      "description": "TRY_CAST / TRY_CONVERT for PostgreSQL — convert values without raising errors",
+      "homepage": "vmzsolutions.com.br",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "data-cleaning",
+        "mssql",
+        "postgresql",
+        "postgresql-extension",
+        "sql-server",
+        "try-cast"
+      ],
+      "url": "https://github.com/Mazuco/pg_try_cast"
+    },
+    "version": "1.0.0"
+  }
+}

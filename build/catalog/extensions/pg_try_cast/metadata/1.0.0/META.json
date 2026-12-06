@@ -1,0 +1,46 @@
+{
+  "abstract": "TRY_CAST / TRY_CONVERT for PostgreSQL: convert values without raising errors",
+  "description": "Converts text to any PostgreSQL data type and returns NULL or a fallback value instead of raising an error when the conversion fails. Uses the soft-error input functions of PostgreSQL 16+, with no subtransactions.",
+  "generated_by": "Vitor Mazuco",
+  "license": "postgresql",
+  "maintainer": "Vitor Mazuco",
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_try_cast",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "16.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_try_cast": {
+      "abstract": "TRY_CAST / TRY_CONVERT for PostgreSQL",
+      "docfile": "README.md",
+      "file": "pg_try_cast--1.0.sql",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/SEU-USUARIO/pg_try_cast/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/SEU-USUARIO/pg_try_cast.git",
+      "web": "https://github.com/SEU-USUARIO/pg_try_cast"
+    }
+  },
+  "tags": [
+    "try_cast",
+    "try_convert",
+    "cast",
+    "conversion",
+    "sql server",
+    "data cleaning"
+  ],
+  "version": "1.0.0"
+}
