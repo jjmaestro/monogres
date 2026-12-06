@@ -1,0 +1,9 @@
+{
+  "ddsketch": {
+    "comment": "Provides ddsketch aggregate function.",
+    "default_version": "1.0.1",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

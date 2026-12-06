@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "1.0.1",
+    "description": "Provides ddsketch aggregate function.",
+    "long_description": "a PostgreSQL extension implementing a fast and fully-mergeable quantile sketch with relative-error guarantees",
+    "homepage": "https://github.com/tvondra/ddsketch",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Tomas Vondra <tomas@vondra.me>"
+    ],
+    "keywords": [
+      "quantile",
+      "median",
+      "mean",
+      "aggregate"
+    ],
+    "repository": {
+      "url": "https://github.com/tvondra/ddsketch"
+    },
+    "ref": "v1.0.1",
+    "readme": "https://raw.githubusercontent.com/tvondra/ddsketch/v1.0.1/README.md",
+    "control": {
+      "ddsketch": {
+        "default_version": "1.0.1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

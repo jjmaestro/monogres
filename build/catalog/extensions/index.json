@@ -90,6 +90,7 @@
     "cron_utils",
     "cryptint",
     "db_info",
+    "ddsketch",
     "decoderbufs",
     "extra_window_functions",
     "first_last_agg",

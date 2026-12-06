@@ -1,0 +1,40 @@
+{
+  "abstract": "ddsketch, a data structure for on-line accumulation of quantiles.",
+  "description": "This PostgreSQL extension implements ddsketch, a data structure for on-line accumulation of quantiles. The algorithm is very friendly to parallel programs, fully mergeable, etc.",
+  "license": "bsd",
+  "maintainer": "Tomas Vondra <tomas@vondra.me>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "ddsketch",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "10.0.0"
+      }
+    }
+  },
+  "provides": {
+    "quantile": {
+      "docfile": "README.md",
+      "file": "sql/ddsketch--1.0.0--1.0.1.sql",
+      "version": "1.0.1"
+    }
+  },
+  "release_status": "unstable",
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tvondra/ddsketch.git",
+      "web": "http://github.com/tvondra/ddsketch"
+    }
+  },
+  "tags": [
+    "quantile",
+    "median",
+    "mean",
+    "aggregate"
+  ],
+  "version": "1.0.1"
+}
