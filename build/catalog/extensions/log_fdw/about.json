@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.5.0",
+    "description": "foreign-data wrapper for Postgres log file access",
+    "long_description": "A PostgreSQL extension that adds a foreign data wrapper around the PostgreSQL logs",
+    "homepage": "https://github.com/aws/postgresql-logfdw",
+    "license": "Apache-2.0",
+    "repository": {
+      "url": "https://github.com/aws/postgresql-logfdw"
+    },
+    "ref": "v1.5",
+    "readme": "https://raw.githubusercontent.com/aws/postgresql-logfdw/v1.5/README.md",
+    "control": {
+      "log_fdw": {
+        "default_version": "1.5",
+        "module_pathname": "$libdir/log_fdw",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

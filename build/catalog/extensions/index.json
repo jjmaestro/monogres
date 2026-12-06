@@ -109,6 +109,7 @@
     "is_jsonb_valid",
     "jsonb_deep_sum",
     "jx_io",
+    "log_fdw",
     "logerrors",
     "lolor",
     "md5hash",

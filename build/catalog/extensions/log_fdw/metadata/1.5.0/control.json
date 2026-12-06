@@ -1,0 +1,10 @@
+{
+  "log_fdw": {
+    "comment": "foreign-data wrapper for Postgres log file access",
+    "default_version": "1.5",
+    "module_pathname": "$libdir/log_fdw",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

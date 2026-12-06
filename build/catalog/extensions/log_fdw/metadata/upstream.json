@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "A PostgreSQL extension that adds a foreign data wrapper around the PostgreSQL logs",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/aws/postgresql-logfdw"
+    },
+    "version": "1.5.0"
+  }
+}
