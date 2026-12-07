@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/CrunchyData/pgmonitor-extension"
+    },
+    "version": "2.2.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "CrunchyData",
+      "name": "pgmonitor-extension",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.2.0": {
+      "sha256": "55be11c3d08b324c514e2e6533f0f1ad294b58b803962bc331bc7d600e02c5c8"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.2.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pgmonitor"
+        ]
+      }
+    }
+  }
+}

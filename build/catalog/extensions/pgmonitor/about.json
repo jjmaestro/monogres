@@ -1,0 +1,21 @@
+{
+  "latest": {
+    "version": "2.2.0",
+    "description": "Extension to provide PostgreSQL metrics for external collectors",
+    "homepage": "https://github.com/CrunchyData/pgmonitor-extension",
+    "license": "Apache-2.0",
+    "repository": {
+      "url": "https://github.com/CrunchyData/pgmonitor-extension"
+    },
+    "ref": "v2.2.0",
+    "readme": "https://raw.githubusercontent.com/CrunchyData/pgmonitor-extension/v2.2.0/README.md",
+    "control": {
+      "pgmonitor": {
+        "default_version": "2.2.0",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}
