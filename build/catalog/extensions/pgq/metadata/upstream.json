@@ -1,0 +1,16 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Generic Queue for PostgreSQL",
+      "kind": "github",
+      "license": "ISC",
+      "readme": "README.rst",
+      "topics": [
+        "postgresql",
+        "queue"
+      ],
+      "url": "https://github.com/pgq/pgq"
+    },
+    "version": "3.5.2"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "pgq": {
+    "comment": "Generic queue for PostgreSQL",
+    "default_version": "3.5.2",
+    "relocatable": false,
+    "schema": "pg_catalog",
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "latest": {
+    "version": "3.5.2",
+    "description": "Generic queue for PostgreSQL",
+    "long_description": "Generic Queue for PostgreSQL",
+    "homepage": "https://github.com/pgq/pgq",
+    "license": "ISC",
+    "keywords": [
+      "postgresql",
+      "queue"
+    ],
+    "repository": {
+      "url": "https://github.com/pgq/pgq"
+    },
+    "ref": "v3.5.2",
+    "readme": "https://raw.githubusercontent.com/pgq/pgq/v3.5.2/README.rst",
+    "control": {
+      "pgq": {
+        "default_version": "3.5.2",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "pg_catalog"
+      }
+    }
+  }
+}
