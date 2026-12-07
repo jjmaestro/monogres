@@ -1,0 +1,62 @@
+{
+  "abstract": "Single-plan multimodal agent memory for PostgreSQL — token-budget navigation, provenance-gated writes, outcome-learning",
+  "description": "pgmnemo is a PostgreSQL extension that fuses HNSW vector search (pgvector), BM25 full-text, graph-edge proximity, and JSONB metadata filtering into one SQL query plan inside your existing database. No new service, no data egress, no LLM cost per write. Features: provenance-gated writes (enforce/warn/off), token-economy navigation (navigate_locate + navigate_expand), outcome-learning (reinforce/confidence), bitemporal point-in-time recall, ACID in-place embedding updates, and multi-tenant RLS. Apache-2.0.",
+  "generated_by": "hand",
+  "license": "apache_2_0",
+  "maintainer": [
+    "Alex Gaydabura <asistentgaidaburas@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgmnemo",
+  "prereqs": {
+    "build": {
+      "requires": {
+        "pg_config": 0
+      }
+    },
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "17.0.0",
+        "vector": "0.7.0"
+      }
+    }
+  },
+  "provides": {
+    "pgmnemo": {
+      "abstract": "Single-plan multimodal agent memory for PostgreSQL — token-budget navigation, provenance-gated writes, outcome-learning",
+      "docfile": "README.md",
+      "file": "extension/pgmnemo--0.21.0.sql",
+      "version": "0.21.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/pgmnemo/pgmnemo/issues"
+    },
+    "homepage": "https://github.com/pgmnemo/pgmnemo",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/pgmnemo/pgmnemo.git",
+      "web": "https://github.com/pgmnemo/pgmnemo"
+    }
+  },
+  "tags": [
+    "memory",
+    "agent",
+    "agents",
+    "llm",
+    "vector",
+    "pgvector",
+    "provenance",
+    "rag",
+    "graph",
+    "multi-tenant",
+    "hnsw",
+    "recall"
+  ],
+  "version": "0.21.0"
+}

@@ -1,0 +1,33 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Multi-agent memory substrate for PostgreSQL — provenance-gated, vector-hybrid recall",
+      "homepage": "https://pgmnemo.com",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "readme": "README.md",
+      "topics": [
+        "agent-memory",
+        "ai-agents",
+        "bge-m3",
+        "dragon-encoder",
+        "letta",
+        "llm",
+        "locomo",
+        "longmemeval",
+        "magma",
+        "mem0",
+        "memgpt",
+        "memory",
+        "pgvector",
+        "postgresql",
+        "postgresql-extension",
+        "provenance",
+        "vector-search",
+        "zep"
+      ],
+      "url": "https://github.com/pgmnemo/pgmnemo"
+    },
+    "version": "0.21.0"
+  }
+}

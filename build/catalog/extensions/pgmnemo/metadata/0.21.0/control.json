@@ -1,0 +1,7 @@
+{
+  "pgmnemo": {
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
+}

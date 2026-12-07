@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "pgmnemo",
+      "name": "pgmnemo",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.21.0": {
+      "sha256": "f24d47e0796733b6e1551c8aafa63bb82c0546a14431032a67228b236bf97c0a"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.21.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "pgvector"
+      ],
+      "smoke": {
+        "extensions": [
+          "pgmnemo"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}

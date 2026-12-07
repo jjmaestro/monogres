@@ -1,0 +1,52 @@
+{
+  "latest": {
+    "version": "0.21.0",
+    "description": "Single-plan multimodal agent memory for PostgreSQL — token-budget navigation, provenance-gated writes, outcome-learning",
+    "long_description": "Multi-agent memory substrate for PostgreSQL — provenance-gated, vector-hybrid recall",
+    "homepage": "https://pgmnemo.com",
+    "license": "Apache-2.0",
+    "maintainers": [
+      "Alex Gaydabura <asistentgaidaburas@gmail.com>"
+    ],
+    "keywords": [
+      "memory",
+      "agent",
+      "agents",
+      "llm",
+      "vector",
+      "pgvector",
+      "provenance",
+      "rag",
+      "graph",
+      "multi-tenant",
+      "hnsw",
+      "recall",
+      "agent-memory",
+      "ai-agents",
+      "bge-m3",
+      "dragon-encoder",
+      "letta",
+      "locomo",
+      "longmemeval",
+      "magma",
+      "mem0",
+      "memgpt",
+      "postgresql",
+      "postgresql-extension",
+      "vector-search",
+      "zep"
+    ],
+    "repository": {
+      "url": "https://github.com/pgmnemo/pgmnemo"
+    },
+    "ref": "v0.21.0",
+    "readme": "https://raw.githubusercontent.com/pgmnemo/pgmnemo/v0.21.0/README.md",
+    "control": {
+      "pgmnemo": {
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}
