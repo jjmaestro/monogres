@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL Extension Whitelisting",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/dimitri/pgextwlist"
+    },
+    "version": "1.20.0"
+  }
+}

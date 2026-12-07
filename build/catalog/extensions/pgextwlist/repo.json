@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "dimitri",
+      "name": "pgextwlist",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.20.0": {
+      "upstream_version": "1.20",
+      "sha256": "dcd41af849283874d5415645a8076c3d841980e84f7568d0e88c6f3ff8e68cd7"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.20.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "preload": [
+          "pgextwlist"
+        ]
+      }
+    }
+  }
+}

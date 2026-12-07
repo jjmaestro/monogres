@@ -1,0 +1,14 @@
+{
+  "latest": {
+    "version": "1.20.0",
+    "description": "PostgreSQL Extension Whitelisting",
+    "long_description": "PostgreSQL Extension Whitelisting",
+    "homepage": "https://github.com/dimitri/pgextwlist",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/dimitri/pgextwlist"
+    },
+    "ref": "v1.20",
+    "readme": "https://raw.githubusercontent.com/dimitri/pgextwlist/v1.20/README.md"
+  }
+}
