@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "vibhorkum",
+      "name": "column_encrypt",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "4.0.0": {
+      "upstream_version": "4.0",
+      "sha256": "a3f4adc2c8bc02eb30b89c392b3d9371e8c37bd7261ef62294594f155990d2de"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "4.0.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "pgcrypto"
+      ],
+      "smoke": {
+        "extensions": [
+          "column_encrypt"
+        ],
+        "preload": [
+          "column_encrypt"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}

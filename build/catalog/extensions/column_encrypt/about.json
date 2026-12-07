@@ -1,0 +1,38 @@
+{
+  "latest": {
+    "version": "4.0.0",
+    "description": "Transparent column-level encryption for PostgreSQL",
+    "long_description": "PostgreSQL extension for transparent column-level encryption using AES, with custom encrypted data types (encrypted_text, encrypted_bytea) and a two-tier key management model (KEK/DEK).",
+    "homepage": "https://github.com/vibhorkum/column_encrypt",
+    "license": "PostgreSQL",
+    "keywords": [
+      "aes",
+      "column-level-encryption",
+      "data-security",
+      "encryption",
+      "key-management",
+      "plpgsql",
+      "postgres-extension",
+      "postgresql",
+      "transparent-encryption"
+    ],
+    "repository": {
+      "url": "https://github.com/vibhorkum/column_encrypt"
+    },
+    "ref": "v4.0",
+    "readme": "https://raw.githubusercontent.com/vibhorkum/column_encrypt/v4.0/README.md",
+    "control": {
+      "column_encrypt": {
+        "default_version": "4.0",
+        "module_pathname": "$libdir/column_encrypt",
+        "requires": [
+          "pgcrypto"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "encrypt"
+      }
+    }
+  }
+}

@@ -84,6 +84,7 @@
     "citus",
     "collection",
     "colnames",
+    "column_encrypt",
     "count_distinct",
     "country",
     "credcheck",

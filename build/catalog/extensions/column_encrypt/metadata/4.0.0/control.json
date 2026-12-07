@@ -1,0 +1,14 @@
+{
+  "column_encrypt": {
+    "comment": "Transparent column-level encryption for PostgreSQL",
+    "default_version": "4.0",
+    "module_pathname": "$libdir/column_encrypt",
+    "relocatable": false,
+    "requires": [
+      "pgcrypto"
+    ],
+    "schema": "encrypt",
+    "superuser": true,
+    "trusted": false
+  }
+}

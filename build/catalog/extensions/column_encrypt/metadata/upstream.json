@@ -1,0 +1,24 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension for transparent column-level encryption using AES, with custom encrypted data types (encrypted_text, encrypted_bytea) and a two-tier key management model (KEK/DEK).",
+      "homepage": "https://github.com/vibhorkum/column_encrypt",
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [
+        "aes",
+        "column-level-encryption",
+        "data-security",
+        "encryption",
+        "key-management",
+        "plpgsql",
+        "postgres-extension",
+        "postgresql",
+        "transparent-encryption"
+      ],
+      "url": "https://github.com/vibhorkum/column_encrypt"
+    },
+    "version": "4.0.0"
+  }
+}
