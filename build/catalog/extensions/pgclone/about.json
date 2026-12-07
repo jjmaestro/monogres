@@ -1,0 +1,40 @@
+{
+  "latest": {
+    "version": "4.10.0",
+    "description": "Clone PostgreSQL databases, schemas, tables, roles and permissions with selective columns, data filtering, data masking/anonymization, async, parallel cloning, materialized views, resume, and conflict resolution, and Oracle-, SQL Server- and MySQL-to-PostgreSQL table cloning (optional OCI / FreeTDS / MySQL client builds)",
+    "long_description": "A PostgreSQL extension  for cloning, masking, post cloning ckecking databases, schemas, tables, and functions between PostgreSQL hosts — without leaving your database session.",
+    "homepage": "https://postgresql.az/",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Valeh Agayev <valeh.agayev@gmail.com>"
+    ],
+    "keywords": [
+      "clone",
+      "replication",
+      "migration",
+      "schema",
+      "database",
+      "table",
+      "masking",
+      "anonymization",
+      "diff",
+      "drift",
+      "preflight",
+      "validation"
+    ],
+    "repository": {
+      "url": "https://github.com/valehdba/pgclone"
+    },
+    "ref": "v4.10.0",
+    "readme": "https://raw.githubusercontent.com/valehdba/pgclone/v4.10.0/README.md",
+    "control": {
+      "pgclone": {
+        "default_version": "4.10.0",
+        "module_pathname": "$libdir/pgclone",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

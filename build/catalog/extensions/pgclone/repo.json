@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "valehdba",
+      "name": "pgclone",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "4.10.0": {
+      "sha256": "a77bd23b20cd2415b1643f06abafd6168c9f56ef5f178afeaf41a232e7be0457"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "4.10.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pgclone"
+        ]
+      }
+    }
+  }
+}

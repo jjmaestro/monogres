@@ -191,6 +191,7 @@
     "pgaudit",
     "pgauditlogtofile",
     "pgbouncer_fdw",
+    "pgclone",
     "pgcontext",
     "pgcozy",
     "pgdisablelogerror",

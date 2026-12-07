@@ -1,0 +1,14 @@
+{
+  "latest": {
+    "forge": {
+      "description": "A PostgreSQL extension  for cloning, masking, post cloning ckecking databases, schemas, tables, and functions between PostgreSQL hosts — without leaving your database session.",
+      "homepage": "https://postgresql.az/",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/valehdba/pgclone"
+    },
+    "version": "4.10.0"
+  }
+}

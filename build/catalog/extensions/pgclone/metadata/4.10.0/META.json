@@ -1,0 +1,51 @@
+{
+  "abstract": "Clone PostgreSQL databases, schemas, tables between staging, test, dev and prod environments",
+  "description": "PostgreSQL extension for easily cloning your DB, Schemas, Tables and more between environments",
+  "generated_by": "Valeh A. Agayev",
+  "license": "postgresql",
+  "maintainer": "Valeh Agayev <valeh.agayev@gmail.com>",
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgclone",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "14.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pgclone": {
+      "abstract": "Clone PostgreSQL databases, schemas, and tables across environments",
+      "file": "sql/pgclone--4.10.0.sql",
+      "version": "4.10.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/valehdba/pgclone/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/valehdba/pgclone.git",
+      "web": "https://github.com/valehdba/pgclone"
+    }
+  },
+  "tags": [
+    "clone",
+    "replication",
+    "migration",
+    "schema",
+    "database",
+    "table",
+    "masking",
+    "anonymization",
+    "diff",
+    "drift",
+    "preflight",
+    "validation"
+  ],
+  "version": "4.10.0"
+}
