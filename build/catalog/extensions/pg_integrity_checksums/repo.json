@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "VictorNagibator",
+      "name": "pg_integrity_checksums",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.9.2": {
+      "sha256": "c5d5bb0a00a8e366c3b59f87bf82fce316822da4be24fd7acabd1bb531007e35"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.9.2": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_integrity_checksums"
+        ]
+      }
+    }
+  }
+}

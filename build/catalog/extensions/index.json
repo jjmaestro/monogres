@@ -136,6 +136,7 @@
     "pg_healpix",
     "pg_hint_plan",
     "pg_incremental",
+    "pg_integrity_checksums",
     "pg_ivm",
     "pg_jobmon",
     "pg_json_utils",

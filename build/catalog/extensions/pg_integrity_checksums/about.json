@@ -1,0 +1,43 @@
+{
+  "latest": {
+    "version": "2.9.2",
+    "description": "Checksum functions for PostgreSQL at page, cell, tuple, table, index and database levels",
+    "long_description": "Logical and physical checksums for PostgreSQL tables, indexes and databases: verify data after migrations, upgrades and replication, find which rows differ between replicas, detect page corruption",
+    "homepage": "https://victornagibator.github.io/pg_integrity_checksums/",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Viktor Donskoi <vityadonskoy2004@gmail.com>"
+    ],
+    "keywords": [
+      "checksum",
+      "integrity",
+      "corruption",
+      "verification",
+      "fnv",
+      "fnv64",
+      "parallel",
+      "partitioning",
+      "mvcc",
+      "data-integrity",
+      "data-validation",
+      "migration",
+      "postgresql",
+      "postgresql-extension",
+      "replication"
+    ],
+    "repository": {
+      "url": "https://github.com/VictorNagibator/pg_integrity_checksums"
+    },
+    "ref": "v2.9.2",
+    "readme": "https://raw.githubusercontent.com/VictorNagibator/pg_integrity_checksums/v2.9.2/README.md",
+    "control": {
+      "pg_integrity_checksums": {
+        "default_version": "2.9.2",
+        "module_pathname": "$libdir/pg_integrity_checksums",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
