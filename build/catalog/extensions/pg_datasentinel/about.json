@@ -1,0 +1,27 @@
+{
+  "latest": {
+    "version": "1.0.0",
+    "description": "Observability and activity monitoring extension by Datasentinel",
+    "long_description": "Observability and activity monitoring extension",
+    "homepage": "https://www.datasentinel.io",
+    "license": "BSD-3-Clause",
+    "keywords": [
+      "observability",
+      "postgresql"
+    ],
+    "repository": {
+      "url": "https://github.com/datasentinel/pg_datasentinel"
+    },
+    "ref": "1.0",
+    "readme": "https://raw.githubusercontent.com/datasentinel/pg_datasentinel/1.0/README.md",
+    "control": {
+      "pg_datasentinel": {
+        "default_version": "1.0",
+        "module_pathname": "$libdir/pg_datasentinel",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

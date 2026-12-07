@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Observability and activity monitoring extension",
+      "homepage": "https://www.datasentinel.io",
+      "kind": "github",
+      "license": "BSD-3-Clause",
+      "readme": "README.md",
+      "topics": [
+        "observability",
+        "postgresql"
+      ],
+      "url": "https://github.com/datasentinel/pg_datasentinel"
+    },
+    "version": "1.0.0"
+  }
+}
