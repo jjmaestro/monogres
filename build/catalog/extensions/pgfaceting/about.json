@@ -1,0 +1,35 @@
+{
+  "latest": {
+    "version": "0.2.0",
+    "description": "fast faceting queries using an inverted index",
+    "long_description": "Faceted query acceleration for PostgreSQL using roaring bitmaps",
+    "homepage": "https://github.com/cybertec-postgresql/pgfaceting",
+    "license": "BSD-3-Clause",
+    "maintainers": [
+      "Ants Aasma <ants@cybertec.at>"
+    ],
+    "keywords": [
+      "count",
+      "aggregate",
+      "performance",
+      "bitmap"
+    ],
+    "repository": {
+      "url": "https://github.com/cybertec-postgresql/pgfaceting"
+    },
+    "ref": "v0.2.0",
+    "readme": "https://raw.githubusercontent.com/cybertec-postgresql/pgfaceting/v0.2.0/README.md",
+    "control": {
+      "pgfaceting": {
+        "default_version": "0.2.0",
+        "requires": [
+          "roaringbitmap"
+        ],
+        "superuser": false,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "faceting"
+      }
+    }
+  }
+}

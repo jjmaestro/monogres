@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "cybertec-postgresql",
+      "name": "pgfaceting",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.2.0": {
+      "sha256": "d35bae6f7ca139c705ed2d4588add3de8c303527388a987a7e2264d3fbcbbd7f"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.2.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "roaringbitmap"
+      ],
+      "smoke": {
+        "extensions": [
+          "pgfaceting"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}

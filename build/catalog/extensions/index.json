@@ -196,6 +196,7 @@
     "pgcozy",
     "pgdisablelogerror",
     "pgextwlist",
+    "pgfaceting",
     "pgfincore",
     "pgjwt",
     "pglogical",

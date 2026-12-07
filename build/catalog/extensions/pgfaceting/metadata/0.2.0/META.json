@@ -1,0 +1,42 @@
+{
+  "abstract": "Quickly calculate facet counts using inverted index built with roaring bitmaps.",
+  "description": "",
+  "license": "bsd",
+  "maintainer": [
+    "Ants Aasma <ants@cybertec.at>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pgfaceting",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "11.0"
+      }
+    }
+  },
+  "provides": {
+    "pgfaceting": {
+      "docfile": "README.md",
+      "file": "sql/pgfaceting--0.1.0.sql",
+      "version": "0.2.0"
+    }
+  },
+  "release_status": "unstable",
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/cybertec-postgresql/pgfaceting.git",
+      "web": "https://github.com/cybertec-postgresql/pgfaceting"
+    }
+  },
+  "tags": [
+    "count",
+    "aggregate",
+    "performance",
+    "bitmap"
+  ],
+  "version": "0.2.0"
+}
