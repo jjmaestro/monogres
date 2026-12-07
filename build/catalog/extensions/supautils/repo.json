@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "supabase",
+      "name": "supautils",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "4.0.1": {
+      "sha256": "b3db1ba6dc49205a18548eda5d14a0f85a5135591d5e73480858a0f6d450e660"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "4.0.1": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [],
+        "preload": [
+          "supautils"
+        ]
+      }
+    }
+  }
+}
