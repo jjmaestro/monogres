@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "pgexperts",
+      "name": "pg_plan_filter",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.0.0": {
+      "sha256": "50b19d94c32397c8c8f650373832d8cbd6d637699720eb7d94149f1b684cb194"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.0.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "preload": [
+          "plan_filter"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "filter statements by their execution plans.",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/pgexperts/pg_plan_filter"
+    },
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "latest": {
+    "version": "1.0.0",
+    "description": "filter statements by their execution plans.",
+    "long_description": "filter statements by their execution plans.",
+    "homepage": "https://github.com/pgexperts/pg_plan_filter",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/pgexperts/pg_plan_filter"
+    },
+    "ref": "v1.0.0",
+    "readme": "https://raw.githubusercontent.com/pgexperts/pg_plan_filter/v1.0.0/README.md"
+  }
+}
