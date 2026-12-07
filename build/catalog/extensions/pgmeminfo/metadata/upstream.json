@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "allow to access to memory usage diagnostics",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/okbob/pgmeminfo"
+    },
+    "version": "1.0.1"
+  }
+}

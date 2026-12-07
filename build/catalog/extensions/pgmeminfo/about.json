@@ -1,0 +1,22 @@
+{
+  "latest": {
+    "version": "1.0.1",
+    "description": "show memory usage",
+    "long_description": "allow to access to memory usage diagnostics",
+    "homepage": "https://github.com/okbob/pgmeminfo",
+    "repository": {
+      "url": "https://github.com/okbob/pgmeminfo"
+    },
+    "ref": "VERSION_1_0_1",
+    "readme": "https://raw.githubusercontent.com/okbob/pgmeminfo/VERSION_1_0_1/README.md",
+    "control": {
+      "pgmeminfo": {
+        "default_version": "1.0",
+        "module_pathname": "$libdir/pgmeminfo",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

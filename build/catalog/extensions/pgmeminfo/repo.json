@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "gh_org": "okbob",
+      "name": "pgmeminfo",
+      "strip_prefix": "{name}-{tag_dir}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{tag}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.0.1": {
+      "tag": "VERSION_1_0_1",
+      "tag_dir": "VERSION_1_0_1",
+      "sha256": "98a84c51c4fd7d70face6456deb2ca84e23635442488f9333fb90e83c413a7e2"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.0.1": ">=16"
+      }
+    }
+  }
+}
