@@ -24,13 +24,14 @@
     },
     "test_ext": {
       "requires": [
-        "plperl"
+        "plperl",
+        "plperlu"
       ],
       "smoke": {
         "extensions": [
-          "plperlu",
           "pg_utl_smtp"
-        ]
+        ],
+        "cascade": true
       }
     }
   }
