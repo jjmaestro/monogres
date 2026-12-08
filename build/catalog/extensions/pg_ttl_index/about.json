@@ -1,0 +1,41 @@
+{
+  "latest": {
+    "version": "3.0.0",
+    "description": "TTL index extension for automatic data expiration with high-load optimizations",
+    "long_description": "ttl index",
+    "homepage": "https://postgres-extensions-pg-ttl.vercel.app",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Ibrahim Karim Eddin <ibrahimkarimeddin@gmail.com>",
+      "Roduan Kareem Aldeen <roduankd@gmail.com>"
+    ],
+    "keywords": [
+      "ttl",
+      "time-to-live",
+      "data-expiration",
+      "cleanup",
+      "background-worker",
+      "automatic",
+      "data-retention",
+      "performance",
+      "maintenance",
+      "housekeeping",
+      "high-load",
+      "batch-delete"
+    ],
+    "repository": {
+      "url": "https://github.com/ibrahimkarimeddin/postgres-extensions-pg_ttl"
+    },
+    "ref": "v3.0.0",
+    "readme": "https://raw.githubusercontent.com/ibrahimkarimeddin/postgres-extensions-pg_ttl/v3.0.0/README.md",
+    "control": {
+      "pg_ttl_index": {
+        "default_version": "3.0.0",
+        "module_pathname": "$libdir/pg_ttl_index",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

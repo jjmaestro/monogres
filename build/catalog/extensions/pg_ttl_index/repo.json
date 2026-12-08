@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "ibrahimkarimeddin",
+      "name": "postgres-extensions-pg_ttl",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "3.0.0": {
+      "sha256": "6ef762a57ceb8bc45a96f29f425410df24c1087d62600fab3a90cbfe3dd3d003"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "3.0.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_ttl_index"
+        ],
+        "preload": [
+          "pg_ttl_index"
+        ]
+      }
+    }
+  }
+}
