@@ -1,0 +1,32 @@
+{
+  "latest": {
+    "version": "2.4.0",
+    "description": "Emulate DBMS_ERRLOG Oracle module to log DML errors in a dedicated table.",
+    "long_description": "PostgreSQL extension to emulate Oracle DBMS_ERRLOG module",
+    "homepage": "https://github.com/HexaCluster/pg_dbms_errlog",
+    "license": "ISC",
+    "maintainers": [
+      "Gilles Darold <gilles@darold.net>"
+    ],
+    "keywords": [
+      "error",
+      "dml",
+      "log"
+    ],
+    "repository": {
+      "url": "https://github.com/HexaCluster/pg_dbms_errlog"
+    },
+    "ref": "v2.4",
+    "readme": "https://raw.githubusercontent.com/HexaCluster/pg_dbms_errlog/v2.4/README.md",
+    "control": {
+      "pg_dbms_errlog": {
+        "default_version": "2.4",
+        "module_pathname": "$libdir/pg_dbms_errlog",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "dbms_errlog"
+      }
+    }
+  }
+}

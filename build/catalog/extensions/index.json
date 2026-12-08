@@ -135,6 +135,7 @@
     "pg_cron",
     "pg_currency",
     "pg_datasentinel",
+    "pg_dbms_errlog",
     "pg_dbms_job",
     "pg_dbms_lock",
     "pg_dbms_metadata",

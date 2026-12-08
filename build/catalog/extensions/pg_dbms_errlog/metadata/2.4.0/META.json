@@ -1,0 +1,45 @@
+{
+  "abstract": "Extension to log DML errors to dedicated tables",
+  "description": "pg_dbms_errlog is a PostgreSQL extension to add Oracle like DBMS_ERRLOG feature.",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": "Gilles Darold <gilles@darold.net>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0"
+  },
+  "name": "pg_dbms_errlog",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "10.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_dbms_errlog": {
+      "abstract": "Extension to log DML errors to dedicated tables",
+      "docfile": "README.md",
+      "file": "sql/pg_dbms_errlog--2.2.sql",
+      "version": "2.2"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/HexaCluster/pg_dbms_errlog/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/HexaCluster/pg_dbms_errlog",
+      "web": "https://github.com/HexaCluster/pg_dbms_errlog"
+    }
+  },
+  "tags": [
+    "error",
+    "dml",
+    "log"
+  ],
+  "version": "1.0"
+}

@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension to emulate Oracle DBMS_ERRLOG module",
+      "kind": "github",
+      "license": "ISC",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/HexaCluster/pg_dbms_errlog"
+    },
+    "version": "2.4.0"
+  }
+}

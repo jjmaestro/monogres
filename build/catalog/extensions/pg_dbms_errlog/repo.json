@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "HexaCluster",
+      "name": "pg_dbms_errlog",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.4.0": {
+      "upstream_version": "2.4",
+      "sha256": "d3e324f7bd4824317895d8121ff9bae7e5e9c287eb61afb8141e48b336c3a188"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.4.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_dbms_errlog"
+        ],
+        "preload": [
+          "pg_dbms_errlog"
+        ]
+      }
+    }
+  }
+}
