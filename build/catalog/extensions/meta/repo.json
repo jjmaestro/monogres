@@ -27,9 +27,9 @@
       ],
       "smoke": {
         "extensions": [
-          "hstore",
           "meta"
-        ]
+        ],
+        "cascade": true
       }
     }
   }
