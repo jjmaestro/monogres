@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.0.0",
+    "description": "pgdisablelogerror - Disable logging of some error messages",
+    "long_description": "PostgreSQL extension - disable server logging for some sql error codes",
+    "homepage": "https://github.com/fmbiete/pgdisablelogerror",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/fmbiete/pgdisablelogerror"
+    },
+    "ref": "v1.0",
+    "readme": "https://raw.githubusercontent.com/fmbiete/pgdisablelogerror/v1.0/README.md",
+    "control": {
+      "pgdisablelogerror": {
+        "default_version": "1.0",
+        "module_pathname": "$libdir/pgdisablelogerror",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
