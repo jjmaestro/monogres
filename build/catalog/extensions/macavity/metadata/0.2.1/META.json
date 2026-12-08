@@ -1,0 +1,60 @@
+{
+  "abstract": "Deterministic, session-local fault injection for testing",
+  "description": "Macavity lets a PostgreSQL session arm any number of fault events at supported execution points -- executor start, executor end, before commit, or during abort -- and then deterministically inject an error, a delay, or an unclean backend crash at a chosen occurrence. Events live in a backend-local registry with stable IDs, independent counters and armed/completed/disarmed states, and can be reinstated after they fire; sessions never interfere with each other. This is DESTRUCTIVE testing infrastructure for development and test clusters only: the crash action SIGKILLs the calling backend, which makes the postmaster reset the cluster and run crash recovery.",
+  "license": "mit",
+  "maintainer": [
+    "Sivaprasad Murali <sivaprasad.off@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "macavity",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "16.0.0"
+      }
+    }
+  },
+  "provides": {
+    "macavity": {
+      "docfile": "README.md",
+      "file": "sql/macavity--0.2.0.sql",
+      "version": "0.2.1"
+    }
+  },
+  "release_status": "testing",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/crystallinecore/macavity/issues"
+    },
+    "homepage": "https://github.com/crystallinecore/macavity",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/crystallinecore/macavity",
+      "web": "https://github.com/crystallinecore/macavity"
+    }
+  },
+  "tags": [
+    "fault-injection",
+    "fault injection",
+    "testing",
+    "test",
+    "crash",
+    "crash-recovery",
+    "recovery",
+    "error-injection",
+    "chaos",
+    "chaos-engineering",
+    "hooks",
+    "executor",
+    "transaction",
+    "commit",
+    "deterministic",
+    "debugging",
+    "qa",
+    "postgresql extension"
+  ],
+  "version": "0.2.1"
+}

@@ -1,0 +1,49 @@
+{
+  "latest": {
+    "version": "0.2.1",
+    "description": "deterministic fault injection for testing (DESTRUCTIVE; test clusters only)",
+    "long_description": "A deterministic fault injection framework for testing PostgreSQL and PostgreSQL extensions.",
+    "homepage": "pgxn.org/dist/macavity",
+    "license": "MIT",
+    "maintainers": [
+      "Sivaprasad Murali <sivaprasad.off@gmail.com>"
+    ],
+    "keywords": [
+      "fault-injection",
+      "testing",
+      "test",
+      "crash",
+      "crash-recovery",
+      "recovery",
+      "error-injection",
+      "chaos",
+      "chaos-engineering",
+      "hooks",
+      "executor",
+      "transaction",
+      "commit",
+      "deterministic",
+      "debugging",
+      "qa",
+      "postgresql extension",
+      "database",
+      "postgres",
+      "postgresql",
+      "testing-tools"
+    ],
+    "repository": {
+      "url": "https://github.com/CrystallineCore/Macavity"
+    },
+    "ref": "v0.2.1",
+    "readme": "https://raw.githubusercontent.com/CrystallineCore/Macavity/v0.2.1/README.md",
+    "control": {
+      "macavity": {
+        "default_version": "0.2.1",
+        "module_pathname": "$libdir/macavity",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

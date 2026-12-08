@@ -1,0 +1,21 @@
+{
+  "latest": {
+    "forge": {
+      "description": "A deterministic fault injection framework for testing PostgreSQL and PostgreSQL extensions.",
+      "homepage": "pgxn.org/dist/macavity",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [
+        "database",
+        "postgres",
+        "postgresql",
+        "postgresql-extension",
+        "testing",
+        "testing-tools"
+      ],
+      "url": "https://github.com/CrystallineCore/Macavity"
+    },
+    "version": "0.2.1"
+  }
+}
