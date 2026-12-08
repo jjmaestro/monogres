@@ -1,0 +1,21 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Session wide variables for PostgreSQL",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "json",
+        "numeric",
+        "postgres",
+        "postgresql",
+        "session",
+        "timestamp",
+        "variables"
+      ],
+      "url": "https://github.com/postgrespro/pg_variables"
+    },
+    "version": "1.2.5"
+  }
+}

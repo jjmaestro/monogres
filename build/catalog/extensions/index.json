@@ -192,6 +192,7 @@
     "pg_ttl_index",
     "pg_utl_smtp",
     "pg_uuidv7",
+    "pg_variables",
     "pg_wait_sampling",
     "pg_xxhash",
     "pgagent",

@@ -1,0 +1,32 @@
+{
+  "latest": {
+    "version": "1.2.5",
+    "description": "session variables with various types",
+    "long_description": "Session wide variables for PostgreSQL",
+    "homepage": "https://github.com/postgrespro/pg_variables",
+    "license": "PostgreSQL",
+    "keywords": [
+      "json",
+      "numeric",
+      "postgres",
+      "postgresql",
+      "session",
+      "timestamp",
+      "variables"
+    ],
+    "repository": {
+      "url": "https://github.com/postgrespro/pg_variables"
+    },
+    "ref": "v1.2.5",
+    "readme": "https://raw.githubusercontent.com/postgrespro/pg_variables/v1.2.5/README.md",
+    "control": {
+      "pg_variables": {
+        "default_version": "1.2",
+        "module_pathname": "$libdir/pg_variables",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
