@@ -1,0 +1,11 @@
+{
+  "login_hook": {
+    "comment": "login_hook - hook to execute login_hook.login() at login time",
+    "default_version": "1.9",
+    "encoding": "UTF-8",
+    "relocatable": false,
+    "schema": "login_hook",
+    "superuser": true,
+    "trusted": false
+  }
+}

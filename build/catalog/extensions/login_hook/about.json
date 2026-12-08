@@ -1,0 +1,30 @@
+{
+  "latest": {
+    "version": "1.9.0",
+    "description": "login_hook - hook to execute login_hook.login() at login time",
+    "long_description": "Postgres database extension to mimic a logon trigger",
+    "homepage": "https://github.com/splendiddata/login_hook",
+    "license": "GPL-3.0",
+    "keywords": [
+      "logon-trigger",
+      "postgres",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/splendiddata/login_hook"
+    },
+    "ref": "Version_1.9",
+    "readme": "https://raw.githubusercontent.com/splendiddata/login_hook/Version_1.9/README.md",
+    "control": {
+      "login_hook": {
+        "default_version": "1.9",
+        "encoding": "UTF-8",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "login_hook"
+      }
+    }
+  }
+}

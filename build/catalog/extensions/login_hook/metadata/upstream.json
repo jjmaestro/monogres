@@ -1,0 +1,18 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Postgres database extension to mimic a logon trigger",
+      "kind": "github",
+      "license": "GPL-3.0",
+      "readme": "README.md",
+      "topics": [
+        "logon-trigger",
+        "postgres",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/splendiddata/login_hook"
+    },
+    "version": "1.9.0"
+  }
+}
