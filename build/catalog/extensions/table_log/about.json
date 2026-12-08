@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "0.6.4",
+    "description": "Module to log changes on tables",
+    "long_description": "Fork of the old table_log module, supporting PostgreSQL 9.1+",
+    "homepage": "https://github.com/df7cb/table_log",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/df7cb/table_log"
+    },
+    "ref": "v0.6.4",
+    "readme": "https://raw.githubusercontent.com/df7cb/table_log/v0.6.4/README.md",
+    "control": {
+      "table_log": {
+        "default_version": "0.6.1",
+        "module_pathname": "$libdir/table_log",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

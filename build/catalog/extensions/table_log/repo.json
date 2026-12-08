@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "df7cb",
+      "name": "table_log",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.6.4": {
+      "sha256": "80c5fbfa162d2e856609468867474440006025b055c523cf03d383e7138aacb2"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.6.4": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "table_log"
+        ]
+      }
+    }
+  }
+}
