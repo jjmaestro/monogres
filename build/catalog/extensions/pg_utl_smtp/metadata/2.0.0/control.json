@@ -1,0 +1,11 @@
+{
+  "pg_utl_smtp": {
+    "comment": "Extension to add Oracle UTL_SMTP full compatibility to PostgreSQL",
+    "default_version": "2.0.0",
+    "module_pathname": "$libdir/pg_utl_smtp",
+    "relocatable": false,
+    "schema": "utl_smtp",
+    "superuser": true,
+    "trusted": false
+  }
+}

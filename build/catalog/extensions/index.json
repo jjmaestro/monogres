@@ -179,6 +179,7 @@
     "pg_track_optimizer",
     "pg_track_settings",
     "pg_try_cast",
+    "pg_utl_smtp",
     "pg_uuidv7",
     "pg_wait_sampling",
     "pg_xxhash",

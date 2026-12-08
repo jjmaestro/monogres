@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "2.0.0",
+    "description": "Extension to add Oracle UTL_SMTP full compatibility to PostgreSQL",
+    "homepage": "https://github.com/HexaCluster/pg_utl_smtp",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/HexaCluster/pg_utl_smtp"
+    },
+    "ref": "v2.0",
+    "readme": "https://raw.githubusercontent.com/HexaCluster/pg_utl_smtp/v2.0/README.md",
+    "control": {
+      "pg_utl_smtp": {
+        "default_version": "2.0.0",
+        "module_pathname": "$libdir/pg_utl_smtp",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "utl_smtp"
+      }
+    }
+  }
+}

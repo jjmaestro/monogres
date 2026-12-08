@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "kind": "github",
+      "license": "PostgreSQL",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/HexaCluster/pg_utl_smtp"
+    },
+    "version": "2.0.0"
+  }
+}
