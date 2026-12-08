@@ -1,0 +1,36 @@
+{
+  "latest": {
+    "version": "3.1.1",
+    "description": "Transaction-aware whole-row cache for PostgreSQL primary keys over RESP",
+    "long_description": "Postgres Local Caching",
+    "homepage": "https://profundium.github.io/pg_local_cache/",
+    "license": "MIT",
+    "maintainers": [
+      "Maksim Bronnikov"
+    ],
+    "keywords": [
+      "cache",
+      "performance",
+      "shared-memory",
+      "primary-key",
+      "transactions",
+      "sql",
+      "postgresql"
+    ],
+    "repository": {
+      "url": "https://github.com/profundium/pg_local_cache"
+    },
+    "ref": "v3.1.1",
+    "readme": "https://raw.githubusercontent.com/profundium/pg_local_cache/v3.1.1/README.md",
+    "control": {
+      "pg_local_cache": {
+        "default_version": "3.1.1",
+        "module_pathname": "pg_local_cache",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "local_cache"
+      }
+    }
+  }
+}

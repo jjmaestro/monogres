@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "profundium",
+      "name": "pg_local_cache",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "3.1.1": {
+      "sha256": "bedbee57e18c5c564592c52bf5c351ea2ae966c8091ef36ca3455ea5c7f9e3d6"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "3.1.1": ">=16"
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libssl-dev"
+            ]
+          },
+          "13": {
+            "*": [
+              "libssl-dev"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libssl3"
+            ]
+          },
+          "13": {
+            "*": [
+              "libssl3"
+            ]
+          }
+        }
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_local_cache"
+        ],
+        "preload": [
+          "pg_local_cache"
+        ]
+      }
+    }
+  }
+}

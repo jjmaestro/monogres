@@ -1,0 +1,60 @@
+{
+  "abstract": "Transaction-aware cache for PostgreSQL primary-key reads",
+  "description": "pg_local_cache keeps hot whole rows in bounded PostgreSQL shared memory for authenticated RESP reads. PostgreSQL remains authoritative, and writes publish transaction-aware invalidation fences before commit visibility.",
+  "generated_by": "pg_local_cache maintainers",
+  "license": "mit",
+  "maintainer": [
+    "Maksim Bronnikov"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_local_cache",
+  "no_index": {
+    "directory": [
+      ".github",
+      "assets",
+      "docker",
+      "scripts",
+      "tests"
+    ]
+  },
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": ">= 14.0.0, < 20.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_local_cache": {
+      "abstract": "Transaction-aware cache for RESP primary-key reads",
+      "docfile": "README.md",
+      "file": "sql/pg_local_cache--3.1.1.sql",
+      "version": "3.1.1"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/profundium/pg_local_cache/issues"
+    },
+    "homepage": "https://profundium.github.io/pg_local_cache/",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/profundium/pg_local_cache.git",
+      "web": "https://github.com/profundium/pg_local_cache"
+    }
+  },
+  "tags": [
+    "cache",
+    "performance",
+    "shared-memory",
+    "primary-key",
+    "transactions",
+    "sql",
+    "postgresql"
+  ],
+  "version": "3.1.1"
+}

@@ -1,0 +1,14 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Postgres Local Caching",
+      "homepage": "https://profundium.github.io/pg_local_cache/",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/profundium/pg_local_cache"
+    },
+    "version": "3.1.1"
+  }
+}
