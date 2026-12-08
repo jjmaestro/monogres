@@ -1,0 +1,18 @@
+{
+  "latest": {
+    "version": "0.3.0",
+    "description": "Periodically or randomly crash your database",
+    "long_description": "Periodically or randomly crash your database",
+    "homepage": "https://github.com/cybertec-postgresql/pg_crash",
+    "license": "BSD-3-Clause",
+    "keywords": [
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/cybertec-postgresql/pg_crash"
+    },
+    "ref": "v0.3",
+    "readme": "https://raw.githubusercontent.com/cybertec-postgresql/pg_crash/v0.3/README.md"
+  }
+}

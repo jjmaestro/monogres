@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "cybertec-postgresql",
+      "name": "pg_crash",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.3.0": {
+      "upstream_version": "0.3",
+      "sha256": "a426b46eee20071fd16df23f19392a3be70859e1c0ca8e15902ee36e20fefe51"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.3.0": ">=15"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": []
+      }
+    }
+  }
+}

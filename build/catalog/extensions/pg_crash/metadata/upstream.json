@@ -1,0 +1,16 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Periodically or randomly crash your database",
+      "kind": "github",
+      "license": "BSD-3-Clause",
+      "readme": "README.md",
+      "topics": [
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/cybertec-postgresql/pg_crash"
+    },
+    "version": "0.3.0"
+  }
+}
