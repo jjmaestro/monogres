@@ -228,6 +228,7 @@
     "temporal_tables",
     "timescaledb",
     "timescaledb_toolkit",
+    "toastinfo",
     "topn",
     "unit",
     "unnest_ordinality",

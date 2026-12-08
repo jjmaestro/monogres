@@ -1,0 +1,22 @@
+{
+  "latest": {
+    "version": "1.7.0",
+    "description": "show details on toasted datums",
+    "long_description": "Show storage structure of varlena datatypes in PostgreSQL",
+    "homepage": "https://github.com/df7cb/toastinfo",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/df7cb/toastinfo"
+    },
+    "ref": "v1.7",
+    "readme": "https://raw.githubusercontent.com/df7cb/toastinfo/v1.7/README.md",
+    "control": {
+      "toastinfo": {
+        "default_version": "1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
