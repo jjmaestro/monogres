@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "bigsmoke",
+      "name": "pg_extra_time",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "2.1.0": {
+      "sha256": "31d7ad0938bef48fd4dc6f5342ac8909597ff6857ce3434c430ca941ab10d3bb"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "2.1.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_extra_time"
+        ]
+      }
+    }
+  }
+}

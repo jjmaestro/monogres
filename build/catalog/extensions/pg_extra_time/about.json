@@ -1,0 +1,34 @@
+{
+  "latest": {
+    "version": "2.1.0",
+    "description": "Some date-time functions and operators that, according to the extension author, ought to be part of the PostgreSQL standard distribution.",
+    "long_description": "Some date time functions and operators that, in the opinion of the extension author, ought to be part of the PostgreSQL standard distribution.",
+    "homepage": "https://blog.bigsmoke.us/tag/pg_extra_time",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Rowan Rodrik van der Molen <rowan@bigsmoke.us>"
+    ],
+    "keywords": [
+      "plpgsql",
+      "function",
+      "functions",
+      "date",
+      "datetime",
+      "interval",
+      "time"
+    ],
+    "repository": {
+      "url": "https://github.com/bigsmoke/pg_extra_time"
+    },
+    "ref": "v2.1.0",
+    "readme": "https://raw.githubusercontent.com/bigsmoke/pg_extra_time/v2.1.0/README.md",
+    "control": {
+      "pg_extra_time": {
+        "default_version": "2.1.0",
+        "superuser": false,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

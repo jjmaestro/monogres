@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Some date time functions and operators that, in the opinion of the extension author, ought to be part of the PostgreSQL standard distribution.",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/bigsmoke/pg_extra_time"
+    },
+    "version": "2.1.0"
+  }
+}
