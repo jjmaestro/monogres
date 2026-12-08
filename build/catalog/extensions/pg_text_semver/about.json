@@ -1,0 +1,39 @@
+{
+  "latest": {
+    "version": "1.2.1",
+    "description": "PostgreSQL semantic versioning extension, with comparison functions and operators.",
+    "long_description": "PostgreSQL semantic versioning extension, with comparison functions and operators",
+    "homepage": "https://blog.bigsmoke.us/tag/pg_text_semver",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Rowan Rodrik van der Molen <rowan@bigsmoke.us>"
+    ],
+    "keywords": [
+      "domain",
+      "function",
+      "functions",
+      "plpgsql",
+      "semver",
+      "settings",
+      "type",
+      "postgresql",
+      "postgresql-extension",
+      "semver-compare",
+      "semver-format",
+      "semver-parser"
+    ],
+    "repository": {
+      "url": "https://github.com/bigsmoke/pg_text_semver"
+    },
+    "ref": "v1.2.1",
+    "readme": "https://raw.githubusercontent.com/bigsmoke/pg_text_semver/v1.2.1/README.md",
+    "control": {
+      "pg_text_semver": {
+        "default_version": "1.2.1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

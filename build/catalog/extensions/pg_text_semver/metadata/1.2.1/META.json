@@ -1,0 +1,49 @@
+{
+  "abstract": "PostgreSQL semantic versioning extension, with comparison functions and operators.",
+  "description": "The pg_text_semver extension offers a \"semver\" DOMAIN type based on Postgres' built-in \"text\" type.",
+  "generated_by": "`select pg_text_semver_meta_pgxn()`",
+  "license": "postgresql",
+  "maintainer": [
+    "Rowan Rodrik van der Molen <rowan@bigsmoke.us>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/spec/",
+    "version": "1.0.0"
+  },
+  "name": "pg_text_semver",
+  "prereqs": {
+    "develop": {
+      "recommends": {
+        "pg_readme": 0
+      }
+    }
+  },
+  "provides": {
+    "pg_text_semver": {
+      "docfile": "README.md",
+      "file": "pg_text_semver--1.2.1.sql",
+      "version": "1.2.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/bigsmoke/pg_text_semver/issues"
+    },
+    "homepage": "https://blog.bigsmoke.us/tag/pg_text_semver",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/bigsmoke/pg_text_semver.git",
+      "web": "https://github.com/bigsmoke/pg_text_semver"
+    }
+  },
+  "tags": [
+    "domain",
+    "function",
+    "functions",
+    "plpgsql",
+    "semver",
+    "settings",
+    "type"
+  ],
+  "version": "1.2.1"
+}
