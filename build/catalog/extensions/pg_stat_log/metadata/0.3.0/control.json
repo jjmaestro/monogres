@@ -1,0 +1,10 @@
+{
+  "pg_stat_log": {
+    "comment": "cumulative statistics about log messages",
+    "default_version": "0.3",
+    "module_pathname": "$libdir/pg_stat_log",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{upstream_version}",
+      "gh_org": "fabriziomello",
+      "name": "pg_stat_log",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.3.0": {
+      "upstream_version": "0.3",
+      "sha256": "f5b1b24001f09453157e2aed3328ae88ca96892674230ea84f0288e466fd6bbd"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.3.0": ">=18"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_stat_log"
+        ],
+        "preload": [
+          "pg_stat_log"
+        ]
+      }
+    }
+  }
+}

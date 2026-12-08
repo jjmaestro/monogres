@@ -171,6 +171,7 @@
     "pg_sorted_heap",
     "pg_squeeze",
     "pg_stat_kcache",
+    "pg_stat_log",
     "pg_stat_monitor",
     "pg_stat_plans",
     "pg_statement_rollback",

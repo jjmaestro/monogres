@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "0.3.0",
+    "description": "cumulative statistics about log messages",
+    "long_description": "PostgreSQL extension that uses the Custom Cumulative Stats API to track log messages",
+    "homepage": "https://github.com/fabriziomello/pg_stat_log",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/fabriziomello/pg_stat_log"
+    },
+    "ref": "0.3",
+    "readme": "https://raw.githubusercontent.com/fabriziomello/pg_stat_log/0.3/README.md",
+    "control": {
+      "pg_stat_log": {
+        "default_version": "0.3",
+        "module_pathname": "$libdir/pg_stat_log",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
