@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "1.0.1",
+    "description": "Get the value of a server environment variable",
+    "long_description": "Postgres extension to fetch the value of an environment variable",
+    "homepage": "https://github.com/theory/pg-envvar",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "David E. Wheeler <david@justatheory.com>"
+    ],
+    "keywords": [
+      "environment variable",
+      "environment",
+      "server"
+    ],
+    "repository": {
+      "url": "https://github.com/theory/pg-envvar"
+    },
+    "ref": "v1.0.1",
+    "readme": "https://raw.githubusercontent.com/theory/pg-envvar/v1.0.1/README.md",
+    "control": {
+      "envvar": {
+        "default_version": "1.0.0",
+        "module_pathname": "envvar",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

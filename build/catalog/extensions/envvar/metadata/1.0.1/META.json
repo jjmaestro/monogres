@@ -1,0 +1,43 @@
+{
+  "abstract": "Get the value of a server environment variable",
+  "description": "Provides a function that returns the value of an environment variable set on the Postgres server.",
+  "generated_by": "David E. Wheeler",
+  "license": "postgresql",
+  "maintainer": "David E. Wheeler <david@justatheory.com>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "envvar",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.1.0"
+      }
+    }
+  },
+  "provides": {
+    "envvar": {
+      "abstract": "Get the value of a server environment variable",
+      "docfile": "doc/envvar.md",
+      "file": "sql/envvar.sql",
+      "version": "1.0.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/theory/pg-envvar/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/theory/pg-envvar.git",
+      "web": "http://github.com/theory/pg-envvar/"
+    }
+  },
+  "tags": [
+    "environment variable",
+    "environment",
+    "server"
+  ],
+  "version": "1.0.1"
+}

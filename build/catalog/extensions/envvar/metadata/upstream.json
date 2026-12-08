@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Postgres extension to fetch the value of an environment variable",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/theory/pg-envvar"
+    },
+    "version": "1.0.1"
+  }
+}
