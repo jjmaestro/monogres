@@ -1,0 +1,25 @@
+{
+  "latest": {
+    "version": "1.0.3",
+    "description": "Provides lower_quantile aggregate function.",
+    "long_description": "lower quantile aggregate",
+    "homepage": "https://github.com/tvondra/lower_quantile",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Tomas Vondra <tv@fuzzy.cz>"
+    ],
+    "repository": {
+      "url": "https://github.com/tvondra/lower_quantile"
+    },
+    "ref": "v1.0.3",
+    "readme": "https://raw.githubusercontent.com/tvondra/lower_quantile/v1.0.3/README.md",
+    "control": {
+      "lower_quantile": {
+        "default_version": "1.0.3",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

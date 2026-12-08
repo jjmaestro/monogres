@@ -1,0 +1,9 @@
+{
+  "lower_quantile": {
+    "comment": "Provides lower_quantile aggregate function.",
+    "default_version": "1.0.3",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

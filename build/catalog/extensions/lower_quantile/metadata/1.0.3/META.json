@@ -1,0 +1,28 @@
+{
+  "abstract": "aggregate calculating lower quantile",
+  "license": "postgresql",
+  "maintainer": "Tomas Vondra <tv@fuzzy.cz>",
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "lower_quantile",
+  "provides": {
+    "lower_quantile": {
+      "abstract": "aggregate calculating lower quantile",
+      "file": "sql/lower_quantile--1.0.2--1.0.3.sql",
+      "version": "1.0.3"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/tvondra/lower_quantile/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tvondra/lower_quantile.git",
+      "web": "https://github.com/tvondra/lower_quantile"
+    }
+  },
+  "version": "1.0.3"
+}
