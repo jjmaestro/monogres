@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{upstream_version}",
+      "gh_org": "splendiddata",
+      "name": "session_variable",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "3.6.0": {
+      "upstream_version": "3.6",
+      "sha256": "ba0523a55492e81c45c74b259267bcb516084d2d4dc238cc5e5c1f589fe33aab"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "3.6.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "session_variable"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "latest": {
+    "version": "3.6.0",
+    "description": "session_variable - registration and manipulation of session variables and constants",
+    "long_description": "The session_variable Postgres database extension provides a way to create and maintain session scoped variables and constants, more or less like Oracle's global variables.",
+    "homepage": "https://github.com/splendiddata/session_variable",
+    "license": "GPL-3.0",
+    "keywords": [
+      "postgres",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/splendiddata/session_variable"
+    },
+    "ref": "3.6",
+    "readme": "https://raw.githubusercontent.com/splendiddata/session_variable/3.6/README.md",
+    "control": {
+      "session_variable": {
+        "default_version": "3.6",
+        "encoding": "UTF-8",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "session_variable"
+      }
+    }
+  }
+}

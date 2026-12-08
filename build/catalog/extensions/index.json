@@ -218,6 +218,7 @@
     "safeupdate",
     "semver",
     "sequential_uuids",
+    "session_variable",
     "set_user",
     "shacrypt",
     "short_ids",

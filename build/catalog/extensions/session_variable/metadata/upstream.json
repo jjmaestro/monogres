@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "forge": {
+      "description": "The session_variable Postgres database extension provides a way to create and maintain session scoped variables and constants, more or less like Oracle's global variables.",
+      "kind": "github",
+      "license": "GPL-3.0",
+      "readme": "README.md",
+      "topics": [
+        "postgres",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/splendiddata/session_variable"
+    },
+    "version": "3.6.0"
+  }
+}
