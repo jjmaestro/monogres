@@ -1,0 +1,45 @@
+{
+  "latest": {
+    "version": "1.1.0",
+    "description": "Create mockable versions of functions from other schemas.",
+    "long_description": "The `pg_mockable` extension can be used to create mockable versions of functions from other schemas.",
+    "homepage": "https://blog.bigsmoke.us/tag/pg_mockable",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Rowan Rodrik van der Molen <rowan@bigsmoke.us>"
+    ],
+    "keywords": [
+      "plpgsql",
+      "function",
+      "functions",
+      "mocking",
+      "testing",
+      "postgresql",
+      "postgresql-extension",
+      "postgress"
+    ],
+    "repository": {
+      "url": "https://github.com/bigsmoke/pg_mockable"
+    },
+    "ref": "v1.1.0",
+    "readme": "https://raw.githubusercontent.com/bigsmoke/pg_mockable/v1.1.0/README.md",
+    "control": {
+      "pg_mockable": {
+        "default_version": "1.1.0",
+        "superuser": false,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "mockable"
+      },
+      "pg_mockable_dependent_test_extension": {
+        "default_version": "constver",
+        "requires": [
+          "pg_mockable"
+        ],
+        "superuser": false,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

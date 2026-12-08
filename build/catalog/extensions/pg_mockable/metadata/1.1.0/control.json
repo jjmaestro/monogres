@@ -1,0 +1,18 @@
+{
+  "pg_mockable": {
+    "default_version": "1.1.0",
+    "relocatable": false,
+    "schema": "mockable",
+    "superuser": false,
+    "trusted": false
+  },
+  "pg_mockable_dependent_test_extension": {
+    "default_version": "constver",
+    "relocatable": true,
+    "requires": [
+      "pg_mockable"
+    ],
+    "superuser": false,
+    "trusted": false
+  }
+}

@@ -159,6 +159,7 @@
     "pg_jsonschema",
     "pg_kpart",
     "pg_local_cache",
+    "pg_mockable",
     "pg_net",
     "pg_partman",
     "pg_permissions",
