@@ -26,6 +26,9 @@
       "smoke": {
         "extensions": [
           "login_hook"
+        ],
+        "preload": [
+          "login_hook"
         ]
       }
     }
