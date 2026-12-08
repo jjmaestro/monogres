@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "comment": "Normalized, friendlier system catalog for PostgreSQL",
+    "default_version": "0.4.0",
+    "relocatable": false,
+    "schema": "meta",
+    "superuser": true,
+    "trusted": false
+  }
+}

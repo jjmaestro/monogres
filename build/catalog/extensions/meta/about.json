@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "0.4.0",
+    "description": "Normalized, friendlier system catalog for PostgreSQL",
+    "long_description": "PostgreSQL Extension: More friendly system catalog for PostgreSQL",
+    "homepage": "https://github.com/aquameta/meta",
+    "license": "BSD-2-Clause",
+    "keywords": [
+      "catalog",
+      "information-schema",
+      "meta",
+      "pg-catalog",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/aquameta/meta"
+    },
+    "ref": "v0.4.0",
+    "readme": "https://raw.githubusercontent.com/aquameta/meta/v0.4.0/README.md",
+    "control": {
+      "meta": {
+        "default_version": "0.4.0",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "meta"
+      }
+    }
+  }
+}
