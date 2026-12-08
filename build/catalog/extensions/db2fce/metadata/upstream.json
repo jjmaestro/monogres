@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "DB2 compatibility environment for PostgreSQL",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/credativ/db2fce"
+    },
+    "version": "0.0.17"
+  }
+}

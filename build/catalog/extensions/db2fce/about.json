@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "0.0.17",
+    "description": "DB2 compatibility environment for PostgreSQL",
+    "long_description": "DB2 compatibility environment for PostgreSQL",
+    "homepage": "https://github.com/credativ/db2fce",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/credativ/db2fce"
+    },
+    "ref": "v0.0.17",
+    "readme": "https://raw.githubusercontent.com/credativ/db2fce/v0.0.17/README.md",
+    "control": {
+      "db2fce": {
+        "default_version": "0.0.17",
+        "module_pathname": "$libdir/db2fce",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

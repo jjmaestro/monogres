@@ -91,6 +91,7 @@
     "cron_utils",
     "cryptint",
     "currency",
+    "db2fce",
     "db_info",
     "ddsketch",
     "decoderbufs",

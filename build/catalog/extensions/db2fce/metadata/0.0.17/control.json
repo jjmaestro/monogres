@@ -1,0 +1,10 @@
+{
+  "db2fce": {
+    "comment": "DB2 compatibility environment for PostgreSQL",
+    "default_version": "0.0.17",
+    "module_pathname": "$libdir/db2fce",
+    "relocatable": false,
+    "superuser": true,
+    "trusted": false
+  }
+}
