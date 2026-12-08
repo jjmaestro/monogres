@@ -1,0 +1,34 @@
+{
+  "latest": {
+    "version": "0.0.3",
+    "description": "Custom PostgreSQL currency type",
+    "long_description": "1 Byte Currency ISO type for PostgreSQL",
+    "homepage": "https://github.com/adjust/pg-currency",
+    "license": "MIT",
+    "maintainers": [
+      "Chris Travers <chris.travers@adjust.com>",
+      "Manuel Kniep <rapimo@adjust.com>"
+    ],
+    "keywords": [
+      "adjust-kpis-team",
+      "adjust-pg-extension",
+      "postgresql"
+    ],
+    "repository": {
+      "url": "https://github.com/adjust/pg-currency"
+    },
+    "ref": "v0.0.3",
+    "readme": "https://raw.githubusercontent.com/adjust/pg-currency/v0.0.3/README.md",
+    "control": {
+      "currency": {
+        "default_version": "0.0.3",
+        "requires": [
+          "plpgsql"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

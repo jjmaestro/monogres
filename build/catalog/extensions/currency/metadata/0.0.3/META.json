@@ -1,0 +1,41 @@
+{
+  "abstract": "Enumerable currency list, stored in a single-byte, fixed-length type.",
+  "description": "This extnesion effectively provides a currency list as an enumerable one-byte integer, ideal for analytics workloads.  The currency list will be updated as needed.",
+  "license": {
+    "PostgreSQL": "http://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "Chris Travers <chris.travers@adjust.com>",
+    "Manuel Kniep <rapimo@adjust.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "currency",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.3.0"
+      }
+    }
+  },
+  "provides": {
+    "currency": {
+      "abstract": "Enumerable currency list, stored in a single-byte, fixed-length type.",
+      "file": "sql/pg-currency.sql",
+      "version": "0.0.3"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/adjust/pg-currency/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/adjust/pg-currency.git",
+      "web": "http://github.com/adjust/pg-currency "
+    }
+  },
+  "version": "0.0.3"
+}

@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "forge": {
+      "description": "1 Byte Currency ISO type for PostgreSQL",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [
+        "adjust-kpis-team",
+        "adjust-pg-extension",
+        "postgresql"
+      ],
+      "url": "https://github.com/adjust/pg-currency"
+    },
+    "version": "0.0.3"
+  }
+}

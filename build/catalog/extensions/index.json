@@ -90,6 +90,7 @@
     "credcheck",
     "cron_utils",
     "cryptint",
+    "currency",
     "db_info",
     "ddsketch",
     "decoderbufs",
