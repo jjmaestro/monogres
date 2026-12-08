@@ -1,0 +1,38 @@
+{
+  "latest": {
+    "version": "0.1.0",
+    "description": "DDL replication over logical replication",
+    "long_description": "DDL Replication over built-in logical replication for PostgreSQL",
+    "homepage": "https://github.com/samedyildirim/logical_ddl",
+    "license": "MIT",
+    "maintainers": [
+      "Samed YILDIRIM <samed.yildirim@reddoc.net>"
+    ],
+    "keywords": [
+      "replication",
+      "ddl",
+      "logical",
+      "table",
+      "capture",
+      "trigger",
+      "event",
+      "subscriber",
+      "publisher"
+    ],
+    "repository": {
+      "url": "https://github.com/samedyildirim/logical_ddl"
+    },
+    "ref": "v0.1.0",
+    "readme": "https://raw.githubusercontent.com/samedyildirim/logical_ddl/v0.1.0/README.md",
+    "control": {
+      "logical_ddl": {
+        "default_version": "0.1.0",
+        "module_pathname": "$libdir/logical_ddl",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "logical_ddl"
+      }
+    }
+  }
+}

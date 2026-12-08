@@ -114,6 +114,7 @@
     "jx_io",
     "log_fdw",
     "logerrors",
+    "logical_ddl",
     "login_hook",
     "lolor",
     "lower_quantile",
