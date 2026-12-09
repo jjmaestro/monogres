@@ -1,0 +1,39 @@
+{
+  "latest": {
+    "version": "1.5.1",
+    "description": "Extension for specialized, per-table replication between PostgreSQL instances",
+    "long_description": "Extension for specialized, per-table replication between PostgreSQL instances",
+    "homepage": "https://github.com/omniti-labs/mimeo",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Keith Fiske <keith@omniti.com>"
+    ],
+    "keywords": [
+      "replication",
+      "table",
+      "per-table",
+      "logical",
+      "logical-replication",
+      "plpgsql",
+      "postgresql",
+      "postgresql-extension",
+      "table-replication"
+    ],
+    "repository": {
+      "url": "https://github.com/omniti-labs/mimeo"
+    },
+    "ref": "v1.5.1",
+    "readme": "https://raw.githubusercontent.com/omniti-labs/mimeo/v1.5.1/README.md",
+    "control": {
+      "mimeo": {
+        "default_version": "1.5.1",
+        "requires": [
+          "dblink"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}

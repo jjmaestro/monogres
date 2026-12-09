@@ -1,0 +1,12 @@
+{
+  "mimeo": {
+    "comment": "Extension for specialized, per-table replication between PostgreSQL instances",
+    "default_version": "1.5.1",
+    "relocatable": false,
+    "requires": [
+      "dblink"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
+}

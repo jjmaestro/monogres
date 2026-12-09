@@ -1,0 +1,18 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Extension for specialized, per-table replication between PostgreSQL instances",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [
+        "logical-replication",
+        "plpgsql",
+        "postgresql",
+        "postgresql-extension",
+        "table-replication"
+      ],
+      "url": "https://github.com/omniti-labs/mimeo"
+    },
+    "version": "1.5.1"
+  }
+}

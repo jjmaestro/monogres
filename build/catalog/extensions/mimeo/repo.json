@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "omniti-labs",
+      "name": "mimeo",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.5.1": {
+      "sha256": "ee5f0e9b543eed3a55197b1a73c5ab0c0b1da5f7b46d4b2c8180d3a2ec721529"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.5.1": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "dblink"
+      ],
+      "smoke": {
+        "extensions": [
+          "mimeo"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}
