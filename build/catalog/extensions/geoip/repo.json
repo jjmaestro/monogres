@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "geoip-{version}",
+      "gh_org": "tvondra",
+      "name": "geoip",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-geoip-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.0.2": {
+      "sha256": "a013459c01291a7ba55e693ec0cf769c6e6a26b0586ba7b2ed4587f5a6058eae"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.0.2": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "geoip"
+        ]
+      }
+    }
+  }
+}

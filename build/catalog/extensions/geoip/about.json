@@ -1,0 +1,31 @@
+{
+  "latest": {
+    "version": "0.0.2",
+    "description": "An IP geolocation extension (a wrapper around the MaxMind GeoLite dataset)",
+    "long_description": "an extension for GeoIP geolocation",
+    "homepage": "https://github.com/tvondra/geoip",
+    "license": "BSD-2-Clause",
+    "maintainers": [
+      "Tomas Vondra <tv@fuzzy.cz>"
+    ],
+    "keywords": [
+      "geolocation",
+      "geoip",
+      "ip"
+    ],
+    "repository": {
+      "url": "https://github.com/tvondra/geoip"
+    },
+    "ref": "geoip-0.0.2",
+    "readme": "https://raw.githubusercontent.com/tvondra/geoip/geoip-0.0.2/README.md",
+    "control": {
+      "geoip": {
+        "default_version": "0.0.2",
+        "module_pathname": "$libdir/geoip",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

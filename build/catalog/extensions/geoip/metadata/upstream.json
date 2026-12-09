@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "an extension for GeoIP geolocation",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/tvondra/geoip"
+    },
+    "version": "0.0.2"
+  }
+}

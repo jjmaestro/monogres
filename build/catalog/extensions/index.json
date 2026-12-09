@@ -102,6 +102,7 @@
     "floatfile",
     "floatvec",
     "generate_date_series",
+    "geoip",
     "graph",
     "gzip",
     "hdr_histogram",

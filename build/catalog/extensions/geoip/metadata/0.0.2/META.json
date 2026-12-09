@@ -1,0 +1,39 @@
+{
+  "abstract": "Geolocation using GeoIP.",
+  "description": "Provides geolocation (determining country, city etc. from an IP address) using GeoIP data.",
+  "license": "bsd",
+  "maintainer": "Tomas Vondra <tv@fuzzy.cz>",
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "geoip",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "8.3.0"
+      }
+    }
+  },
+  "provides": {
+    "geoip": {
+      "docfile": "README.md",
+      "file": "sql/geoip--0.0.2.sql",
+      "version": "0.0.2"
+    }
+  },
+  "release_status": "testing",
+  "resources": {
+    "repository": {
+      "type": "git",
+      "url": "https://tvondra@github.com/tvondra/geoip.git",
+      "web": "http://github.com/tvondra/geoip"
+    }
+  },
+  "tags": [
+    "geolocation",
+    "geoip",
+    "ip"
+  ],
+  "version": "0.0.2"
+}
