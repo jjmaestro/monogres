@@ -1,0 +1,57 @@
+{
+  "abstract": "Accumulation registers for PostgreSQL — balance and turnover tracking",
+  "description": "A high-performance data accounting engine for PostgreSQL. Declarative accumulation registers that provide instant access to balances and turnovers across arbitrary dimensions — with full transactional consistency, retroactive corrections, and zero application-side aggregation logic.",
+  "generated_by": "Treedo",
+  "license": "postgresql",
+  "maintainer": "Treedo <s@treedo.name>",
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_accumulator",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "14.0.0",
+        "plpgsql": 0
+      }
+    },
+    "test": {
+      "requires": {
+        "pgTAP": 0
+      }
+    }
+  },
+  "provides": {
+    "pg_accumulator": {
+      "abstract": "Accumulation registers for PostgreSQL — balance and turnover tracking",
+      "docfile": "doc/pg_accumulator.md",
+      "file": "sql/00_schema.sql",
+      "version": "1.2.0"
+    }
+  },
+  "release_status": "testing",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/Treedo/pg_accumulator/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/Treedo/pg_accumulator.git",
+      "web": "https://github.com/Treedo/pg_accumulator"
+    }
+  },
+  "tags": [
+    "accounting",
+    "finance",
+    "balance",
+    "turnover",
+    "erp",
+    "accumulation register",
+    "ledger",
+    "inventory",
+    "aggregation",
+    "cache"
+  ],
+  "version": "1.2.0"
+}

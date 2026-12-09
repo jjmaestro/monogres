@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Accumulation register extension for PostgreSQL",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.MD",
+      "topics": [],
+      "url": "https://github.com/Treedo/pg_accumulator"
+    },
+    "version": "1.2.0"
+  }
+}

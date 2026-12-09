@@ -1,0 +1,42 @@
+{
+  "latest": {
+    "version": "1.2.0",
+    "description": "Accumulation Registers for PostgreSQL — balance and turnover tracking",
+    "long_description": "Accumulation register extension for PostgreSQL",
+    "homepage": "https://github.com/Treedo/pg_accumulator",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Treedo <s@treedo.name>"
+    ],
+    "keywords": [
+      "accounting",
+      "finance",
+      "balance",
+      "turnover",
+      "erp",
+      "accumulation register",
+      "ledger",
+      "inventory",
+      "aggregation",
+      "cache"
+    ],
+    "repository": {
+      "url": "https://github.com/Treedo/pg_accumulator"
+    },
+    "ref": "v1.2.0",
+    "readme": "https://raw.githubusercontent.com/Treedo/pg_accumulator/v1.2.0/README.MD",
+    "control": {
+      "pg_accumulator": {
+        "default_version": "1.2.0",
+        "module_pathname": "$libdir/pg_accumulator",
+        "requires": [
+          "plpgsql"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "accum"
+      }
+    }
+  }
+}
