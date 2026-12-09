@@ -22,6 +22,9 @@
       }
     },
     "test_ext": {
+      "requires": [
+        "hstore"
+      ],
       "smoke": {
         "extensions": [
           "pg_readme"
