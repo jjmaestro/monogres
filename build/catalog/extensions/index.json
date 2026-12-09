@@ -172,6 +172,7 @@
     "pg_permissions",
     "pg_profile",
     "pg_qualstats",
+    "pg_readme",
     "pg_readonly",
     "pg_relusage",
     "pg_repack",

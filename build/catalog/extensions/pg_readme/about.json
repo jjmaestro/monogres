@@ -1,0 +1,45 @@
+{
+  "latest": {
+    "version": "0.7.1",
+    "description": "Generates a Markdown README from COMMENT objects found in the pg_description system catalog.",
+    "long_description": "Functions to generate a `README.md` document for a database extension or schema, based on `COMMENT` objects found in the `pg_description` system catalog",
+    "homepage": "https://blog.bigsmoke.us/tag/pg_readme",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Rowan Rodrik van der Molen <rowan@bigsmoke.us>"
+    ],
+    "keywords": [
+      "documentation",
+      "markdown",
+      "meta",
+      "plpgsql",
+      "function",
+      "functions",
+      "postgres",
+      "postgresql",
+      "postgresql-extension"
+    ],
+    "repository": {
+      "url": "https://github.com/bigsmoke/pg_readme"
+    },
+    "ref": "v0.7.1",
+    "readme": "https://raw.githubusercontent.com/bigsmoke/pg_readme/v0.7.1/README.md",
+    "control": {
+      "pg_readme": {
+        "default_version": "0.7.1",
+        "requires": [
+          "hstore"
+        ],
+        "superuser": false,
+        "trusted": false,
+        "relocatable": true
+      },
+      "pg_readme_test_extension": {
+        "default_version": "forever",
+        "superuser": false,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

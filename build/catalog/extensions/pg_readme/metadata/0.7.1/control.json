@@ -1,0 +1,17 @@
+{
+  "pg_readme": {
+    "default_version": "0.7.1",
+    "relocatable": true,
+    "requires": [
+      "hstore"
+    ],
+    "superuser": false,
+    "trusted": false
+  },
+  "pg_readme_test_extension": {
+    "default_version": "forever",
+    "relocatable": true,
+    "superuser": false,
+    "trusted": false
+  }
+}

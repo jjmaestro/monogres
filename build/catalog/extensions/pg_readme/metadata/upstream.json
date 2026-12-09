@@ -1,0 +1,18 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Functions to generate a `README.md` document for a database extension or schema, based on `COMMENT` objects found in the `pg_description` system catalog",
+      "homepage": "https://blog.bigsmoke.us/tag/pg_readme",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [
+        "postgres",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "url": "https://github.com/bigsmoke/pg_readme"
+    },
+    "version": "0.7.1"
+  }
+}
