@@ -180,6 +180,7 @@
     "pg_stat_log",
     "pg_stat_monitor",
     "pg_stat_plans",
+    "pg_stat_tcpinfo",
     "pg_statement_rollback",
     "pg_statviz",
     "pg_store_plans",

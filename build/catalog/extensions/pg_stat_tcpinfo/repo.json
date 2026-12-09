@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{upstream_version}",
+      "gh_org": "jakubwartakEDB",
+      "name": "pg_stat_tcpinfo",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.1.0": {
+      "upstream_version": "1.1",
+      "sha256": "b56551172f4de71358b100194baa94ecb4b781f72f8f73e3d31113c0adf8807b"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.1.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pg_stat_tcpinfo"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.1.0",
+    "description": "Provides pg_stat_tcpinfo to show detailed TCP connection info for sockets owned by the server's OS user on Linux.",
+    "long_description": "pg_stat_tcpinfo shows detailed TCP connection info for sockets owned by the server's OS user on Linux",
+    "homepage": "https://github.com/jakubwartakEDB/pg_stat_tcpinfo",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/jakubwartakEDB/pg_stat_tcpinfo"
+    },
+    "ref": "v1.1",
+    "readme": "https://raw.githubusercontent.com/jakubwartakEDB/pg_stat_tcpinfo/v1.1/README.md",
+    "control": {
+      "pg_stat_tcpinfo": {
+        "default_version": "1.1",
+        "module_pathname": "$libdir/pg_stat_tcpinfo",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

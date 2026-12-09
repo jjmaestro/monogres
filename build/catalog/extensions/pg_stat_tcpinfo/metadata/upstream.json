@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "pg_stat_tcpinfo shows detailed TCP connection info for sockets owned by the server's OS user on Linux",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/jakubwartakEDB/pg_stat_tcpinfo"
+    },
+    "version": "1.1.0"
+  }
+}
