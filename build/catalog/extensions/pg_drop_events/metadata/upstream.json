@@ -1,0 +1,16 @@
+{
+  "latest": {
+    "forge": {
+      "description": "PostgreSQL extension that logs transaction ids of drop table, drop column, drop materialized view statements to aid point in time recovery.",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [
+        "point-in-time-recovery",
+        "postgres",
+        "postgresql"
+      ],
+      "url": "https://github.com/bolajiwahab/pg_drop_events"
+    },
+    "version": "0.1.0"
+  }
+}

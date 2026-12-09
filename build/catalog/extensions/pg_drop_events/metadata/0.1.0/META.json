@@ -1,0 +1,52 @@
+{
+  "abstract": "Logs transaction ids of drop table, drop column, drop materialized view statements to aid point in time recovery.",
+  "description": "This extension logs transaction ids of drop table, drop column, drop materialized view statements to aid point in time recovery.",
+  "generated_by": "Bolaji Wahab",
+  "license": {
+    "PostgreSQL": "https://www.postgresql.org/about/licence"
+  },
+  "maintainer": [
+    "Bolaji Wahab <bolajiwahab23@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_drop_events",
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "PostgreSQL": "17.0.0"
+      },
+      "requires": {
+        "PostgreSQL": "9.5.0",
+        "plpgsql": 0
+      }
+    }
+  },
+  "provides": {
+    "pg_drop_events": {
+      "abstract": "Logs transaction ids of drop table, drop column, drop materialized view statements to aid point in time recovery.",
+      "docfile": "doc/pg_drop_events.md",
+      "file": "src/pg_drop_events.sql",
+      "version": "0.1.0"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/bolajiwahab/pg_drop_events/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/bolajiwahab/pg_drop_events.git",
+      "web": "https://github.com/bolajiwahab/pg_drop_events/"
+    }
+  },
+  "tags": [
+    "pitr",
+    "point in time recovery",
+    "recovery"
+  ],
+  "version": "0.1.0"
+}
