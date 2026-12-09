@@ -1,0 +1,38 @@
+{
+  "latest": {
+    "version": "1.1.0",
+    "description": "Text search parser that splits words with ICU word boundaries",
+    "long_description": "PostgreSQL text search parser that splits words with ICU word boundaries (CJK, Thai, and other unspaced scripts)",
+    "homepage": "https://github.com/benjaminsanborn/icu_parser",
+    "license": "PostgreSQL",
+    "maintainers": [
+      "Benjamin Currie <benjaminsanborn@gmail.com>"
+    ],
+    "keywords": [
+      "text search",
+      "tsvector",
+      "icu",
+      "cjk",
+      "thai",
+      "tokenizer",
+      "full text search"
+    ],
+    "repository": {
+      "url": "https://github.com/benjaminsanborn/textsearch_intl"
+    },
+    "ref": "v1.1.0",
+    "readme": "https://raw.githubusercontent.com/benjaminsanborn/textsearch_intl/v1.1.0/README.md",
+    "control": {
+      "icu_parser": {
+        "default_version": "1.1",
+        "module_pathname": "$libdir/icu_parser",
+        "requires": [
+          "unaccent"
+        ],
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

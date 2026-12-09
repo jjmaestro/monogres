@@ -263,6 +263,7 @@
     "tdigest",
     "tds_fdw",
     "temporal_tables",
+    "textsearch_intl",
     "timescaledb",
     "timescaledb_toolkit",
     "toastinfo",

@@ -1,0 +1,50 @@
+{
+  "abstract": "Text search parser that splits words with ICU word boundaries",
+  "description": "A PostgreSQL text search parser backed by the ICU word break iterator, so Chinese, Japanese, Thai and other scripts written without spaces are split into words for tsvector indexing.",
+  "license": "postgresql",
+  "maintainer": [
+    "Benjamin Currie <benjaminsanborn@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "icu_parser",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "14.0.0",
+        "unaccent": "0"
+      }
+    }
+  },
+  "provides": {
+    "icu_parser": {
+      "abstract": "Text search parser that splits words with ICU word boundaries",
+      "docfile": "README.md",
+      "file": "icu_parser--1.1.sql",
+      "version": "1.1.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/benjaminsanborn/icu_parser/issues"
+    },
+    "homepage": "https://github.com/benjaminsanborn/icu_parser",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/benjaminsanborn/icu_parser.git",
+      "web": "https://github.com/benjaminsanborn/icu_parser"
+    }
+  },
+  "tags": [
+    "text search",
+    "tsvector",
+    "icu",
+    "cjk",
+    "thai",
+    "tokenizer",
+    "full text search"
+  ],
+  "version": "1.1.0"
+}

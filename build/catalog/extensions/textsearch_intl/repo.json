@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "benjaminsanborn",
+      "name": "textsearch_intl",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.1.0": {
+      "sha256": "5d4877403c01d9dc18fadb4525d5ae6dfe811daed686309fd871ad0da81dbcc4"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "1.1.0": ">=16"
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libicu-dev"
+            ]
+          },
+          "13": {
+            "*": [
+              "libicu-dev"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libicu72"
+            ]
+          },
+          "13": {
+            "*": [
+              "libicu76"
+            ]
+          }
+        }
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "icu_parser"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}

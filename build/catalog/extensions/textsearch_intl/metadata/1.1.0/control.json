@@ -1,0 +1,13 @@
+{
+  "icu_parser": {
+    "comment": "Text search parser that splits words with ICU word boundaries",
+    "default_version": "1.1",
+    "module_pathname": "$libdir/icu_parser",
+    "relocatable": true,
+    "requires": [
+      "unaccent"
+    ],
+    "superuser": true,
+    "trusted": false
+  }
+}
