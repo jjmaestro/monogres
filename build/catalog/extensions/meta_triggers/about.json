@@ -1,0 +1,29 @@
+{
+  "latest": {
+    "version": "0.4.0",
+    "description": "Insert, update and delete triggers for the meta system catalog",
+    "long_description": "PostgreSQL Extension: Insert, update and delete triggers that make the meta extension writable",
+    "homepage": "https://github.com/aquameta/meta_triggers",
+    "license": "BSD-2-Clause",
+    "keywords": [
+      "aquameta",
+      "postgresql-extension",
+      "system-catalog",
+      "triggers"
+    ],
+    "repository": {
+      "url": "https://github.com/aquameta/meta_triggers"
+    },
+    "ref": "v0.4.0",
+    "readme": "https://raw.githubusercontent.com/aquameta/meta_triggers/v0.4.0/README.md",
+    "control": {
+      "meta_triggers": {
+        "default_version": "0.4.0",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "meta"
+      }
+    }
+  }
+}

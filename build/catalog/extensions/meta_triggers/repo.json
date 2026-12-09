@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "aquameta",
+      "name": "meta_triggers",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.4.0": {
+      "sha256": "92dc15dc3c3184a9a4495c638374c8d0515d055f6eb3699fdc9dfbcd3b75944f"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.4.0": ">=16"
+      }
+    },
+    "test_ext": {
+      "requires": [
+        "hstore",
+        "meta"
+      ],
+      "smoke": {
+        "extensions": [
+          "meta_triggers"
+        ],
+        "cascade": true
+      }
+    }
+  }
+}
