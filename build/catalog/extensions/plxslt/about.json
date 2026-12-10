@@ -1,0 +1,22 @@
+{
+  "latest": {
+    "version": "0.20140221.0",
+    "description": "PL/XSLT procedural language",
+    "long_description": "XSLT procedural language for PostgreSQL",
+    "homepage": "https://github.com/petere/plxslt",
+    "license": "PostgreSQL",
+    "repository": {
+      "url": "https://github.com/petere/plxslt"
+    },
+    "ref": "0.20140221",
+    "readme": "https://raw.githubusercontent.com/petere/plxslt/0.20140221/README.md",
+    "control": {
+      "plxslt": {
+        "default_version": "1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "{upstream_version}",
+      "gh_org": "petere",
+      "name": "plxslt",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{upstream_version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.20140221.0": {
+      "upstream_version": "0.20140221",
+      "sha256": "7e66018c6f19f37384af5ff6a37188d044750a05e5fd3271bb8943099859dd6a"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.20140221.0": ">=16"
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libxslt1-dev",
+              "libxml2-dev"
+            ]
+          },
+          "13": {
+            "*": [
+              "libxslt1-dev",
+              "libxml2-dev"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libxslt1.1",
+              "libxml2"
+            ]
+          },
+          "13": {
+            "*": [
+              "libxslt1.1",
+              "libxml2"
+            ]
+          }
+        }
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "plxslt"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "XSLT procedural language for PostgreSQL",
+      "kind": "github",
+      "license": "NOASSERTION",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/petere/plxslt"
+    },
+    "version": "0.20140221.0"
+  }
+}

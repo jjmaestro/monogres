@@ -1,0 +1,9 @@
+{
+  "plxslt": {
+    "comment": "PL/XSLT procedural language",
+    "default_version": "1",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}
