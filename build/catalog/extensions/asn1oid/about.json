@@ -1,0 +1,22 @@
+{
+  "latest": {
+    "version": "1.5.0",
+    "description": "asn1oid extension",
+    "long_description": "ASN.1 OID datatype for PostgreSQL",
+    "homepage": "https://github.com/df7cb/pgsql-asn1oid",
+    "license": "GPL-3.0-or-later",
+    "repository": {
+      "url": "https://github.com/df7cb/pgsql-asn1oid"
+    },
+    "ref": "v1.5",
+    "readme": "https://raw.githubusercontent.com/df7cb/pgsql-asn1oid/v1.5/README.md",
+    "control": {
+      "asn1oid": {
+        "default_version": "1",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

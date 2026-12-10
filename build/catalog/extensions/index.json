@@ -78,6 +78,7 @@
     "age",
     "aggs_for_arrays",
     "aggs_for_vecs",
+    "asn1oid",
     "base36",
     "bedquilt",
     "cat_tools",

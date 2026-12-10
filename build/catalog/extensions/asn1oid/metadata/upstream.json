@@ -1,0 +1,12 @@
+{
+  "latest": {
+    "forge": {
+      "description": "ASN.1 OID datatype for PostgreSQL",
+      "kind": "github",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/df7cb/pgsql-asn1oid"
+    },
+    "version": "1.5.0"
+  }
+}
