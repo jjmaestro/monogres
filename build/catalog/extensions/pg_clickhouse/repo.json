@@ -15,7 +15,7 @@
   "metadata": {
     "compatible_with": {
       "postgres": {
-        "0.11.1": ">=14"
+        "0.11.1": ">=16"
       }
     },
     "deps": {
