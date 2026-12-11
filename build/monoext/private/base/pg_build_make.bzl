@@ -1382,6 +1382,30 @@ PY_SHIM_EOF
             # and its exact compiler/linker invocation live only there (the
             # configure stdout says little more than "cannot create
             # executables"). Same convention as `ext/build/pgxs.bzl`.
+            #
+            # Linker probes configure cannot make under cross-compile.
+            # PostgreSQL decides its linker flags by linking AND RUNNING a
+            # test program; a cross configure cannot run one, so each such
+            # probe falls back to "assuming no". For `--export-dynamic`
+            # (PG 16+, `LDFLAGS_EX_BE`) that fallback is not a lost
+            # optimization but a broken server: the backend is linked
+            # without its dynamic symbol table, and no loadable module can
+            # resolve a backend symbol: initdb dies loading
+            # `dict_snowball.so` ("undefined symbol: lowerstr"). Both flags
+            # are GNU-ld options lld implements, and the native build of the
+            # same tree answers "yes" to both, so the answers are seeded
+            # here to keep a cross build link-identical to a native one.
+            # A configure without one of these probes (PG 15 sets
+            # `export_dynamic` in Makefile.linux instead) ignores the
+            # assignment.
+            local cross_cache=()
+            if [ "$$CROSS_COMPILING" = "1" ]; then
+                cross_cache+=(
+                    "pgac_cv_prog_cc_LDFLAGS_EX_BE__Wl___export_dynamic=yes"
+                    "pgac_cv_prog_cc_LDFLAGS__Wl___as_needed=yes"
+                )
+            fi
+
             local configure_rc=0
             (
                 cd "$$workdir" \\
@@ -1396,7 +1420,8 @@ PY_SHIM_EOF
                     PYTHONPATH="$$python_shim_dir" \\
                     ./configure "$${{configure_args[@]}}" \\
                         --build="$$EXEC_MULTIARCH" \\
-                        --host="$$TARGET_MULTIARCH"
+                        --host="$$TARGET_MULTIARCH" \\
+                        "$${{cross_cache[@]}}"
             ) || configure_rc=$$?
 
             if [ "$$configure_rc" -ne 0 ]; then
