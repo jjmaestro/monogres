@@ -1,0 +1,17 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Interfaces to query ClickHouse databases from PostgreSQL",
+      "kind": "github",
+      "license": "Apache-2.0",
+      "topics": [
+        "clickhouse",
+        "fdw",
+        "postgresql",
+        "sql"
+      ],
+      "url": "https://github.com/ClickHouse/pg_clickhouse"
+    },
+    "version": "0.11.1"
+  }
+}

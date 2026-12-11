@@ -1,0 +1,37 @@
+{
+  "latest": {
+    "version": "0.11.1",
+    "description": "Interfaces to query ClickHouse databases from PostgreSQL",
+    "long_description": "Interfaces to query ClickHouse databases from PostgreSQL",
+    "homepage": "https://github.com/ClickHouse/pg_clickhouse",
+    "license": "Apache-2.0",
+    "maintainers": [
+      "David E. Wheeler <david@justatheory.com>",
+      "serprex <philip.dube@clickhouse.com>",
+      "Josh Ventura <josh.ventura@clickhouse.com>"
+    ],
+    "keywords": [
+      "foreign data wrapper",
+      "fdw",
+      "clickhouse",
+      "analytics",
+      "external data",
+      "pushdown",
+      "aggregate",
+      "postgresql",
+      "sql"
+    ],
+    "repository": {
+      "url": "https://github.com/ClickHouse/pg_clickhouse"
+    },
+    "control": {
+      "pg_clickhouse": {
+        "default_version": "0.11",
+        "module_pathname": "pg_clickhouse",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "abstract": "Query ClickHouse databases from PostgreSQL",
+  "description": "Provides a Foreign Data Wrapper and other interfaces for easy and efficient access to ClickHouse databases, including pushdown of WHERE, JOIN, and aggregates expressions as well as comprehensive EXPLAIN and ANALYZE support.",
+  "generated_by": "David E. Wheeler",
+  "license": "apache_2_0",
+  "maintainer": [
+    "David E. Wheeler <david@justatheory.com>",
+    "serprex <philip.dube@clickhouse.com>",
+    "Josh Ventura <josh.ventura@clickhouse.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_clickhouse",
+  "no_index": {
+    "directory": [
+      "vendor",
+      "test"
+    ]
+  },
+  "prereqs": {
+    "runtime": {
+      "recommends": {
+        "re2": "0.1.0"
+      },
+      "requires": {
+        "PostgreSQL": "14.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_clickhouse": {
+      "abstract": "Interfaces to query ClickHouse databases from Postgres",
+      "docfile": "doc/pg_clickhouse.md",
+      "file": "pg_clickhouse.control",
+      "version": "0.11.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "http://github.com/clickhouse/pg_clickhouse/issues/"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git://github.com/clickhouse/pg_clickhouse.git",
+      "web": "http://github.com/clickhouse/pg_clickhouse/"
+    }
+  },
+  "tags": [
+    "foreign data wrapper",
+    "fdw",
+    "clickhouse",
+    "analytics",
+    "external data",
+    "pushdown",
+    "aggregate"
+  ],
+  "version": "0.11.1"
+}
