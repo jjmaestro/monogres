@@ -10,6 +10,10 @@
     }
   },
   "versions": {
+    "19.0": {
+      "tag": "REL_19_0",
+      "sha256": "cf1ad834ccc6cd51cc8463cc1b3bb459b437ec708c816e4ff4b3bbd1172d9650"
+    },
     "18.7": {
       "tag": "REL_18_7",
       "sha256": "45f3415b3de739c02d44e2f753867f20896412ba7856a145e6865dd96a73e2a4"
@@ -296,6 +300,12 @@
       }
     },
     "introspect": {
+      "19.0": {
+        "barebones": "//catalog/postgres/introspect:postgres~19.0~barebones.json",
+        "minimal": "//catalog/postgres/introspect:postgres~19.0~minimal.json",
+        "regular": "//catalog/postgres/introspect:postgres~19.0~regular.json",
+        "full": "//catalog/postgres/introspect:postgres~19.0~full.json"
+      },
       "18.7": {
         "barebones": "//catalog/postgres/introspect:postgres~18.7~barebones.json",
         "minimal": "//catalog/postgres/introspect:postgres~18.7~minimal.json",
@@ -656,7 +666,7 @@
       },
       {
         "label": "//catalog/postgres/patches:0002-16.0-fix-pgflex-propagate-environment-to-flex-subprocess.patch",
-        "spec": ">=16.0/*"
+        "spec": ">=16.0,<19.0/*"
       },
       {
         "label": "//catalog/postgres/patches:0003-16.0-fix-pgflex-suppress-line-directives.patch",
@@ -676,7 +686,11 @@
       },
       {
         "label": "//catalog/postgres/patches:0006-17.0-hack-remove-execroot-from-CC.patch",
-        "spec": ">=17.*/*"
+        "spec": ">=17.0,<19.0/*"
+      },
+      {
+        "label": "//catalog/postgres/patches:0006-19.0-hack-remove-execroot-from-CC.patch",
+        "spec": ">=19.0/*"
       },
       {
         "label": "//catalog/postgres/patches:0007-16.0-feat-add-build-option-to-disable-contrib-builds.patch",
@@ -696,7 +710,11 @@
       },
       {
         "label": "//catalog/postgres/patches:0007-18.0-feat-add-build-option-to-disable-contrib-builds.patch",
-        "spec": ">=18.0/*"
+        "spec": ">=18.0,<19.0/*"
+      },
+      {
+        "label": "//catalog/postgres/patches:0007-19.0-feat-add-build-option-to-disable-contrib-builds.patch",
+        "spec": ">=19.0/*"
       },
       {
         "label": "//catalog/postgres/patches:0008-16.0-fix-guard-openssl-path-when-not-found.patch",

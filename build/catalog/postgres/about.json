@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "18.7",
+    "version": "19.0",
     "description": "The World's Most Advanced Open Source Relational Database",
     "long_description": "PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.",
     "homepage": "https://www.postgresql.org/",
@@ -8,8 +8,8 @@
     "repository": {
       "url": "https://github.com/postgres/postgres"
     },
-    "ref": "REL_18_7",
-    "readme": "https://raw.githubusercontent.com/postgres/postgres/REL_18_7/README.md",
+    "ref": "REL_19_0",
+    "readme": "https://raw.githubusercontent.com/postgres/postgres/REL_19_0/README.md",
     "contrib": {
       "amcheck": {
         "description": "functions for verifying relation integrity",
@@ -93,7 +93,7 @@
         "license": "PostgreSQL",
         "control": {
           "btree_gin": {
-            "default_version": "1.3",
+            "default_version": "1.4",
             "module_pathname": "$libdir/btree_gin",
             "superuser": true,
             "trusted": true,
@@ -107,7 +107,7 @@
         "license": "PostgreSQL",
         "control": {
           "btree_gist": {
-            "default_version": "1.8",
+            "default_version": "1.9",
             "module_pathname": "$libdir/btree_gist",
             "superuser": true,
             "trusted": true,
@@ -484,7 +484,7 @@
         "license": "PostgreSQL",
         "control": {
           "pg_buffercache": {
-            "default_version": "1.6",
+            "default_version": "1.7",
             "module_pathname": "$libdir/pg_buffercache",
             "superuser": true,
             "trusted": false,
@@ -534,13 +534,27 @@
           }
         }
       },
+      "pg_stash_advice": {
+        "description": "store and automatically apply plan advice",
+        "long_description": "store and automatically apply plan advice",
+        "license": "PostgreSQL",
+        "control": {
+          "pg_stash_advice": {
+            "default_version": "1.0",
+            "module_pathname": "$libdir/pg_stash_advice",
+            "superuser": true,
+            "trusted": false,
+            "relocatable": true
+          }
+        }
+      },
       "pg_stat_statements": {
         "description": "track planning and execution statistics of all SQL statements executed",
         "long_description": "track planning and execution statistics of all SQL statements executed",
         "license": "PostgreSQL",
         "control": {
           "pg_stat_statements": {
-            "default_version": "1.12",
+            "default_version": "1.13",
             "module_pathname": "$libdir/pg_stat_statements",
             "superuser": true,
             "trusted": false,
@@ -742,7 +756,7 @@
         "license": "PostgreSQL",
         "control": {
           "postgres_fdw": {
-            "default_version": "1.2",
+            "default_version": "1.3",
             "module_pathname": "$libdir/postgres_fdw",
             "superuser": true,
             "trusted": false,
@@ -897,6 +911,48 @@
     }
   },
   "versions": {
+    "18.7": {
+      "ref": "REL_18_7",
+      "readme": "https://raw.githubusercontent.com/postgres/postgres/REL_18_7/README.md",
+      "contrib": {
+        "pg_stash_advice": null,
+        "btree_gin": {
+          "control": {
+            "btree_gin": {
+              "default_version": "1.3"
+            }
+          }
+        },
+        "btree_gist": {
+          "control": {
+            "btree_gist": {
+              "default_version": "1.8"
+            }
+          }
+        },
+        "pg_buffercache": {
+          "control": {
+            "pg_buffercache": {
+              "default_version": "1.6"
+            }
+          }
+        },
+        "pg_stat_statements": {
+          "control": {
+            "pg_stat_statements": {
+              "default_version": "1.12"
+            }
+          }
+        },
+        "postgres_fdw": {
+          "control": {
+            "postgres_fdw": {
+              "default_version": "1.2"
+            }
+          }
+        }
+      }
+    },
     "18.6": {
       "ref": "REL_18_6",
       "readme": "https://raw.githubusercontent.com/postgres/postgres/REL_18_6/README.md"

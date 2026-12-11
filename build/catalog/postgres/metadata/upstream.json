@@ -1,6 +1,6 @@
 {
   "latest": {
-    "version": "18.7",
+    "version": "19.0",
     "forge": {
       "kind": "github",
       "url": "https://github.com/postgres/postgres",
@@ -12,6 +12,7 @@
     }
   },
   "versions": {
+    "18.7": {},
     "18.6": {},
     "18.4": {},
     "18.3": {},
