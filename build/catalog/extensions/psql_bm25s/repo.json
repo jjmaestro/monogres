@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "v{version}",
+      "gh_org": "Intelligent-Internet",
+      "name": "Evoke",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "0.4.14": {
+      "sha256": "d99fe26513a3f722f430c0b233fa802aefa7a468c47cbe92cd0398f74e1e6cc3"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.4.14": ">=16"
+      }
+    },
+    "deps": {
+      "buildtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libicu-dev",
+              "pkgconf"
+            ]
+          },
+          "13": {
+            "*": [
+              "libicu-dev",
+              "pkgconf"
+            ]
+          }
+        }
+      },
+      "runtime": {
+        "debian": {
+          "12": {
+            "*": [
+              "libicu72"
+            ]
+          },
+          "13": {
+            "*": [
+              "libicu76"
+            ]
+          }
+        }
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "psql_bm25s"
+        ]
+      }
+    }
+  }
+}

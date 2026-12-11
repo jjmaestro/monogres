@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "0.4.14",
+    "description": "PostgreSQL extension for BM25-family lexical retrieval",
+    "long_description": "The fastest PostgreSQL BM25 engine, now support Sparse Semantic Retrieval in the same index.",
+    "homepage": "https://github.com/Intelligent-Internet/Evoke",
+    "license": "Apache-2.0",
+    "repository": {
+      "url": "https://github.com/Intelligent-Internet/Evoke"
+    },
+    "ref": "v0.4.14",
+    "readme": "https://raw.githubusercontent.com/Intelligent-Internet/Evoke/v0.4.14/README.md",
+    "control": {
+      "psql_bm25s": {
+        "default_version": "0.4.14",
+        "module_pathname": "$libdir/psql_bm25s",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": false
+      }
+    }
+  }
+}
