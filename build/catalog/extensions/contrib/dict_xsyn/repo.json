@@ -616,6 +616,12 @@
           "share/extension/dict_xsyn--1.0.sql",
           "share/extension/dict_xsyn.control",
           "share/tsearch_data/xsyn_sample.rules"
+        ],
+        "19.0": [
+          "lib/dict_xsyn.so",
+          "share/extension/dict_xsyn--1.0.sql",
+          "share/extension/dict_xsyn.control",
+          "share/tsearch_data/xsyn_sample.rules"
         ]
       }
     }
@@ -717,7 +723,8 @@
       "18.3",
       "18.4",
       "18.6",
-      "18.7"
+      "18.7",
+      "19.0"
     ]
   }
 }

@@ -661,6 +661,13 @@
           "share/extension/earthdistance--1.1--1.2.sql",
           "share/extension/earthdistance--1.1.sql",
           "share/extension/earthdistance.control"
+        ],
+        "19.0": [
+          "lib/earthdistance.so",
+          "share/extension/earthdistance--1.0--1.1.sql",
+          "share/extension/earthdistance--1.1--1.2.sql",
+          "share/extension/earthdistance--1.1.sql",
+          "share/extension/earthdistance.control"
         ]
       }
     },
@@ -784,7 +791,8 @@
       "18.3",
       "18.4",
       "18.6",
-      "18.7"
+      "18.7",
+      "19.0"
     ]
   }
 }

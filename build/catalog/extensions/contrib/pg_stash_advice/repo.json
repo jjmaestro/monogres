@@ -1,0 +1,20 @@
+{
+  "kind": "contrib",
+  "metadata": {
+    "files": {
+      "postgres": {
+        "19.0": [
+          "lib/pg_stash_advice.so",
+          "share/extension/pg_stash_advice--1.0.sql",
+          "share/extension/pg_stash_advice.control"
+        ]
+      }
+    }
+  },
+  "version": 1,
+  "versions": {
+    "postgres": [
+      "19.0"
+    ]
+  }
+}

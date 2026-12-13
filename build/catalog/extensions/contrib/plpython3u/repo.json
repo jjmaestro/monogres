@@ -2031,6 +2031,29 @@
           "share/locale/vi/LC_MESSAGES/plpython-18.mo",
           "share/locale/zh_CN/LC_MESSAGES/plpython-18.mo",
           "share/locale/zh_TW/LC_MESSAGES/plpython-18.mo"
+        ],
+        "19.0": [
+          "lib/plpython3.so",
+          "share/extension/plpython3u--1.0.sql",
+          "share/extension/plpython3u.control",
+          "share/locale/cs/LC_MESSAGES/plpython-19.mo",
+          "share/locale/de/LC_MESSAGES/plpython-19.mo",
+          "share/locale/el/LC_MESSAGES/plpython-19.mo",
+          "share/locale/es/LC_MESSAGES/plpython-19.mo",
+          "share/locale/fr/LC_MESSAGES/plpython-19.mo",
+          "share/locale/it/LC_MESSAGES/plpython-19.mo",
+          "share/locale/ja/LC_MESSAGES/plpython-19.mo",
+          "share/locale/ka/LC_MESSAGES/plpython-19.mo",
+          "share/locale/ko/LC_MESSAGES/plpython-19.mo",
+          "share/locale/pl/LC_MESSAGES/plpython-19.mo",
+          "share/locale/pt_BR/LC_MESSAGES/plpython-19.mo",
+          "share/locale/ru/LC_MESSAGES/plpython-19.mo",
+          "share/locale/sv/LC_MESSAGES/plpython-19.mo",
+          "share/locale/tr/LC_MESSAGES/plpython-19.mo",
+          "share/locale/uk/LC_MESSAGES/plpython-19.mo",
+          "share/locale/vi/LC_MESSAGES/plpython-19.mo",
+          "share/locale/zh_CN/LC_MESSAGES/plpython-19.mo",
+          "share/locale/zh_TW/LC_MESSAGES/plpython-19.mo"
         ]
       }
     }
@@ -2132,7 +2155,8 @@
       "18.3",
       "18.4",
       "18.6",
-      "18.7"
+      "18.7",
+      "19.0"
     ]
   }
 }

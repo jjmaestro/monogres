@@ -1,0 +1,19 @@
+{
+  "kind": "contrib",
+  "metadata": {
+    "files": {
+      "postgres": {
+        "19.0": [
+          "include/server/contrib/pg_plan_advice/pg_plan_advice.h",
+          "lib/pg_plan_advice.so"
+        ]
+      }
+    }
+  },
+  "version": 1,
+  "versions": {
+    "postgres": [
+      "19.0"
+    ]
+  }
+}

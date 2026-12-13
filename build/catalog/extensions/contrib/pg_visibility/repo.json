@@ -705,6 +705,13 @@
           "share/extension/pg_visibility--1.1--1.2.sql",
           "share/extension/pg_visibility--1.1.sql",
           "share/extension/pg_visibility.control"
+        ],
+        "19.0": [
+          "lib/pg_visibility.so",
+          "share/extension/pg_visibility--1.0--1.1.sql",
+          "share/extension/pg_visibility--1.1--1.2.sql",
+          "share/extension/pg_visibility--1.1.sql",
+          "share/extension/pg_visibility.control"
         ]
       }
     }
@@ -806,7 +813,8 @@
       "18.3",
       "18.4",
       "18.6",
-      "18.7"
+      "18.7",
+      "19.0"
     ]
   }
 }

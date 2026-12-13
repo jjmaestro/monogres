@@ -705,6 +705,13 @@
           "share/extension/hstore_plperl.control",
           "share/extension/hstore_plperlu--1.0.sql",
           "share/extension/hstore_plperlu.control"
+        ],
+        "19.0": [
+          "lib/hstore_plperl.so",
+          "share/extension/hstore_plperl--1.0.sql",
+          "share/extension/hstore_plperl.control",
+          "share/extension/hstore_plperlu--1.0.sql",
+          "share/extension/hstore_plperlu.control"
         ]
       }
     },
@@ -836,7 +843,8 @@
       "18.3",
       "18.4",
       "18.6",
-      "18.7"
+      "18.7",
+      "19.0"
     ]
   }
 }

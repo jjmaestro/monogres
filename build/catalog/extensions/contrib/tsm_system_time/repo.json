@@ -527,6 +527,11 @@
           "lib/tsm_system_time.so",
           "share/extension/tsm_system_time--1.0.sql",
           "share/extension/tsm_system_time.control"
+        ],
+        "19.0": [
+          "lib/tsm_system_time.so",
+          "share/extension/tsm_system_time--1.0.sql",
+          "share/extension/tsm_system_time.control"
         ]
       }
     }
@@ -628,7 +633,8 @@
       "18.3",
       "18.4",
       "18.6",
-      "18.7"
+      "18.7",
+      "19.0"
     ]
   }
 }
