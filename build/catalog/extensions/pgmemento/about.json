@@ -1,0 +1,41 @@
+{
+  "latest": {
+    "version": "0.7.4",
+    "description": "Audit trail with schema versioning for PostgreSQL using transaction-based logging",
+    "long_description": "Audit trail with schema versioning for PostgreSQL using transaction-based logging",
+    "homepage": "https://github.com/pgMemento/pgMemento",
+    "license": "LGPL-3.0",
+    "maintainers": [
+      "Felix Kunde <felix-kunde@gmx.de>"
+    ],
+    "keywords": [
+      "audit",
+      "auditing",
+      "trail",
+      "log",
+      "logging",
+      "history",
+      "versioning",
+      "journaling",
+      "pgmemento",
+      "audit-trail",
+      "jsonb",
+      "plpgsql",
+      "postgresql",
+      "transaction-log"
+    ],
+    "repository": {
+      "url": "https://github.com/pgMemento/pgMemento"
+    },
+    "control": {
+      "pgmemento": {
+        "default_version": "0.7.4",
+        "module_pathname": "$libdir/pgmemento",
+        "superuser": false,
+        "trusted": false,
+        "relocatable": false,
+        "schema": "pgmemento"
+      }
+    }
+  }
+}

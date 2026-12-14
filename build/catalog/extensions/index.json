@@ -222,6 +222,7 @@
     "pgfincore",
     "pgjwt",
     "pglogical",
+    "pgmemento",
     "pgmeminfo",
     "pgmnemo",
     "pgmonitor",

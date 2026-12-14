@@ -1,0 +1,19 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Audit trail with schema versioning for PostgreSQL using transaction-based logging",
+      "kind": "github",
+      "license": "LGPL-3.0",
+      "topics": [
+        "audit-trail",
+        "jsonb",
+        "plpgsql",
+        "postgresql",
+        "transaction-log",
+        "versioning"
+      ],
+      "url": "https://github.com/pgMemento/pgMemento"
+    },
+    "version": "0.7.4"
+  }
+}

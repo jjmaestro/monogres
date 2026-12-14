@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sources": {
+    "pgxn": {
+      "name": "pgmemento",
+      "strip_prefix": "{name}-{version}",
+      "url": "https://api.pgxn.org/dist/{name}/{version}/{name}-{version}.zip"
+    }
+  },
+  "versions": {
+    "0.7.4": {
+      "sha256": "0f8cf248a06fd46f809a9216c051c49878f2c11824f355b91d646ad682238bff"
+    }
+  },
+  "metadata": {
+    "compatible_with": {
+      "postgres": {
+        "0.7.4": ">=16"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "pgmemento"
+        ]
+      }
+    }
+  }
+}
