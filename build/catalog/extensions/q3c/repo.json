@@ -16,6 +16,12 @@
     }
   },
   "metadata": {
+    "patches": [
+      {
+        "label": "//catalog/extensions/q3c/patches:0001-2.0.6-probe-pg_config-only-without-PGXS.patch",
+        "spec": ">=2.0.6/*"
+      }
+    ],
     "compatible_with": {
       "postgres": {
         "2.0.6": ">=16"
