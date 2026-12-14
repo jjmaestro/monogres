@@ -304,6 +304,29 @@ fi
 
 PGROOT="$(dirname "$(dirname "$initdb")")"
 
+# ---- runtime closure: extract it and make its libraries loadable ----
+# setup_closure <tar>...: closure_setup.sh extracts the tars into $CLOSURE and
+# picks how its libraries are found; sets `multiarch` and `lib_mode`.
+#   chroot: the empty hermetic sandbox, where ld.so finds the closure through
+#           the chroot's standard lib paths, and each lane bridges PGROOT/lib
+#           there too (PG is built rpath=false).
+#   ldpath: any root with its own loader and glibc, which the action cannot
+#           write (a remote worker, an un-sandboxed run): through
+#           LD_LIBRARY_PATH, PGROOT/lib first so PG's own client libs win over
+#           a same-named closure lib (see the smoke lane), then the closure
+#           without glibc's own libs, which stay the root's.
+# Call it after PGROOT is final (the extension overlay replaces it).
+setup_closure() {
+  local out
+  out="$(bash "$closure_setup" "$sysroot_lib" "$bsdtar" "$CLOSURE" "$@")" || exit 1
+  multiarch="${out%% *}"
+  lib_mode="${out##* }"
+  if [ "$lib_mode" = ldpath ]; then
+    export LD_LIBRARY_PATH="$PGROOT/lib:$CLOSURE/.ldpath${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+  fi
+  echo "   runtime closure: $multiarch, libraries by $lib_mode" >&2
+}
+
 # --- interactive psql dev mode (bazel run, un-sandboxed, inside the container) ---
 # Spins the temp instance the test lane would, then drops into psql instead of
 # pg_regress. The container has the ELF loader + glibc, so the runtime closure
@@ -317,6 +340,7 @@ if [ "$mode" = "psql" ]; then
   trap '"$PGROOT/bin/pg_ctl" -D "$WORK/data" -m fast -w stop >/dev/null 2>&1 || true; rm -rf "$WORK"' EXIT INT TERM
   CLOSURE="$WORK/closure"
   multiarch="$(bash "$closure_setup" "$sysroot_lib" "$bsdtar" "$CLOSURE" "$runtime_tar" --mode run)"
+  multiarch="${multiarch%% *}"
   export LD_LIBRARY_PATH="$CLOSURE/lib/$multiarch:$CLOSURE/usr/lib/$multiarch:$PGROOT/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
   # perl/python stdlib dirs are release-versioned; resolve the versioned dir
   # names from the closure (bookworm 5.36/3.11, trixie 5.40/3.13) instead of
@@ -376,16 +400,15 @@ fi
 # --ext-name under ON_ERROR_STOP, so a broken build/install/load (a missing .so,
 # an unsatisfied dlopen, a bad .control/.sql) surfaces as a non-zero exit. No
 # expected output, one cluster, no pg_regress. Self-contained like the psql dev
-# mode above, but sandboxed: the runtime closure is reached through the chroot's
-# standard lib paths (closure_setup's default chroot mode), with the extension's
-# OWN runtime deps (--ext-runtime-from) layered on so its .so resolves its NEEDED
-# third-party libraries.
+# mode above, but sandboxed: the runtime closure is reached as `setup_closure`
+# picks, with the extension's OWN runtime deps (--ext-runtime-from) layered on
+# so its .so resolves its NEEDED third-party libraries.
 if [ "$kind" = "smoke" ]; then
   [ -n "$ext_names" ] || { echo "ERROR: smoke kind needs at least one --ext-name" >&2; exit 1; }
   export LC_ALL=C LANG=C
   CLOSURE="${TEST_TMPDIR:?TEST_TMPDIR unset}/closure"
   # shellcheck disable=SC2086  # intentional word-split: space-separated ext runtime rlocs
-  multiarch="$(bash "$closure_setup" "$sysroot_lib" "$bsdtar" "$CLOSURE" "$runtime_tar" $ext_runtime_tars)"
+  setup_closure "$runtime_tar" $ext_runtime_tars
 
   # locale data: initdb runs glibc `locale -a` against the compiled-in absolute
   # /usr/lib/locale to seed pg_collation, so bridge the closure's locale dir
@@ -402,13 +425,15 @@ if [ "$kind" = "smoke" ]; then
   # (e.g. libpq5) can be older than PG's own, and a PG binary would otherwise
   # load it and die on a missing newer symbol. PG's client libs are
   # version-locked to its own binaries, so they are authoritative.
-  pg_libdst="/usr/lib/$multiarch"
-  mkdir -p "$pg_libdst" 2>/dev/null || true
-  for src in "$PGROOT"/lib/*.so*; do
-    [ -e "$src" ] || continue
-    dst="$pg_libdst/$(basename "$src")"
-    ln -sf "$src" "$dst" 2>/dev/null || true
-  done
+  if [ "$lib_mode" = chroot ]; then
+    pg_libdst="/usr/lib/$multiarch"
+    mkdir -p "$pg_libdst" 2>/dev/null || true
+    for src in "$PGROOT"/lib/*.so*; do
+      [ -e "$src" ] || continue
+      dst="$pg_libdst/$(basename "$src")"
+      ln -sf "$src" "$dst" 2>/dev/null || true
+    done
+  fi
 
   SMOKE_DATA="$TEST_TMPDIR/smoke-data"
   # Short socket dir: the runfiles/TEST_TMPDIR paths exceed sun_path (107).
@@ -456,21 +481,23 @@ if [ "$kind" = "integration" ]; then
   export LC_ALL=C LANG=C
   CLOSURE="${TEST_TMPDIR:?TEST_TMPDIR unset}/closure"
   # shellcheck disable=SC2086  # intentional word-split: space-separated ext runtime rlocs
-  multiarch="$(bash "$closure_setup" "$sysroot_lib" "$bsdtar" "$CLOSURE" "$runtime_tar" $ext_runtime_tars)"
+  setup_closure "$runtime_tar" $ext_runtime_tars
 
   # locale + PG client-lib bridges (see the regress lane for the rationale).
   if [ -d "$CLOSURE/usr/lib/locale" ] && [ ! -e /usr/lib/locale ]; then
     mkdir -p /usr/lib 2>/dev/null || true
     ln -s "$CLOSURE/usr/lib/locale" /usr/lib/locale 2>/dev/null || true
   fi
-  pg_libdst="/usr/lib/$multiarch"
-  mkdir -p "$pg_libdst" 2>/dev/null || true
-  for src in "$PGROOT"/lib/*.so*; do
-    [ -e "$src" ] || continue
-    dst="$pg_libdst/$(basename "$src")"
-    [ -e "$dst" ] && continue
-    ln -s "$src" "$dst" 2>/dev/null || true
-  done
+  if [ "$lib_mode" = chroot ]; then
+    pg_libdst="/usr/lib/$multiarch"
+    mkdir -p "$pg_libdst" 2>/dev/null || true
+    for src in "$PGROOT"/lib/*.so*; do
+      [ -e "$src" ] || continue
+      dst="$pg_libdst/$(basename "$src")"
+      [ -e "$dst" ] && continue
+      ln -s "$src" "$dst" 2>/dev/null || true
+    done
+  fi
   # Cross-cluster connections go by host (citus_add_node host=127.0.0.1), so
   # pin localhost and give 127.0.0.1 a files-only resolution.
   [ -e /etc/hosts ] || printf '127.0.0.1 localhost\n' > /etc/hosts 2>/dev/null || true
@@ -652,7 +679,7 @@ CLOSURE="${TEST_TMPDIR:?TEST_TMPDIR unset}/closure"
 # regress suite passes its extension's runtime-deps tar(s); closure_setup.sh is
 # additive and multi-tar, so layer either onto the runtime closure when present.
 # shellcheck disable=SC2086  # intentional: ${test_tar:+...} 0/1 arg + ext runtime word-split
-multiarch="$(bash "$closure_setup" "$sysroot_lib" "$bsdtar" "$CLOSURE" "$runtime_tar" ${test_tar:+"$test_tar"} $ext_runtime_tars)"
+setup_closure "$runtime_tar" ${test_tar:+"$test_tar"} $ext_runtime_tars
 
 # tzdata: PG is built --with-system-tzdata=/usr/share/zoneinfo, so pg_regress
 # reads whatever timezone database lives there at run time. The runtime closure
@@ -717,15 +744,18 @@ fi
 
 # PG was built with rpath=false: bridge its own client libs (libpq.so.5, ...)
 # from PGROOT/lib into the chroot's standard multiarch path, as the OCI runtime
-# layer would. Backend modules under PGROOT/lib/postgresql load via pkglibdir.
-pg_libdst="/usr/lib/$multiarch"
-mkdir -p "$pg_libdst" 2>/dev/null || true
-for src in "$PGROOT"/lib/*.so*; do
-  [ -e "$src" ] || continue
-  dst="$pg_libdst/$(basename "$src")"
-  [ -e "$dst" ] && continue
-  ln -s "$src" "$dst" 2>/dev/null || true
-done
+# layer would (the ldpath lane has PGROOT/lib on LD_LIBRARY_PATH instead).
+# Backend modules under PGROOT/lib/postgresql load via pkglibdir.
+if [ "$lib_mode" = chroot ]; then
+  pg_libdst="/usr/lib/$multiarch"
+  mkdir -p "$pg_libdst" 2>/dev/null || true
+  for src in "$PGROOT"/lib/*.so*; do
+    [ -e "$src" ] || continue
+    dst="$pg_libdst/$(basename "$src")"
+    [ -e "$dst" ] && continue
+    ln -s "$src" "$dst" 2>/dev/null || true
+  done
+fi
 
 # ---- embedded-PL interpreter library roots (plpython3u / plperl / pltcl) ----
 # The PL .so's embed an interpreter that resolves its stdlib from compiled-in
