@@ -1,0 +1,10 @@
+{
+  "pgaudit": {
+    "comment": "provides auditing functionality",
+    "default_version": "19.0",
+    "module_pathname": "$libdir/pgaudit",
+    "relocatable": true,
+    "superuser": true,
+    "trusted": false
+  }
+}

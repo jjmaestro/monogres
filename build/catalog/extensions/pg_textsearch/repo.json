@@ -11,6 +11,9 @@
     }
   },
   "versions": {
+    "1.6.0": {
+      "sha256": "83e455d462304bea03afc25fd92925c8e67551936e378903d9245d932d9a05b0"
+    },
     "1.5.1": {
       "sha256": "2e7fb76ed96176afc6d16cc5d095ced2cb233ff27fbeaa8c7bfffc82e02f7498"
     }
@@ -18,7 +21,8 @@
   "metadata": {
     "compatible_with": {
       "postgres": {
-        "1.5.1": ">=17"
+        "1.6.0": ">=19",
+        "1.5.1": ">=17, <19"
       }
     },
     "test_ext": {

@@ -1,8 +1,8 @@
 {
   "latest": {
-    "version": "1.8.1",
+    "version": "1.9.0",
     "description": "optimizer hints for PostgreSQL",
-    "long_description": "Extension adding support for optimizer hints in PostgreSQL",
+    "long_description": "This library adds support for query hints in SQL comments in PostgreSQL 19.",
     "homepage": "https://github.com/ossc-db/pg_hint_plan",
     "license": "BSD-3-Clause",
     "maintainers": [
@@ -17,11 +17,10 @@
     "repository": {
       "url": "https://github.com/ossc-db/pg_hint_plan"
     },
-    "ref": "REL18_1_8_1",
-    "readme": "https://raw.githubusercontent.com/ossc-db/pg_hint_plan/REL18_1_8_1/README.md",
+    "ref": "REL19_1_9_0",
     "control": {
       "pg_hint_plan": {
-        "default_version": "1.8.1",
+        "default_version": "1.9.0",
         "superuser": true,
         "trusted": false,
         "relocatable": false,
@@ -30,6 +29,16 @@
     }
   },
   "versions": {
+    "1.8.1": {
+      "long_description": "Extension adding support for optimizer hints in PostgreSQL",
+      "ref": "REL18_1_8_1",
+      "readme": "https://raw.githubusercontent.com/ossc-db/pg_hint_plan/REL18_1_8_1/README.md",
+      "control": {
+        "pg_hint_plan": {
+          "default_version": "1.8.1"
+        }
+      }
+    },
     "1.7.2": {
       "ref": "REL17_1_7_2",
       "readme": "https://raw.githubusercontent.com/ossc-db/pg_hint_plan/REL17_1_7_2/README.md",

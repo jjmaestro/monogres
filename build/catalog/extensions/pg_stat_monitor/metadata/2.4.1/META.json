@@ -1,0 +1,46 @@
+{
+  "abstract": "PostgreSQL Query Performance Monitoring Tool",
+  "description": "pg_stat_monitor is a PostgreSQL Query Performance Monitoring tool, based on PostgreSQL's contrib module pg_stat_statements. PostgreSQL’s pg_stat_statements provides the basic statistics, which is sometimes not enough. The major shortcoming in pg_stat_statements is that it accumulates all the queries and their statistics and does not provide aggregated statistics nor histogram information. In this case, a user would need to calculate the aggregates, which is quite an expensive operation.",
+  "license": "postgresql",
+  "maintainer": [
+    "Artem Gavrilov <artem.gavrilov@percona.com>",
+    "Percona PostgreSQL Team <postgresql@percona.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_stat_monitor",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "14.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_stat_monitor": {
+      "abstract": "PostgreSQL Query Performance Monitoring Tool",
+      "docfile": "README.md",
+      "file": "pg_stat_monitor--2.3--2.4.sql",
+      "version": "2.4.1"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://perconadev.atlassian.net/jira/software/c/projects/PG/issues"
+    },
+    "homepage": "https://github.com/percona/pg_stat_monitor",
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/percona/pg_stat_monitor.git",
+      "web": "https://github.com/percona/pg_stat_monitor"
+    }
+  },
+  "tags": [
+    "monitoring",
+    "statistics-collector",
+    "statistics"
+  ],
+  "version": "2.4.1"
+}

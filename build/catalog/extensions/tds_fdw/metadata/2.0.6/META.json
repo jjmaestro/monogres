@@ -1,0 +1,51 @@
+{
+  "abstract": "TDS Foreign data wrapper",
+  "description": "This library contains a single PostgreSQL extension, a foreign data wrapper called \"tds_fdw\". It can be used to communicate with Microsoft SQL Server and Sybase databases.",
+  "generated_by": "Geoff Montee",
+  "license": "postgresql",
+  "maintainer": [
+    "Geoff Montee <geoff.montee@gmail.com>"
+  ],
+  "meta-spec": {
+    "url": "http://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "tds_fdw",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": "9.2.0"
+      }
+    }
+  },
+  "provides": {
+    "tds_fdw": {
+      "abstract": "TDS Foreign data wrapper",
+      "docfile": "README.md",
+      "file": "sql/tds_fdw.sql",
+      "version": "2.0.6"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/tds-fdw/tds_fdw/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/tds-fdw/tds_fdw.git",
+      "web": "https://github.com/tds-fdw/tds_fdw"
+    }
+  },
+  "tags": [
+    "tds_fdw",
+    "foreign data wrapper",
+    "fdw",
+    "tds",
+    "tabular data stream",
+    "sybase",
+    "microsoft sql server",
+    "sql server"
+  ],
+  "version": "2.0.6"
+}

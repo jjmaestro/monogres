@@ -1,28 +1,16 @@
 {
   "latest": {
-    "version": "18.0",
+    "version": "19.0",
     "description": "provides auditing functionality",
-    "long_description": "PostgreSQL Audit Extension",
-    "homepage": "http://pgaudit.org/",
+    "homepage": "https://github.com/pgaudit/pgaudit",
     "license": "PostgreSQL",
-    "keywords": [
-      "audit",
-      "audit-log",
-      "auditor",
-      "database",
-      "extension",
-      "pgaudit",
-      "postgresql",
-      "postgresql-extension"
-    ],
     "repository": {
       "url": "https://github.com/pgaudit/pgaudit"
     },
-    "ref": "18.0",
-    "readme": "https://raw.githubusercontent.com/pgaudit/pgaudit/18.0/README.md",
+    "ref": "19.0",
     "control": {
       "pgaudit": {
-        "default_version": "18.0",
+        "default_version": "19.0",
         "module_pathname": "$libdir/pgaudit",
         "superuser": true,
         "trusted": false,
@@ -31,6 +19,27 @@
     }
   },
   "versions": {
+    "18.0": {
+      "long_description": "PostgreSQL Audit Extension",
+      "homepage": "http://pgaudit.org/",
+      "keywords": [
+        "audit",
+        "audit-log",
+        "auditor",
+        "database",
+        "extension",
+        "pgaudit",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "ref": "18.0",
+      "readme": "https://raw.githubusercontent.com/pgaudit/pgaudit/18.0/README.md",
+      "control": {
+        "pgaudit": {
+          "default_version": "18.0"
+        }
+      }
+    },
     "17.1": {
       "ref": "17.1",
       "readme": "https://raw.githubusercontent.com/pgaudit/pgaudit/17.1/README.md",

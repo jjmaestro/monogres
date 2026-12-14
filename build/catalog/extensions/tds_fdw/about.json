@@ -1,8 +1,8 @@
 {
   "latest": {
-    "version": "2.0.5",
+    "version": "2.0.6",
     "description": "Foreign data wrapper for querying a TDS database (Sybase or Microsoft SQL Server)",
-    "long_description": "A PostgreSQL foreign data wrapper to connect to TDS databases (Sybase and Microsoft SQL Server)",
+    "long_description": "This library contains a single PostgreSQL extension, a foreign data wrapper called \"tds_fdw\". It can be used to communicate with Microsoft SQL Server and Sybase databases.",
     "homepage": "https://github.com/tds-fdw/tds_fdw",
     "license": "PostgreSQL",
     "maintainers": [
@@ -16,26 +16,47 @@
       "tabular data stream",
       "sybase",
       "microsoft sql server",
-      "sql server",
-      "databases",
-      "foreign-server",
-      "freetds",
-      "hacktoberfest",
-      "postgresql",
-      "postgresql-extension"
+      "sql server"
     ],
     "repository": {
       "url": "https://github.com/tds-fdw/tds_fdw"
     },
-    "ref": "v2.0.5",
-    "readme": "https://raw.githubusercontent.com/tds-fdw/tds_fdw/v2.0.5/README.md",
+    "ref": "v2.0.6",
     "control": {
       "tds_fdw": {
-        "default_version": "2.0.5",
+        "default_version": "2.0.6",
         "module_pathname": "$libdir/tds_fdw",
         "superuser": true,
         "trusted": false,
         "relocatable": true
+      }
+    }
+  },
+  "versions": {
+    "2.0.5": {
+      "long_description": "A PostgreSQL foreign data wrapper to connect to TDS databases (Sybase and Microsoft SQL Server)",
+      "keywords": [
+        "tds_fdw",
+        "foreign data wrapper",
+        "fdw",
+        "tds",
+        "tabular data stream",
+        "sybase",
+        "microsoft sql server",
+        "sql server",
+        "databases",
+        "foreign-server",
+        "freetds",
+        "hacktoberfest",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "ref": "v2.0.5",
+      "readme": "https://raw.githubusercontent.com/tds-fdw/tds_fdw/v2.0.5/README.md",
+      "control": {
+        "tds_fdw": {
+          "default_version": "2.0.5"
+        }
       }
     }
   }

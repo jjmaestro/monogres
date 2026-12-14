@@ -20,7 +20,7 @@
     "crate_dir": "crates/context-pg",
     "compatible_with": {
       "postgres": {
-        "0.3.0": ">=17"
+        "0.3.0": ">=17, <19"
       }
     },
     "test_ext": {

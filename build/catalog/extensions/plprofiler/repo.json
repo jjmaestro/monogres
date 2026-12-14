@@ -18,7 +18,7 @@
   "metadata": {
     "compatible_with": {
       "postgres": {
-        "4.2.5": ">=16"
+        "4.2.5": ">=16, <19"
       }
     }
   }

@@ -1,8 +1,8 @@
 {
   "latest": {
-    "version": "5.5.0",
+    "version": "5.5.1",
     "description": "Extension to manage partitioned tables by time or ID",
-    "long_description": "Partition management extension for PostgreSQL",
+    "long_description": "Extension to manage partitioned tables by time or ID",
     "homepage": "https://github.com/pgpartman/pg_partman",
     "license": "PostgreSQL",
     "maintainers": [
@@ -16,26 +16,47 @@
       "tables",
       "bgw",
       "background worker",
-      "custom background worker",
-      "pg-partition-manager",
-      "plpgsql",
-      "postgresql",
-      "postgresql-extension"
+      "custom background worker"
     ],
     "repository": {
       "url": "https://github.com/pgpartman/pg_partman"
     },
-    "ref": "v5.5.0",
-    "readme": "https://raw.githubusercontent.com/pgpartman/pg_partman/v5.5.0/README.md",
+    "ref": "v5.5.1",
     "control": {
       "pg_partman": {
-        "default_version": "5.5.0",
+        "default_version": "5.5.1",
         "requires": [
           "plpgsql"
         ],
         "superuser": false,
         "trusted": false,
         "relocatable": false
+      }
+    }
+  },
+  "versions": {
+    "5.5.0": {
+      "long_description": "Partition management extension for PostgreSQL",
+      "keywords": [
+        "partition",
+        "partitions",
+        "partitioning",
+        "table",
+        "tables",
+        "bgw",
+        "background worker",
+        "custom background worker",
+        "pg-partition-manager",
+        "plpgsql",
+        "postgresql",
+        "postgresql-extension"
+      ],
+      "ref": "v5.5.0",
+      "readme": "https://raw.githubusercontent.com/pgpartman/pg_partman/v5.5.0/README.md",
+      "control": {
+        "pg_partman": {
+          "default_version": "5.5.0"
+        }
       }
     }
   }

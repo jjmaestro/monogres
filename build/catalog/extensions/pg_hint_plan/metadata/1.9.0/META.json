@@ -1,0 +1,45 @@
+{
+  "abstract": "Query hints in SQL comments",
+  "description": "This library adds support for query hints in SQL comments in PostgreSQL 19.",
+  "license": "bsd",
+  "maintainer": [
+    "Michael Paquier <michael@paquier.xyz>"
+  ],
+  "meta-spec": {
+    "url": "https://pgxn.org/meta/spec.txt",
+    "version": "1.0.0"
+  },
+  "name": "pg_hint_plan19",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "PostgreSQL": ">= 19.0.0, < 20.0.0"
+      }
+    }
+  },
+  "provides": {
+    "pg_hint_plan": {
+      "abstract": "Query hints in SQL comments",
+      "docfile": "README.md",
+      "file": "pg_hint_plan--1.3.0.sql",
+      "version": "1.9.0"
+    }
+  },
+  "resources": {
+    "bugtracker": {
+      "web": "https://github.com/ossc-db/pg_hint_plan/issues"
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/ossc-db/pg_hint_plan.git",
+      "web": "https://github.com/ossc-db/pg_hint_plan/"
+    }
+  },
+  "tags": [
+    "sql",
+    "plan",
+    "performance",
+    "hint"
+  ],
+  "version": "1.9.0"
+}

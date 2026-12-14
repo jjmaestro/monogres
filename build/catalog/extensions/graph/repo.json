@@ -19,7 +19,7 @@
     "build_system": "pgrx",
     "compatible_with": {
       "postgres": {
-        "1.2.1": ">=16"
+        "1.2.1": ">=16, <19"
       }
     },
     "test_ext": {
