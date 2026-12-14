@@ -9,8 +9,9 @@ Unit tests for monoext/private/ext.bzl pure helpers:
   per-contrib JSON entry assembly, including the `deps/<kind>` labels an entry
   carved into a layer of its own needs (empty for the contribs that ask nothing
   of the distro)
-- `_read_contrib_deps(ctx, catalog_label, contrib_names)`: the hand-written
-  table of what the carved-out entries need from the distro
+- `_read_contrib_deps(ctx, catalog_label, contrib_names, key)`: the
+  hand-written tables of what the carved-out entries need, from the distro
+  (`deps`) and beside them in their image (`test_ext`)
 - `_declare_build_data(ext_name, build_data, declared)`: the repo holding the
   files an extension's build stages instead of downloading them itself
 """
@@ -388,6 +389,40 @@ def _read_contrib_deps_test_impl(ctx):
 
 read_contrib_deps_test = unittest.make(_read_contrib_deps_test_impl)
 
+def _read_contrib_deps_test_ext_test_impl(ctx):
+    """`key = "test_ext"` reads its own table, held to the same entry names."""
+    env = unittest.begin(ctx)
+
+    test_ext = {"requires": ["pg_plan_advice"]}
+    ext_ctx, catalog = _contrib_deps_ctx({
+        "deps": {"plperl": _PLPERL_DEPS},
+        "test_ext": {"pg_stash_advice": test_ext},
+        "version": 1,
+    })
+    names = ["pg_plan_advice", "pg_stash_advice", "plperl"]
+
+    asserts.equals(
+        env,
+        {"pg_stash_advice": test_ext},
+        _Ext._read_contrib_deps(ext_ctx, catalog, names, key = "test_ext"),
+    )
+
+    failures = []
+    _Ext._read_contrib_deps(
+        ext_ctx,
+        catalog,
+        ["plperl"],
+        key = "test_ext",
+        _fail = failures.append,
+    )
+    asserts.equals(env, 1, len(failures))
+
+    return unittest.end(env)
+
+read_contrib_deps_test_ext_test = unittest.make(
+    _read_contrib_deps_test_ext_test_impl,
+)
+
 def _read_contrib_deps_unknown_test_impl(ctx):
     """A key naming no entry is a silent no-op otherwise: the layer ships broken."""
     env = unittest.begin(ctx)
@@ -505,6 +540,7 @@ TEST_SUITE_TESTS = dict(
     build_contrib_basic = build_contrib_basic_test,
     build_contrib_deps = build_contrib_deps_test,
     read_contrib_deps = read_contrib_deps_test,
+    read_contrib_deps_test_ext = read_contrib_deps_test_ext_test,
     read_contrib_deps_unknown = read_contrib_deps_unknown_test,
     declare_build_data = declare_build_data_test,
     declare_build_data_none = declare_build_data_none_test,

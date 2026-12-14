@@ -327,14 +327,26 @@ def _declare_build_data(
         "files": {path: f("@{data}//:%s" % path) for path in sorted(files)},
     }
 
-def _read_contrib_deps(ctx, catalog_label, contrib_names, _fail = fail):
-    """The Debian deps of the entries carved out of the base, by entry name.
+def _read_contrib_deps(
+        ctx,
+        catalog_label,
+        contrib_names,
+        key = "deps",
+        _fail = fail):
+    """What the entries carved out of the base need, by entry name.
 
-    `catalog/extensions/contrib/deps.json`, in the same `{kind: {distro:
-    {release: {spec: [pkg]}}}}` shape an external extension writes into its own
-    `repo.json` -- and read here for the same reason: an entry that ships as a
-    layer of its own has to bring whatever the distro side of it needs, because
-    the base image stopped carrying it.
+    `catalog/extensions/contrib/deps.json`, one table per `key`:
+
+    - `deps`: their Debian deps, in the same
+      `{kind: {distro: {release: {spec: [pkg]}}}}` shape an external extension
+      writes into its own `repo.json` -- and read here for the same reason: an
+      entry that ships as a layer of its own has to bring whatever the distro
+      side of it needs, because the base image stopped carrying it.
+    - `test_ext`: the `metadata.test_ext` block an external extension writes
+      into its own `repo.json`, for what the introspection cannot see.
+      `requires` there names a prerequisite no `.control` states:
+      pg_stash_advice loads pg_plan_advice's library, which is a module and not
+      an extension, so its image has to carry that layer too.
 
     It is a file beside the entries rather than a key inside each one because
     `tools/gen_contrib.bzl` renders `contrib/<name>/repo.json` in full from the
@@ -345,14 +357,15 @@ def _read_contrib_deps(ctx, catalog_label, contrib_names, _fail = fail):
         ctx: Module extension context.
         catalog_label: Label of the catalog `index.json`.
         contrib_names: The catalog's contrib entry names, to hold the keys to.
+        key: The table to read, `deps` or `test_ext`.
         _fail: Seam for testing the failure path.
 
     Returns:
-        `{entry name: metadata.deps block}`. Entries needing nothing from the
-        distro -- which is all of contrib proper -- are simply absent.
+        `{entry name: metadata.<key> block}`. Entries needing nothing -- which
+        is most of contrib -- are simply absent.
     """
     deps_label = catalog_label.relative(":contrib/deps.json")
-    deps = json.decode(ctx.read(deps_label)).get("deps", {})
+    deps = json.decode(ctx.read(deps_label)).get(key, {})
 
     # A key naming no entry buys nothing and costs a silence: the packages are
     # simply never requested, and the layer that needed them ships without them.
@@ -416,6 +429,12 @@ def create_ext_src(
         ctx,
         catalog_label,
         catalog.get("contrib", []),
+    )
+    contrib_test_ext = _read_contrib_deps(
+        ctx,
+        catalog_label,
+        catalog.get("contrib", []),
+        key = "test_ext",
     )
     extensions = {}
 
@@ -512,11 +531,15 @@ def create_ext_src(
         metadata["files"] = files_by_flavor.get(base_flavor, {})
 
         # The entry's own `repo.json` is generated wholesale by
-        # `//catalog/extensions:update_contrib`, so what the entry *needs* from
-        # the distro is kept beside the catalog rather than in it.
+        # `//catalog/extensions:update_contrib`, so what the entry *needs* --
+        # from the distro, and beside it in its image -- is kept beside the
+        # catalog rather than in it.
         deps = contrib_deps.get(ext_name)
         if deps:
             metadata["deps"] = deps
+        test_ext = contrib_test_ext.get(ext_name)
+        if test_ext:
+            metadata["test_ext"] = test_ext
 
         extensions[ext_name] = _ExtSchema.ExtensionEntry.new(
             ext_versions = flavor_versions,
