@@ -1,0 +1,13 @@
+{
+  "latest": {
+    "forge": {
+      "description": "Nanosecond precision timestamp type for Postgres",
+      "kind": "github",
+      "license": "MIT",
+      "readme": "README.md",
+      "topics": [],
+      "url": "https://github.com/optiver/timestamp9"
+    },
+    "version": "1.4.0"
+  }
+}

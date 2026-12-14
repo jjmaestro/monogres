@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": {
+    "gh": {
+      "tag": "timestamp9-{version}",
+      "gh_org": "optiver",
+      "name": "timestamp9",
+      "filename": "{tag}",
+      "strip_prefix": "{name}-{tag}",
+      "url": "https://github.com/{gh_org}/{name}/archive/refs/tags/{filename}.tar.gz"
+    }
+  },
+  "versions": {
+    "1.4.0": {
+      "sha256": "eb313b9d57abab158e48f994034150d7345f3a34d86300196bf9aff3f98ed1bb"
+    }
+  },
+  "metadata": {
+    "build_system": "cmake",
+    "build_args": [
+      "-DPG_CONFIG={pg_config}"
+    ],
+    "compatible_with": {
+      "postgres": {
+        "1.4.0": ">=16, <19"
+      }
+    },
+    "test_ext": {
+      "smoke": {
+        "extensions": [
+          "timestamp9"
+        ]
+      }
+    }
+  }
+}

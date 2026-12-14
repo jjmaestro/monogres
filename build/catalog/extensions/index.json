@@ -273,6 +273,7 @@
     "textsearch_intl",
     "timescaledb",
     "timescaledb_toolkit",
+    "timestamp9",
     "toastinfo",
     "topn",
     "unit",

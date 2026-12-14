@@ -1,0 +1,23 @@
+{
+  "latest": {
+    "version": "1.4.0",
+    "description": "timestamp nanosecond resolution",
+    "long_description": "Nanosecond precision timestamp type for Postgres",
+    "homepage": "https://github.com/optiver/timestamp9",
+    "license": "MIT",
+    "repository": {
+      "url": "https://github.com/optiver/timestamp9"
+    },
+    "ref": "timestamp9-1.4.0",
+    "readme": "https://raw.githubusercontent.com/optiver/timestamp9/timestamp9-1.4.0/README.md",
+    "control": {
+      "timestamp9": {
+        "default_version": "1.4.0",
+        "module_pathname": "$libdir/timestamp9",
+        "superuser": true,
+        "trusted": false,
+        "relocatable": true
+      }
+    }
+  }
+}
