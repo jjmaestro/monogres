@@ -52,6 +52,14 @@
     }
   },
   "test_ext": {
+    "pg_plan_advice": {
+      "smoke": {
+        "extensions": [],
+        "preload": [
+          "pg_plan_advice"
+        ]
+      }
+    },
     "pg_stash_advice": {
       "requires": [
         "pg_plan_advice"
