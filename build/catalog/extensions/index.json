@@ -152,6 +152,7 @@
     "pg_dbms_metadata",
     "pg_dirtyread",
     "pg_drop_events",
+    "pg_embedding",
     "pg_extra_time",
     "pg_failover_slots",
     "pg_financial",
