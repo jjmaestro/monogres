@@ -18,9 +18,11 @@ local common = import 'common.libsonnet';
         },
         keyLocationMapMaximumGetAttempts: 16,
         keyLocationMapMaximumPutAttempts: 64,
-        oldBlocks: 8,
-        currentBlocks: 24,
-        newBlocks: 3,
+        // A blob must fit in one block: 16 blocks of 2 GiB hold a sysroot
+        // tarball, which runs past 1 GiB.
+        oldBlocks: 4,
+        currentBlocks: 8,
+        newBlocks: 2,
         blocksOnBlockDevice: {
           source: {
             file: {
@@ -28,7 +30,7 @@ local common = import 'common.libsonnet';
               sizeBytes: 32 * 1024 * 1024 * 1024,
             },
           },
-          spareBlocks: 3,
+          spareBlocks: 2,
         },
         persistent: {
           stateDirectoryPath: '/storage-cas/persistent_state',
