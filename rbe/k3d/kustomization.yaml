@@ -1,0 +1,61 @@
+# Buildbarn on the k3d cluster in buildcluster.yaml: the k8s/buildbarn
+# deployment without its AWS parts.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../k8s/buildbarn
+patches:
+  # k3s provisions local-path volumes; gp2 is an EBS class.
+  - target:
+      kind: StatefulSet
+      name: storage
+    patch: |-
+      - op: replace
+        path: /spec/volumeClaimTemplates/0/spec/storageClassName
+        value: local-path
+      - op: replace
+        path: /spec/volumeClaimTemplates/1/spec/storageClassName
+        value: local-path
+  # k3d's load balancer publishes the frontend and the browser.
+  - target:
+      kind: Service
+      name: frontend|browser
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: LoadBalancer
+  # The ALB ingress, its certificate and cert-manager's DNS access need AWS.
+  - patch: |-
+      $patch: delete
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        name: rbe-ingress
+        namespace: buildbarn
+  - patch: |-
+      $patch: delete
+      apiVersion: cert-manager.io/v1
+      kind: Certificate
+      metadata:
+        name: rbe-cert
+        namespace: buildbarn
+  - patch: |-
+      $patch: delete
+      apiVersion: cert-manager.io/v1
+      kind: ClusterIssuer
+      metadata:
+        name: letsencrypt-prod
+  - patch: |-
+      $patch: delete
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: Role
+      metadata:
+        name: cert-manager-route53-rbe.monogres.dev-tokenrequest
+        namespace: cert-manager
+  - patch: |-
+      $patch: delete
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: RoleBinding
+      metadata:
+        name: cert-manager-route53-rbe.monogres.dev-tokenrequest
+        namespace: cert-manager

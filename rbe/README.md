@@ -293,8 +293,9 @@ export EKS_CLUSTER_NAME="buildcluster"
 eksctl create cluster --config-file "eks/${EKS_CLUSTER_NAME}.yaml"
 ```
 
-For testing locally there's a `k3d` config that "simulates" different roles
-and architectures to validate the deployment and node placement:
+For testing locally there's a `k3d` config that "simulates" the node roles to
+validate the deployment and node placement. Its workers run on the host's
+architecture, so the other architecture's workers stay pending:
 
 ```sh
 k3d cluster create --config "k3d/${EKS_CLUSTER_NAME}.yaml"
@@ -387,6 +388,14 @@ The `kustomize` configs are based off the Kubernetes example in
 
 ```sh
 kubectl apply --kustomize k8s/buildbarn
+```
+
+On the local `k3d` cluster, deploy the `k3d` overlay instead. It uses k3s's
+`local-path` volumes and leaves out the AWS ingress and certificates. k3d's
+load balancer publishes the frontend on port 8980 and the browser on 7984:
+
+```sh
+kubectl apply --kustomize k3d
 ```
 
 Make sure to create a secret with the registry credentials so that the workers
