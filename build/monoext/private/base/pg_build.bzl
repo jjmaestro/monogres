@@ -541,6 +541,12 @@ def _meson_common_args(
 # so PGXS extensions invoking `$(LLVM_BINPATH)/llvm-lto` succeed after sandbox
 # teardown.
 #
+# Step 4 strips the version label from `VERSION`. Meson's `pg_version` includes
+# `extra_version`, which `version_label.bzl` renders, and `Makefile.global`
+# takes `VERSION` from it; autoconf writes the bare number. A PGXS Makefile that
+# passes `$(VERSION)` through the shell unquoted would break on the label's
+# spaces and parentheses. `pg_config --version` and `version()` keep the label.
+#
 # `$(LLVM_SYSROOT_DIR)` and `$(LIBC_SYSROOT_DIR)` are make variables provided by
 # `//toolchains/llvm_sysroot:llvm_sysroot_dir` and
 # `//toolchains/libc_sysroot:libc_sysroot_dir` (`sysroot_dir` rule from
@@ -556,7 +562,8 @@ find "$$INSTALLDIR" -name 'Makefile.global' -print0 \\
             -e 's|/sandbox/linux-sandbox/[0-9]+/execroot/[^/]+/|/|g' \\
             -e "s|$$root_re/|\\$$(EXT_BUILD_ROOT)/|g" \\
             -e "s|/sysroot/usr/lib/llvm-{major}/bin/clang\\b|/$(LIBC_SYSROOT_DIR)/usr/lib/llvm-{major}/bin/clang|g" \\
-            -e "s|/sysroot/usr/lib/llvm-{major}/bin|/$(LLVM_SYSROOT_DIR)/usr/lib/llvm-{major}/bin|g"
+            -e "s|/sysroot/usr/lib/llvm-{major}/bin|/$(LLVM_SYSROOT_DIR)/usr/lib/llvm-{major}/bin|g" \\
+            -e 's/^(VERSION[[:space:]]*=[[:space:]]*[^[:space:]]+)[[:space:]].*$$/\\1/'
 
 # Capture the regression support modules (regress.so, plus refint.so/autoinc.so
 # on PG<18) into lib/postgresql/. They are built with `install: false`
